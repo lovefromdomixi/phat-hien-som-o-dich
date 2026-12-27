@@ -22,19 +22,23 @@ Nghiên cứu này so sánh k-means++ với các cách khác để báo động 
 
 **Việt Nam.** Mới thử dự báo theo tháng trên 62 huyện cũ (địa giới trước 01/7/2025), số liệu 1998-2021. Phần này không chứng minh được việc báo sớm theo ngày.
 
-## Các thư mục
+## Cấu trúc thư mục và tệp
 
-| Thư mục | Nội dung |
+| Đường dẫn | Nội dung |
 |---|---|
-| `1-bai-bao` | Bài báo bản nháp tiếng Việt và tiếng Anh, hình, trả lời góp ý, chuỗi tìm tài liệu |
-| `2-ban-nhan-dinh` | Nhận định ban đầu để chọn hướng. Viết trước khi có dữ liệu thật, nên vài kết luận đã cũ |
-| `3-du-lieu-that` | So sánh trên ca thật ở Đài Loan: dữ liệu, mã, kết quả, đối chiếu với SaTScan |
-| `4-mo-phong` | Mô phỏng ở cùng tỷ lệ báo nhầm (`mo-phong-can-bang`) và thử nghiệm đầu tiên |
-| `5-web-mo-phong` | Web mô phỏng, tải về rồi mở `index.html` bằng trình duyệt. Dùng ca giả lập |
-| `6-du-bao-nguy-co` | Dự báo nguy cơ và ngưỡng 3/4/5 ca (`dai-loan`), dự báo theo tháng (`viet-nam`) |
-| `7-notebook-colab` | Notebook trình bày trên ca thật |
-| `8-tu-lieu-cu` | Mô phỏng và báo cáo k-means trước đó |
-| `TAI-LIEU-THAM-KHAO.md` | Liên kết tới các bài về phân cụm |
+| `1-bai-bao/` | Bài báo bản nháp tiếng Việt (`Bai-bao_VI.docx`) và tiếng Anh (`Bai-bao_EN.docx`), hình (`hinh/`), trả lời góp ý (`Tra-loi-gop-y.docx`), chuỗi tìm tài liệu (`chuoi-tim-tai-lieu.md`) (*Manuscript drafts EN/VI, figures, reviewer responses & search strings*) |
+| `2-ban-nhan-dinh/` | Nhận định ban đầu để chọn hướng (`Chon-huong-thay-the-k-means.docx`). Viết trước khi có dữ liệu thật, nên vài kết luận đã cũ (*Initial scoping memo prior to real-data experiments; some conclusions superseded*) |
+| `3-du-lieu-that/` | So sánh trên ca thật ở Đài Loan: dữ liệu, mã (`ma/`), kết quả, đối chiếu với SaTScan (`doi-chieu-satscan/`) (*Taiwan real-data benchmark: data, code, results & SaTScan cross-check*) |
+| `4-mo-phong/` | Mô phỏng ở cùng tỷ lệ báo nhầm (`mo-phong-can-bang/`) và thử nghiệm đầu tiên (`thu-nghiem-nhanh-ban-dau/`) (*Matched-false-alarm simulation & early prototype*) |
+| `5-web-mo-phong/` | Web mô phỏng, tải về rồi mở `index.html` bằng trình duyệt. Dùng ca giả lập (*Interactive browser simulator with synthetic cases; open `index.html` locally*) |
+| `6-du-bao-nguy-co/` | Dự báo nguy cơ và ngưỡng 3/4/5 ca (`dai-loan/`), dự báo theo tháng (`viet-nam/`), dữ liệu ca/thời tiết và nhật ký tìm tài liệu (*Risk forecasting: Taiwan adaptive 3/4/5 threshold & Vietnam monthly district forecast*) |
+| `7-notebook-colab/` | Notebook trình bày trên ca thật (`du_bao_o_dich.ipynb`), gói `du_lieu_va_ma.zip` và mã nguồn tạo notebook (`nguon/`) (*Colab showcase notebook & bundled data/code*) |
+| `8-tu-lieu-cu/` | Mô phỏng, phụ lục S1 bản cũ và báo cáo k-means trước đó (*Archived earlier k-means reports, simulations & legacy Appendix S1*) |
+| `README.md` | Tổng quan nghiên cứu, kết quả chính và hướng dẫn chạy lại (*Project overview, key results & reproduction guide*) |
+| `TAI-LIEU-THAM-KHAO.md` | Liên kết tới các bài báo tham khảo về phân cụm (*Reference links on stream, federated, explainable/fair, deep & outlier clustering*) |
+| `LICENSE` | Giấy phép mã nguồn mở MIT (*MIT License*) |
+| `.gitignore` | Bỏ qua file tạm Python, `.pytest_cache/`, `.ipynb_checkpoints/`, `*.pkl`, `~$*` (*Git ignore rules*) |
+| `.gitattributes` | Cấu hình `* -text` để giữ nguyên từng byte, tránh đổi mã băm SHA của các tệp đã khóa trên Windows (*Preserves raw bytes via `* -text` so locked SHA hashes stay unchanged on Windows*) |
 
 ## Chạy lại
 
