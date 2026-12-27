@@ -8,12 +8,12 @@ Nghiên cứu này so sánh k-means++ với các cách khác để báo động 
 
 | Cách làm | Trễ trung bình (ngày) | Phát hiện được | Báo nhầm mỗi thành phố mỗi năm |
 |---|---|---|---|
-| Đếm cục bộ (từ 4 ca trong 150 m, 14 ngày) | 12,0 | 298/300 | 6,7 |
-| Quét Kulldorff | 18,7 | 281/300 | 9,0 |
-| Đề xuất (vi cụm + quét) | 21,7 | 282/300 | 7,8 |
-| k-means++ (k = số ca / 3) | 22,2 | 279/300 | 10,4 |
-| Vi cụm có quên | 33,5 | 220/300 | 7,8 |
-| k-means++ (k = 20) | 41,1 | 154/300 | 15,6 |
+| Đếm cục bộ (*Local count*: từ 4 ca trong 150 m, 14 ngày) | 12,0 | 298/300 | 6,7 |
+| Quét Kulldorff (*Full spatial scan* / Kulldorff's spatial scan statistic) | 18,7 | 281/300 | 9,0 |
+| Đề xuất: vi cụm + quét (*Micro-clusters + scan*, proposed) | 21,7 | 282/300 | 7,8 |
+| k-means++ (k = số ca / 3; *adaptive k = n/3*) | 22,2 | 279/300 | 10,4 |
+| Vi cụm có quên (*Micro-clusters only* / decayed micro-clusters) | 33,5 | 220/300 | 7,8 |
+| k-means++ (k = 20; *fixed k*) | 41,1 | 154/300 | 15,6 |
 
 - Cách đếm ca đơn giản báo sớm nhất. Phương pháp đề xuất sớm hơn hẳn k-means++ có k cố định, nhưng thua quét Kulldorff.
 - Phương pháp đề xuất ngang với k-means++ có k = số ca / 3. Kết quả ngang này phụ thuộc cách chọn mức nền; xem bài báo và `3-du-lieu-that/tra-loi-gop-y.md`.

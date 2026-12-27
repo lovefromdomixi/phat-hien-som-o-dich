@@ -24,17 +24,17 @@ Số hạt giống: 10.000.000 + i (chỉnh), 20.000.000 + i (kiểm tra), 30.00
 
 | Mã | Ý nghĩa |
 |---|---|
-| km8, km20, km50 | K-means++ chạy lại mỗi ngày trên cửa sổ 7 ngày, 3 lần khởi tạo |
-| kmn3 | Như trên, k = số ca trong cửa sổ / 3 |
-| kmr20, kmr50 | Tâm k-means++, rồi quét bốn bán kính 0,02; 0,04; 0,08; 0,15 |
-| mc | Vi cụm có quên, eps 0,04, nửa đời 4 ngày, một bán kính 0,04 |
-| px | Cách đề xuất: vi cụm eps 0,015, nửa đời 4 ngày, quét bốn bán kính trên trọng số vi cụm |
-| pxe | Chẩn đoán làm thêm sau: như px, nhưng ca nền (E) cũng được gộp vào vi cụm giống ca mới (O) |
-| pxd | Chẩn đoán làm thêm sau: tâm và nửa đời của px, nhưng O đếm từng ca gốc, E đếm từng ca nền |
-| pxw | Tâm của px, nhưng đếm ca gốc trong cửa sổ 7 ngày |
-| scan | Quét Kulldorff đầy đủ quanh từng ca, cửa sổ 7 ngày |
-| dscan | Như scan, nhưng ca giảm trọng số với nửa đời 4 ngày, giữ 14 ngày |
-| cnt | Số ca nhiều nhất trong bán kính 0,04 và 7 ngày, không trừ mức nền |
+| km8, km20, km50 | K-means++ (*fixed k*) chạy lại mỗi ngày trên cửa sổ 7 ngày, 3 lần khởi tạo |
+| kmn3 | Như trên, k = số ca trong cửa sổ / 3 (*k-means++, adaptive k = n/3*) |
+| kmr20, kmr50 | Tâm k-means++, rồi quét bốn bán kính 0,02; 0,04; 0,08; 0,15 (*k-means++ centres + scan*) |
+| mc | Vi cụm có quên (*Micro-clusters only*), eps 0,04, nửa đời 4 ngày, một bán kính 0,04 |
+| px | Cách đề xuất (*Micro-clusters + scan, proposed*): vi cụm eps 0,015, nửa đời 4 ngày, quét bốn bán kính trên trọng số vi cụm |
+| pxe | Chẩn đoán làm thêm sau (*Proposed, observed and baseline cases counted alike*): như px, nhưng ca nền (E) cũng được gộp vào vi cụm giống ca mới (O) |
+| pxd | Chẩn đoán làm thêm sau (*Proposed, case-level counting*): tâm và nửa đời của px, nhưng O đếm từng ca gốc, E đếm từng ca nền |
+| pxw | Tâm của px, nhưng đếm ca gốc trong cửa sổ 7 ngày (*Micro-cluster centres, original cases in a 7-day window*) |
+| scan | Quét Kulldorff đầy đủ quanh từng ca, cửa sổ 7 ngày (*Full spatial scan*) |
+| dscan | Như scan, nhưng ca giảm trọng số với nửa đời 4 ngày, giữ 14 ngày (*Full scan with decayed weights*) |
+| cnt | Đếm cục bộ (*Local count*): số ca nhiều nhất trong bán kính 0,04 và 7 ngày, không trừ mức nền |
 
 kmn3 và cnt chỉ có kết quả độ trễ ở mức 20, 40, 80 với 30% nhiễu và tốc độ tăng 12%.
 
