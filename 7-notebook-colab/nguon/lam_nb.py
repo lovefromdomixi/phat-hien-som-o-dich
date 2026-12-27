@@ -47,7 +47,7 @@ ra = Parallel(-1)(delayed(det.run)(tp, CACH[ten]) for ten, tp in viec)
 print(f'{len(ca):,} ca thật, {len(viec)} lượt chạy xong'.replace(',', '.', 1))
 """)
 md("""
-Để so công bằng, ngưỡng của mỗi cách được đặt sao cho **báo nhầm khoảng 12 lần mỗi thành phố mỗi năm**. Riêng cách đếm ca chỉ nhận ngưỡng số nguyên (từ 4 ca), nên báo nhầm ít hơn, 6,7 lần.
+Để so công bằng, ngưỡng của mỗi cách được đặt trên **2002–2014** sao cho báo nhầm khoảng 12 lần mỗi thành phố mỗi năm, rồi giữ nguyên khi chấm 2015–2024, đúng như bài báo. Vì vậy số lần báo nhầm trong bảng (tính trên 2015–2024) không bằng nhau. Riêng cách đếm ca chỉ nhận ngưỡng số nguyên (từ 4 ca), nên báo nhầm ít hơn.
 
 *Độ trễ* là số ngày từ ca đầu tiên của ổ dịch đến lúc báo động. Ổ không được phát hiện, hoặc phát hiện sau 60 ngày, tính là 60 ngày khi lấy trung bình.
 """)
@@ -55,14 +55,14 @@ co("""
 tre = {}; bang = []
 for i, ten in enumerate(CACH):
     Q = [ev.prep(ca[ca.city == tp], 'A', 10, ra[2*i + j][0]) for j, tp in enumerate(THANH_PHO)]
-    nguong = ev.thr(Q, 12, 'test', ten == 'Đếm cục bộ')
+    nguong = ev.thr(Q, 12, 'dev', ten == 'Đếm cục bộ')
     tre[ten] = d = ev.delay(Q, nguong, 'test')
     bang.append((ten, ev.fa(Q, nguong, 'test')/20, len(d), int(np.isfinite(d).sum()), np.median(d), ev.rm(d)))
 bang = pd.DataFrame(bang, columns=['Cách làm', 'Báo nhầm mỗi năm', 'Số ổ dịch', 'Phát hiện được', 'Trễ trung vị (ngày)', 'Trễ trung bình (ngày)'])
 
-khoa = pd.read_csv('ct/dai_loan/ket_qua_cu_da_khoa.csv').query("dinh_nghia=='chính' and muc_bao_nham==12 and nguong_chinh_tren=='test'").set_index('phuong_phap').loc[list(CACH)]
+khoa = pd.read_csv('ct/dai_loan/ket_qua_cu_da_khoa.csv').query("dinh_nghia=='chính' and muc_bao_nham==12 and nguong_chinh_tren=='dev'").set_index('phuong_phap').loc[list(CACH)]
 khop = np.allclose(bang['Trễ trung bình (ngày)'], khoa.tre_tb_cat60, atol=.006) and (bang['Phát hiện được'].values == khoa.phat_hien.values).all()
-print('Khớp kết quả đã công bố trong bài báo:', 'CÓ' if khop else 'KHÔNG')
+print('Khớp Bảng 3 của bài báo:', 'CÓ' if khop else 'KHÔNG')
 bang.sort_values('Trễ trung bình (ngày)').style.hide(axis='index').format(precision=1, decimal=',').format(lambda v: f'{v:.0f}' if np.isfinite(v) else 'quá nửa không phát hiện', subset=['Trễ trung vị (ngày)'])
 """)
 co("""

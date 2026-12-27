@@ -1,4 +1,4 @@
-cd /tmp/bal; until grep -q done simx.log; do sleep 3; done
+cd "$(dirname "$0")"; until grep -q done simx.log; do sleep 3; done
 xargs -P4 -L1 sh -c './sim3 $0 $1 $2 $3 $4 $5 outb/$0_$1_$2_$3_$4.json base' < jobsb > simb.log 2>&1; echo done >> simb.log
 xargs -P4 -L1 sh -c './sim $0 $1 $2 $3 $4 $5 outw/$0_$1_$2_$3_$4.json' < jobsw > simw.log 2>&1
 # đo thời gian: một tiến trình, không chạy gì khác song song

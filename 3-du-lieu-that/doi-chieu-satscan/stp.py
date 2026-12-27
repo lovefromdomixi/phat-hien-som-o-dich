@@ -1,7 +1,7 @@
 # Chạy SaTScan (hoán vị không gian-thời gian, tiến cứu) mỗi ngày có ca mới, như một hệ thống giám sát hằng ngày
 import numpy as np,pandas as pd,subprocess,os,sys,tempfile,shutil,time,pickle
 from joblib import Parallel,delayed
-SS=os.path.expanduser('~/work/satscan/satscan64_all');EP=pd.Timestamp('1998-01-01')
+SS=os.environ.get('SATSCAN','satscan64_all');EP=pd.Timestamp('1998-01-01')
 ds=lambda t:(EP+pd.Timedelta(int(t),'D')).strftime('%Y/%m/%d')
 C={c:g.sort_values('drp') for c,g in pd.read_pickle('cases.pkl').groupby('city')}
 def day(c,t,Rmax,T,mc=0,minc=2,B=365):
@@ -9,7 +9,7 @@ def day(c,t,Rmax,T,mc=0,minc=2,B=365):
     if len(g)<minc:return np.zeros((0,8))
     q=g.groupby(['x','y','drp']).size().reset_index(name='n');L=q[['x','y']].drop_duplicates().reset_index(drop=True);L['id']=L.index;q=q.merge(L,on=['x','y'])
     if len(L)<2 or q.drp.nunique()<2:return np.zeros((0,8))
-    d=tempfile.mkdtemp(dir='/dev/shm')
+    d=tempfile.mkdtemp()
     open(d+'/c.cas','w').writelines(f'L{i} {n} {ds(u)}\n' for i,n,u in zip(q.id,q.n,q.drp))
     open(d+'/g.geo','w').writelines(f'L{i} {x:.2f} {y:.2f}\n' for i,x,y in zip(L.id,L.x,L.y))
     a=dict(CaseFile='c.cas',CoordinatesFile='g.geo',CoordinatesType=0,PrecisionCaseTimes=3,StartDate=ds(t-T-B+1),EndDate=ds(t),AnalysisType=4,ModelType=2,ScanAreas=1,TimeAggregationUnits=3,TimeAggregationLength=1,MaxTemporalSizeInterpretation=1,MaxTemporalSize=T,MinimumTemporalClusterSize=1,

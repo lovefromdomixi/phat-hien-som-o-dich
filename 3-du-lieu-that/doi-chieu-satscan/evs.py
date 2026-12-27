@@ -1,10 +1,11 @@
-import pickle,sys,numpy as np,pandas as pd
+import gzip,pickle,sys,numpy as np,pandas as pd
+sys.path.insert(0,'../ma')
 import ev,det
 from ev import *
 from fin import M
 cs=pd.read_pickle('cases.pkl')
 def load(f,col=9):
-    R=pickle.load(open(f,'rb'));o={};bad=0
+    R=pickle.load((gzip.open if f.endswith('.gz') else open)(f,'rb'));o={};bad=0
     for (c,t),r in R.items():
         if isinstance(r,np.ndarray):
             if r.size and np.isnan(r.astype(float)).any():bad+=1

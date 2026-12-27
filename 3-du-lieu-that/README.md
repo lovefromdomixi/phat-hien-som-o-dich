@@ -9,6 +9,7 @@
 ## Phân tích bổ sung (làm sau khi đã xem kết quả)
 - `ket_qua_bo_sung.csv`: đếm theo ngày thông báo, bỏ khử trùng, dời mức nền, khớp 31 ngày, đếm O và E cùng kiểu.
 - `ket_qua_chong_lan.csv` (26/12): phần ca nằm ở cả số đếm hiện tại lẫn mức nền, và kết quả khi bỏ phần đó. `bỏ chồng lấn` = chỉ đếm ca mới hơn khoảng cách; `trừ khỏi nền` = trừ phần trọng số còn giữ.
+- `ket_qua_khoang_tin_cay_theo_nam.csv` (27/12): khoảng tin cậy khi lấy mẫu lại cả cụm thành phố và năm thay vì từng ổ. Chỉ có 6 cụm nên còn thô.
 - `ket_qua_noi_khac.csv`: các huyện chưa dùng tới. `giu` = giữ ngưỡng cũ; `khop` = khớp số báo nhầm, chỉ để đối chiếu.
 - `ket_qua_cay_bo_sung.csv`, `chan_doan_mua_vang.csv`: vì sao k-means++ chậm vào mùa vắng.
 
@@ -23,6 +24,7 @@ Cần Python 3 với numpy, pandas, scipy, numba, joblib, matplotlib. Đặt hai
     python fig.py            # ket_qua.csv và hình; ket_qua.csv ra giống hệt từng byte
     python bo_sung.py        # khoảng 5 phút, cần fin.py
     python chong_lan.py      # khoảng 5 phút, không cần tệp nào khác
+    python khoang_tin_cay.py # vài giây, cần fin.py
     python noi_khac.py       # cần bo_sung.py
     python kiem_tra_gop_y.py # cần bo_sung.py
     python inj.py 0          # ổ dịch cấy mùa vắng, dưới 1 phút

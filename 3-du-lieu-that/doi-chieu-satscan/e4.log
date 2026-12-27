@@ -1,12 +1,12 @@
-dev_300_14.pkl lỗi 0 ngày 2428
-tst_300_14.pkl lỗi 0 ngày 1001
-k-means++ n/3 dev                  thr 5.93 FA 12.0/10.4 | dev rm 15.54 | test med  19 [9;35] det 277/300 rm 22.96 
-quét tự cài dev                    thr 9.09 FA 12.0/9.0 | dev rm 14.02 | test med  14 [6;25] det 281/300 rm 18.68 
-đề xuất dev                        thr 6.57 FA 12.0/7.8 | dev rm 14.18 | test med  17 [7;34] det 282/300 rm 21.74 
-đếm cục bộ dev                     thr 3.50 FA 5.2/6.7 | dev rm 12.94 | test med  10 [4;18] det 298/300 rm 12.01 
-SaTScan 300/14 dev                 thr 6.55 FA 12.0/12.6 | dev rm 23.31 | test med  24 [9;44] det 269/300 rm 27.29 k-means++ n/3 4.3 [1.9; 6.8] | quét tự cài 8.6 [6.1; 11.0] | đề xuất 5.5 [3.5; 7.7] | đếm cục bộ 15.3 [13.0; 17.6]
-k-means++ n/3 test                 thr 5.50 FA 14.0/12.0 | dev rm 15.13 | test med  18 [6;32] det 285/300 rm 21.38 
-quét tự cài test                   thr 8.00 FA 14.2/12.0 | dev rm 12.79 | test med  14 [5;24] det 283/300 rm 17.40 
-đề xuất test                       thr 5.25 FA 16.1/12.0 | dev rm 11.83 | test med  16 [5;32] det 285/300 rm 19.89 
-đếm cục bộ test                    thr 3.50 FA 5.2/6.7 | dev rm 12.94 | test med  10 [4;18] det 298/300 rm 12.01 
-SaTScan 300/14 test                thr 6.61 FA 11.9/12.0 | dev rm 23.61 | test med  24 [10;44] det 269/300 rm 27.47 k-means++ n/3 6.1 [3.7; 8.5] | quét tự cài 10.1 [7.7; 12.3] | đề xuất 7.6 [5.5; 9.7] | đếm cục bộ 15.5 [13.2; 17.8]
+satscan_300m_14ngay_dev.pkl.gz lỗi 0 ngày 2428
+satscan_300m_14ngay_test.pkl.gz lỗi 0 ngày 1001
+k-means++ n/3 dev                  thr 5.93 FA 12.0/10.4 | dev rm 15.04 | test med  18 [7;33] det 279/300 rm 22.20 
+quét tự cài dev                    thr 9.09 FA 12.0/9.0 | dev rm 14.01 | test med  14 [6;25] det 281/300 rm 18.70 
+đề xuất dev                        thr 6.57 FA 12.0/7.8 | dev rm 14.18 | test med  17 [7;34] det 282/300 rm 21.73 
+đếm cục bộ dev                     thr 3.50 FA 5.2/6.7 | dev rm 12.91 | test med  10 [4;17] det 298/300 rm 11.95 
+SaTScan 300/14 dev                 thr 6.55 FA 12.0/12.6 | dev rm 23.31 | test med  24 [9;44] det 269/300 rm 27.29 k-means++ n/3 5.1 [2.7; 7.4] | quét tự cài 8.6 [6.1; 11.0] | đề xuất 5.6 [3.5; 7.7] | đếm cục bộ 15.3 [13.0; 17.7]
+k-means++ n/3 test                 thr 5.39 FA 14.5/12.0 | dev rm 14.47 | test med  17 [6;31] det 285/300 rm 20.92 
+quét tự cài test                   thr 8.00 FA 14.2/12.0 | dev rm 12.78 | test med  14 [5;24] det 283/300 rm 17.41 
+đề xuất test                       thr 5.25 FA 16.1/12.0 | dev rm 11.83 | test med  16 [5;32] det 285/300 rm 19.88 
+đếm cục bộ test                    thr 3.50 FA 5.2/6.7 | dev rm 12.91 | test med  10 [4;17] det 298/300 rm 11.95 
+SaTScan 300/14 test                thr 6.61 FA 11.9/12.0 | dev rm 23.61 | test med  24 [10;44] det 269/300 rm 27.47 k-means++ n/3 6.5 [4.1; 8.9] | quét tự cài 10.1 [7.7; 12.3] | đề xuất 7.6 [5.6; 9.7] | đếm cục bộ 15.5 [13.2; 17.9]

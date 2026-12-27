@@ -15,7 +15,7 @@ Nghiên cứu này so sánh k-means++ với các cách khác để báo động 
 | Vi cụm có quên (*Micro-clusters only* / decayed micro-clusters) | 33,5 | 220/300 | 7,8 |
 | k-means++ (k = 20; *fixed k*) | 41,1 | 154/300 | 15,6 |
 
-- Cách đếm ca đơn giản báo sớm nhất. Phương pháp đề xuất sớm hơn hẳn k-means++ có k cố định, nhưng thua quét Kulldorff.
+- Cách đếm ca đơn giản báo sớm nhất. Phương pháp đề xuất sớm hơn hẳn k-means++ có k cố định, nhưng không sớm hơn quét Kulldorff. Quét Kulldorff sớm hơn trung bình 3,0 ngày, song điều này chưa chắc chắn: khi lấy mẫu lại theo từng thành phố và năm, khoảng tin cậy chứa số 0.
 - Phương pháp đề xuất ngang với k-means++ có k = số ca / 3. Kết quả ngang này phụ thuộc cách chọn mức nền; xem bài báo và `3-du-lieu-that/tra-loi-gop-y.md`.
 
 **Ngưỡng 3/4/5 ca theo dự báo nguy cơ.** Ở cùng mức báo nhầm, cách này sớm hơn đếm cố định khoảng 1,6 ngày (khoảng tin cậy 95%: 0,2 đến 2,9). Bằng chứng còn mỏng: gần như toàn bộ ổ dịch nằm trong hai đợt dịch lớn, 2015 và 2023. Nếu so ở cùng số vòng báo động thay vì cùng số lần báo nhầm, nó chậm hơn khoảng 0,6 ngày.

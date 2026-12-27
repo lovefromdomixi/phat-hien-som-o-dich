@@ -79,8 +79,8 @@ def expand(root,X,C,K):
     return root
 def load():
     b=load_breast_cancer();out={'Ung thư vú (WDBC)':(b.data,1-b.target)}
-    h=pd.read_csv('/tmp/data/Heart-UCI-Dataset.csv',encoding='utf-8-sig');out['Bệnh tim (Cleveland)']=(h.iloc[:,:-1].values.astype(float),h.target.values)
-    p=pd.read_csv('/tmp/data/pima.csv',header=None).values.astype(float);X=p[:,:-1];
+    h=pd.read_csv('Heart-UCI-Dataset.csv',encoding='utf-8-sig');out['Bệnh tim (Cleveland)']=(h.iloc[:,:-1].values.astype(float),h.target.values)
+    p=pd.read_csv('pima.csv',header=None).values.astype(float);X=p[:,:-1];
     for c in(1,2,3,4,5):
         z=X[:,c]==0;X[z,c]=np.median(X[~z,c])
     out['Tiểu đường (Pima)']=(X,p[:,-1].astype(int));return out

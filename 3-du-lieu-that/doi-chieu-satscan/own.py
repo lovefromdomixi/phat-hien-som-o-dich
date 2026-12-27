@@ -1,3 +1,4 @@
+import sys;sys.path.insert(0,'../ma')
 from det import *;import pickle
 from fin import M
 from joblib import Parallel,delayed

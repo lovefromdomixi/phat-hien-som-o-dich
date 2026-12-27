@@ -1,6 +1,6 @@
 # So điểm LLR của công thức tự cài với SaTScan: quét thuần không gian, mô hình Poisson, mọi bán kính <= Rmax, tâm = mọi vị trí
 import numpy as np,subprocess,os,sys,tempfile,re
-SS=os.path.expanduser('~/work/satscan/satscan64')
+SS=os.environ.get('SATSCAN','satscan64') # đường dẫn tới SaTScan
 def llr(c,e,N):
     if c<=e:return 0.
     return c*np.log(c/e)+((N-c)*np.log((N-c)/(N-e)) if c<N else 0.)
