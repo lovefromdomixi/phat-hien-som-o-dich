@@ -1,6 +1,0 @@
-cau_hinh*.json
-.venv/
-__pycache__/
-nhat_ky_dem.txt
-*.pvk
-*.pfx

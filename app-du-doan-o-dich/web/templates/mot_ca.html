@@ -1,6 +1,0 @@
-{% extends 'nen.html' %}{% block ten %}Ca {{ c.ma_ca }}{% endblock %}{% block than %}<div class="hep"><h1>Ca {{ c.ma_ca }}</h1><p class="phu">Lần mở này đã được ghi vào nhật ký.</p>
-<form method="post" action="/ca/{{ c.ma_ca }}/danh-tinh"><input type="hidden" name="csrf" value="{{ csrf }}">
-<label for="ht">Họ tên</label><input id="ht" name="ho_ten" maxlength="100" autocomplete="off" value="{{ c.ho_ten or '' }}">
-<label for="dt">Điện thoại</label><input id="dt" name="dien_thoai" maxlength="20" autocomplete="off" value="{{ c.dien_thoai or '' }}">
-<label for="dc">Địa chỉ</label><input id="dc" name="dia_chi" maxlength="200" autocomplete="off" value="{{ c.dia_chi or '' }}">
-<button class="chinh">Lưu</button></form><p><a href="/ca">Quay lại</a></p></div>{% endblock %}
