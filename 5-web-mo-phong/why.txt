@@ -1,0 +1,1 @@
+Cách đề xuất kém đi khi nhiều ca vì nó đếm ca mới theo cả vi cụm, còn ca nền thì đếm từng ca. Khi thử đếm hai bên cùng một kiểu, ở mức 500 ca nền mỗi ngày nó báo động sau 8,1 ngày thay vì 11,9, so với 7,3 của quét Kulldorff. Trang này vẫn chạy bản gốc.

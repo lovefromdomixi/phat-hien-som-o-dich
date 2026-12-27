@@ -1,0 +1,3117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phòng thí nghiệm Tương tác: Tiến hóa K-Means &amp; K-Means++ (Streaming · Federated · Outliers · XAI · Fairness)</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --surface-soft: #f2f0e8;
+      --surface-muted: #e7e3d6;
+      --ink: #17181a;
+      --ink-muted: #52565e;
+      --line: #d6d1c4;
+      --line-strong: #17181a;
+      --primary: #154c66;
+      --primary-hover: #0e384b;
+      --primary-soft: #e6f0f5;
+      --teal: #127468;
+      --amber: #c27803;
+      --amber-soft: #fef5e2;
+      --red: #b42318;
+      --red-soft: #fdecec;
+      --green: #166534;
+      --green-soft: #e7f6ec;
+      --purple: #5b4b9a;
+      --c0: #154c66;
+      --c1: #c27803;
+      --c2: #127468;
+      --c3: #b42318;
+      --c4: #5b4b9a;
+      --c5: #8a3c6b;
+      --font-serif: Georgia, 'Times New Roman', serif;
+      --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Cascadia Mono', 'Consolas', 'Courier New', monospace;
+      --radius: 8px;
+      --shadow: 0 2px 10px rgba(23, 24, 26, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      font-size: 15px;
+    }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 249, 245, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-pill {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+    }
+    .nav-pill:hover {
+      background: var(--surface-soft);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+    }
+    .hero-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--teal);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+      line-height: 1.2;
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+    .hero p.lead {
+      font-size: 1rem;
+      color: var(--ink-muted);
+      max-width: 960px;
+      margin: 0 0 16px;
+    }
+    .badge-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .badge.verified { background: var(--green-soft); border-color: #9dd4af; color: var(--green); }
+    .badge.web { background: var(--amber-soft); border-color: #f0cf85; color: #8c5300; }
+    .badge.audit { background: var(--primary-soft); border-color: #adc9d9; color: var(--primary); }
+
+    /* Section */
+    .module {
+      margin-bottom: 40px;
+      scroll-margin-top: 68px;
+    }
+    .module-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--line-strong);
+    }
+    .module-index {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .module-title {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      margin: 3px 0 0;
+    }
+
+    /* Intuition + Math box */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .grid-equal {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 960px) {
+      .grid-2, .grid-equal { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .card-soft {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .card h3, .card h4 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+    }
+
+    .math-box {
+      background: #171c22;
+      color: #f3f6fa;
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.65;
+      overflow-x: auto;
+      border-left: 3px solid #f2b705;
+    }
+    .math-box .m-note {
+      color: #9eb3c7;
+      font-size: 12px;
+      display: block;
+      margin-top: 6px;
+      font-family: var(--font-sans);
+    }
+
+    .callout {
+      padding: 11px 14px;
+      border-radius: 6px;
+      border-left: 4px solid var(--amber);
+      background: var(--amber-soft);
+      font-size: 13.5px;
+      margin: 12px 0;
+    }
+    .callout.info {
+      border-left-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .callout.danger {
+      border-left-color: var(--red);
+      background: var(--red-soft);
+    }
+
+    /* Controls & Buttons */
+    .controls-bar {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 18px;
+      margin-bottom: 14px;
+    }
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .ctrl-group label { color: var(--ink-muted); }
+    select, input[type="range"] { accent-color: var(--primary); }
+    select {
+      padding: 5px 8px;
+      border-radius: 5px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .mono-val {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--primary);
+      min-width: 34px;
+      display: inline-block;
+      text-align: right;
+    }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .btn:hover { background: var(--surface-muted); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-chip {
+      padding: 5px 11px;
+      font-size: 12.5px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .btn-chip.active, .btn-chip[aria-pressed="true"] {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Stats strip */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .stat-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 9px 11px;
+    }
+    .stat-k {
+      display: block;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+    .stat-v {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    /* Canvases */
+    .canvas-box {
+      position: relative;
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 340px;
+    }
+    canvas.tall { height: 390px; }
+    canvas.short { height: 250px; }
+    .tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: rgba(23, 24, 26, 0.92);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 6px 9px;
+      border-radius: 5px;
+      display: none;
+      z-index: 20;
+      white-space: nowrap;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 8px;
+      align-items: center;
+    }
+    .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+    .dot-swatch { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .sq-swatch { width: 10px; height: 10px; display: inline-block; border: 1.5px solid #17181a; }
+
+    /* Sub-tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-soft);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    tr:hover td { background: #fbfaf6; }
+    .tag {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .tag.pdf { background: var(--green-soft); color: var(--green); }
+    .tag.web { background: var(--amber-soft); color: #8c5300; }
+
+    .rules-pre {
+      background: #fafaf7;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      max-height: 220px;
+      overflow-y: auto;
+      line-height: 1.5;
+    }
+    footer.doc-foot {
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <circle cx="7" cy="7" r="3"/><circle cx="17" cy="8" r="3"/><circle cx="11" cy="17" r="3"/>
+        <path d="M9.5 8.5L14.2 8M8.2 9.8L10 14.3M15.6 10.6L12.6 14.6" stroke-dasharray="2 2"/>
+      </svg>
+      <span>K-Means++ Evolution Lab (Zero-CDN · Offline Ready)</span>
+    </div>
+    <nav class="nav-links" aria-label="Điều hướng nhanh">
+      <a class="nav-pill" href="#mod-1">01 · K-Means++ Duel</a>
+      <a class="nav-pill" href="#mod-2">02 · Stream &amp; Drift &amp; K Động</a>
+      <a class="nav-pill" href="#mod-3">03 · Federated &amp; DP</a>
+      <a class="nav-pill" href="#mod-4">04 · k-means-- Fair Init</a>
+      <a class="nav-pill" href="#mod-5">05 · XAI · Fairness · Deep</a>
+      <a class="nav-pill" href="#mod-6">06 · Audit &amp; Matrix</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-kicker">Tổng hợp Học thuật &amp; Trực quan hóa Tương tác · 25 Tài liệu (2003–2026)</div>
+    <h1>Sự Tiến hóa của K-Means &amp; K-Means++: Từ Tĩnh sang Luồng, Liên bang Bảo mật, Kháng ngoại lệ, Diễn giải &amp; Công bằng</h1>
+    <p class="lead">
+      Phòng thí nghiệm này giúp trực quan hóa <strong>trực giác hình học</strong> phía sau các công thức toán học phức tạp: vì sao K-Means++ vẫn kẹt trước dữ liệu luồng trôi khái niệm, $K$ biến thiên, dữ liệu phân tán Non-IID có bảo mật DP, ngoại lệ, tính giải thích và công bằng nhóm. Phiên bản này <strong>tự chứa 100% (không phụ thuộc CDN ngoài)</strong> và đã kiểm toán, sửa chữa toàn bộ sai lệch từ bản phác thảo cũ.
+    </p>
+    <div class="badge-row">
+      <span class="badge verified">17 Tài liệu Toàn văn [Full-PDF Verified]</span>
+      <span class="badge web">8 Tài liệu Nền &amp; Bổ sung [Web Verified]</span>
+      <span class="badge audit">Đã sửa: Runtime StreamKM++, Công bằng Init k-means--, NMF DP-FedC, Thêm IMM/ExKMC &amp; Fairlets/Clusterlets</span>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- MODULE 01: K-MEANS VS K-MEANS++ -->
+  <!-- ====================================================================== -->
+  <section class="module" id="mod-1">
+    <div class="module-header">
+      <div>
+        <div class="module-index">Module 01 · Điểm xuất phát &amp; Bẫy Cực tiểu Cục bộ</div>
+        <h2 class="module-title">Đấu trường K-Means vs. K-Means++: Xác suất D(x)² &amp; Kiểm chứng Monte Carlo</h2>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn-chip active" id="m1-layer-vor" aria-pressed="true" onclick="m1ToggleLayer('voronoi')">Vùng Voronoi</button>
+        <button type="button" class="btn-chip active" id="m1-layer-trail" aria-pressed="true" onclick="m1ToggleLayer('trails')">Quỹ đạo Tâm</button>
+        <button type="button" class="btn-chip active" id="m1-layer-aura" aria-pressed="true" onclick="m1ToggleLayer('aura')">Quầng Xác suất D²</button>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Tư duy trực giác trước khi chạy</h3>
+        <p>
+          <strong>K-Means (Lloyd):</strong> Chọn ngẫu nhiên $K$ tâm ban đầu đồng đều với xác suất 1/N. Nếu hai cụm gần nhau hoặc mật độ lớn hút cả hai tâm vào cùng một chỗ, một cụm xa bị bỏ rơi ("mất cụm") và thuật toán <em>kẹt vĩnh viễn</em> ở cực tiểu địa phương.
+        </p>
+        <p>
+          <strong>K-Means++ (Arthur &amp; Vassilvitskii, 2007):</strong> Chọn tâm đầu ngẫu nhiên, sau đó điểm càng xa mọi tâm đã chọn thì có xác suất <strong>tỷ lệ thuận với bình phương khoảng cách D(x)²</strong> để trở thành tâm tiếp theo — giống như lực đẩy tĩnh điện rải đều tâm ra khắp các đám dữ liệu. Kết quả được chứng minh đạt cận kỳ vọng <strong>8(ln k + 2)·OPT</strong>.
+        </p>
+      </div>
+      <div class="card">
+        <div class="math-box">
+          P(chọn x làm tâm kế) = D(x)² / ∑<sub>x'∈X</sub> D(x')²<br>
+          Mục tiêu WCSS: φ(X, C) = ∑<sub>x∈X</sub> min<sub>c∈C</sub> ||x − c||₂²<br>
+          <span class="m-note">Cận bảo chứng: E[φ<sub>K-Means++</sub>] ≤ 8(ln k + 2) φ<sub>OPT</sub>, nhưng vẫn đòi hỏi RAM tĩnh, quét đa lượt, biết trước K và nhạy cảm ngoại lệ.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <div class="ctrl-group">
+        <label for="m1-preset">Cấu trúc Cụm:</label>
+        <select id="m1-preset" onchange="m1InitScenario()">
+          <option value="trap">Bẫy Lệch Khoảng cách (1 cụm xa + 3 cụm gần)</option>
+          <option value="dengue">Mô phỏng Điểm nóng Không đều (K=4, mật độ khác)</option>
+          <option value="grid5">5 Cụm Phân tán Độc lập (K=5)</option>
+        </select>
+      </div>
+      <div class="ctrl-group">
+        <label for="m1-k">K =</label>
+        <input id="m1-k" type="range" min="2" max="6" value="4" oninput="m1SyncK(this.value)">
+        <span class="mono-val" id="m1-k-val">4</span>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn" onclick="m1InitScenario()">Tạo Dữ liệu &amp; Đặt lại</button>
+        <button type="button" class="btn" onclick="m1Step()">+1 Bước (Khởi tạo / Lloyd)</button>
+        <button type="button" class="btn btn-primary" onclick="m1Converge()">Chạy Hội tụ</button>
+        <button type="button" class="btn" onclick="m1RunMonteCarlo()">Kiểm chứng 20 lần (Monte Carlo)</button>
+      </div>
+    </div>
+
+    <div class="grid-equal">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h4>K-Means Chuẩn (Khởi tạo Ngẫu nhiên 1/N)</h4>
+          <span class="tag" id="m1-km-status" style="background:var(--surface-soft);">Chưa chạy</span>
+        </div>
+        <div class="stats-row">
+          <div class="stat-box"><span class="stat-k">Pha / Vòng lặp</span><span class="stat-v" id="m1-km-iter">0</span></div>
+          <div class="stat-box"><span class="stat-k">WCSS (↓ tốt hơn)</span><span class="stat-v" id="m1-km-wcss">—</span></div>
+          <div class="stat-box"><span class="stat-k">Silhouette (↑)</span><span class="stat-v" id="m1-km-sil">—</span></div>
+        </div>
+        <div class="canvas-box">
+          <canvas id="c-m1-km" aria-label="K-Means Random Init"></canvas>
+          <div class="tooltip" id="tip-m1-km"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h4>K-Means++ (Khởi tạo D² Tuần tự)</h4>
+          <span class="tag pdf" id="m1-kpp-status">Sẵn sàng</span>
+        </div>
+        <div class="stats-row">
+          <div class="stat-box"><span class="stat-k">Pha / Vòng lặp</span><span class="stat-v" id="m1-kpp-iter">0</span></div>
+          <div class="stat-box"><span class="stat-k">WCSS (↓ tốt hơn)</span><span class="stat-v" id="m1-kpp-wcss">—</span></div>
+          <div class="stat-box"><span class="stat-k">Silhouette (↑)</span><span class="stat-v" id="m1-kpp-sil">—</span></div>
+        </div>
+        <div class="canvas-box">
+          <canvas id="c-m1-kpp" aria-label="K-Means++ D2 Init"></canvas>
+          <div class="tooltip" id="tip-m1-kpp"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-equal" style="margin-top:16px;">
+      <div class="card">
+        <h4>Đường cong Giảm WCSS qua từng vòng Lloyd</h4>
+        <div class="canvas-box"><canvas id="c-m1-conv" class="short"></canvas></div>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+          <h4 style="margin:0;">Kiểm chứng Độ ổn định 20 Hạt giống (Local Minima)</h4>
+          <span class="mono-val" id="m1-mc-summary" style="width:auto;font-size:12px;">Bấm "Kiểm chứng 20 lần"</span>
+        </div>
+        <div class="canvas-box"><canvas id="c-m1-mc" class="short"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- MODULE 02: STREAMING CLUSTERING, DRIFT, CORESET TREE & DYNAMIC K -->
+  <!-- ====================================================================== -->
+  <section class="module" id="mod-2">
+    <div class="module-header">
+      <div>
+        <div class="module-index">Module 02 · Trọng tâm 1: Dữ liệu Luồng &amp; Concept Drift &amp; Số cụm K Biến Thiên</div>
+        <h2 class="module-title">DenStream vs. CluStream vs. StreamKM++ (Coreset Tree) dưới Trôi Khái niệm</h2>
+      </div>
+      <span class="badge verified">CluStream (2003) · DenStream (2006) · StreamKM++ (2012) · Temporal Silhouette (2024)</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Vì sao StreamKM++ cực nhanh trên luồng tĩnh lại sụp đổ dưới Concept Drift?</h3>
+        <p>
+          <strong>CluStream</strong> duy trì vi cụm <code>CFT</code> kết hợp khung Kim tự tháp và chạy Weighted K-Means (vẫn cần biết trước <code>K</code>, dễ bị nhiễu kéo tâm). <strong>DenStream</strong> tách <code>p-MC</code> (lõi dày) và <code>o-MC</code> (bộ đệm ngoại lệ), làm phai quá khứ bằng <strong>2<sup>-λt</sup></strong> và ghép DBSCAN $\implies$ <strong>tự động thích ứng $K(t)$ mới</strong> mà không nhiễu!
+        </p>
+        <p>
+          Ngược lại, <strong>StreamKM++</strong> nén $2m \to m$ qua <strong>Coreset Tree + Merge-and-Reduce</strong> (cực mạnh cho luồng tĩnh lớn như Tower 4.9M điểm), nhưng vì không có hệ số quên hàm mũ nên các bucket bậc cao giữ chặt cụm cũ đã chết (<em>Temporal Silhouette, ML 2024</em>)!
+        </p>
+      </div>
+      <div class="card">
+        <div class="math-box">
+          DenStream decay: f(Δt) = 2<sup>−λ·Δt</sup> | Pruning period T<sub>p</sub> = ⌈(1/λ)log₂(βμ/(βμ−1))⌉<br>
+          Temporal Silhouette: ts<sub>t</sub> = (1 + (β<sub>t</sub>−α<sub>t</sub>)/max(β<sub>t</sub>,α<sub>t</sub>))·(1−δ<sub>A</sub>)/(1+ςγ<sub>A</sub>) − 1<br>
+          StreamKM++ Bucket Cascade: L = ⌈log₂(n/m) + 2⌉ giỏ (B₀, B₁, ..., B<sub>L−1</sub>)
+          <span class="m-note">Lưu ý tương tác: Vòng tròn nét đứt = o-MC (ngoại lệ chờ kiểm chứng); Vòng tròn đặc = p-MC; Kim cương = Tâm cụm suy luận.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <div class="ctrl-group">
+        <label for="m2-algo">Thuật toán chính (Đối chứng Batch Tĩnh):</label>
+        <select id="m2-algo" onchange="m2Reset()">
+          <option value="denstream">DenStream (Damped + o-MC + Dynamic K tự động)</option>
+          <option value="clustream">CluStream (CFT Micro-Clusters + K cố định)</option>
+          <option value="streamkm">StreamKM++ (Merge-and-Reduce Bucket + Coreset Tree)</option>
+        </select>
+      </div>
+      <div class="ctrl-group">
+        <label for="m2-drift">Kịch bản Trôi khái niệm (Concept Drift):</label>
+        <select id="m2-drift" onchange="m2Reset()">
+          <option value="sudden">Sudden Drift (Đổi cấu trúc + Tăng K: 3 → 4)</option>
+          <option value="incremental">Incremental Drift (Cụm tịnh tiến liên tục)</option>
+          <option value="reoccurring">Reoccurring Drift (Cụm cũ tắt rồi tái xuất)</option>
+        </select>
+      </div>
+      <div class="ctrl-group">
+        <label for="m2-noise">Nhiễu (%):</label>
+        <input id="m2-noise" type="range" min="0" max="12" step="1" value="5" oninput="m2SetNoise(this.value)">
+        <span class="mono-val" id="m2-noise-val">5%</span>
+      </div>
+      <div class="ctrl-group">
+        <label for="m2-lambda">Suy giảm λ:</label>
+        <input id="m2-lambda" type="range" min="0.02" max="0.25" step="0.01" value="0.08" oninput="m2SetLambda(this.value)">
+        <span class="mono-val" id="m2-lambda-val">0.08</span>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="m2-play-btn" onclick="m2TogglePlay()">Chạy Luồng Thời gian thực</button>
+        <button type="button" class="btn" onclick="m2TriggerSuddenDrift()">Kích hoạt Drift tức thì</button>
+        <button type="button" class="btn" onclick="m2Reset()">Đặt lại t = 0</button>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-box"><span class="stat-k">Thời gian dòng (t)</span><span class="stat-v" id="m2-st-t">0</span></div>
+      <div class="stat-box"><span class="stat-k">K Thật vs. K Phát hiện</span><span class="stat-v" id="m2-st-k">3 / —</span></div>
+      <div class="stat-box"><span class="stat-k">Vi cụm (p-MC / o-MC)</span><span class="stat-v" id="m2-st-mc">0 / 0</span></div>
+      <div class="stat-box"><span class="stat-k">Purity Cửa sổ Hiện tại</span><span class="stat-v" id="m2-st-pur">—</span></div>
+      <div class="stat-box"><span class="stat-k">Temporal Silhouette (ước lượng)</span><span class="stat-v" id="m2-st-ts">—</span></div>
+      <div class="stat-box"><span class="stat-k">Static Batch K-Means++ Purity</span><span class="stat-v" id="m2-st-static" style="color:var(--red);">—</span></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h4 id="m2-canvas-title">Không gian Luồng Dữ liệu Thời gian thực (Cửa sổ t)</h4>
+        <div class="canvas-box"><canvas id="c-m2-stream" class="tall"></canvas></div>
+        <div class="legend">
+          <span class="leg-item"><span class="dot-swatch" style="background:var(--c0);"></span> Điểm cửa sổ gần đây</span>
+          <span class="leg-item"><span class="dot-swatch" style="background:#b42318;"></span> Nhiễu / Temporal Outliers</span>
+          <span class="leg-item"><span class="dot-swatch" style="border:2px solid var(--teal);background:rgba(18,116,104,0.18);width:13px;height:13px;"></span> p-MC (Đủ mật độ)</span>
+          <span class="leg-item"><span class="dot-swatch" style="border:1.5px dashed var(--amber);background:transparent;width:13px;height:13px;"></span> o-MC (Outlier Buffer)</span>
+          <span class="leg-item">◆ Tâm / Cụm Đang theo dõi</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>Cấu trúc Nội bộ &amp; Biến thiên Chất lượng theo t</h4>
+        <div class="canvas-box" style="margin-bottom:10px;"><canvas id="c-m2-history" class="short" style="height:185px;"></canvas></div>
+        <h4 style="margin-top:8px;">Mô phỏng Sơ đồ Bộ nhớ (Merge-and-Reduce / Micro-Cluster Monitor)</h4>
+        <div class="canvas-box"><canvas id="c-m2-buckets" class="short" style="height:175px;"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Verified Stream Benchmarks Panel -->
+    <div class="card" style="margin-top:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+        <div>
+          <h3 style="margin:0;">Đối chứng Số liệu Thực nghiệm Gốc từ Các Bài báo (Đã Kiểm toán)</h3>
+          <p style="margin:2px 0 0;font-size:13px;color:var(--ink-muted);" id="m2-bench-cap">DenStream (SDM 2006 Figs. 12–13): Bảo toàn ~96% Purity dưới 5% nhiễu trong khi CluStream rớt về ~42%.</p>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-chip active" id="btab-noise" aria-pressed="true" onclick="m2SetBench('noise')">1. Purity dưới Nhiễu (2006)</button>
+          <button type="button" class="btn-chip" id="btab-factor" aria-pressed="false" onclick="m2SetBench('factor')">2. Ngoại lệ theo t (CluStream)</button>
+          <button type="button" class="btn-chip" id="btab-speed" aria-pressed="false" onclick="m2SetBench('speed')">3. Thời gian StreamKM++ (Đã sửa!)</button>
+          <button type="button" class="btn-chip" id="btab-ts" aria-pressed="false" onclick="m2SetBench('ts')">4. Temporal Silhouette (197/200)</button>
+        </div>
+      </div>
+      <div class="canvas-box"><canvas id="c-m2-bench" class="short" style="height:260px;"></canvas></div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- MODULE 03: FEDERATED CLUSTERING (NON-IID + DP / ONE-SHOT K-FED) -->
+  <!-- ====================================================================== -->
+  <section class="module" id="mod-3">
+    <div class="module-header">
+      <div>
+        <div class="module-index">Module 03 · Trọng tâm 2: Phân tán Non-IID &amp; Bảo mật Vi phân</div>
+        <h2 class="module-title">DP-FedC (Thư giãn NMF + Privacy Amplification) vs. k-FED (One-Shot Heterogeneity)</h2>
+      </div>
+      <span class="badge verified">k-FED (ICML 2021) · DP-FedC (2023) · Adaptive-Harmony LDP (2022)</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Nghịch lý Non-IID &amp; Hai Cách Giải Quyết Đối Lập</h3>
+        <p>
+          <strong>Nếu chạy FedAvg ngây thơ:</strong> Client A có tâm cụm #1 ở Tây, Client B lại gán #1 cho Đông $\implies$ cộng trung bình lệch pha làm tâm toàn cục rơi xuống khoảng trống giữa bản đồ!
+        </p>
+        <p>
+          <strong>DP-FedC (2023):</strong> Viết lại K-Means thành <strong>NMF mềm F<sub>i</sub>(W, H<sub>i</sub>)</strong> với hàm phạt thưa <code>ρ</code> (<code>H<sub>i</sub></code> giữ cục bộ, chỉ truyền <code>W<sub>i</sub></code> kèm nhiễu Gaussian được <strong>khuếch đại bảo mật nhờ lấy mẫu con q</strong> và số bước giảm dần <code>Q₂<sup>t</sup></code> chống client drift).
+        </p>
+        <p>
+          <strong>k-FED (2021):</strong> Lật ngược bài toán — nếu mỗi thiết bị chỉ có vài cụm (<em>k' ≤ √k</em>), để từng client tìm $k^{(z)}$ tâm cục bộ rồi gửi lên Server chạy <strong>Farthest-First Traversal + 1 bước Lloyd</strong> trong đúng <strong>1 vòng (One-Shot)</strong>! Chú ý: k-FED bản gốc chưa có nhiễu DP.
+        </p>
+      </div>
+      <div class="card">
+        <div class="math-box">
+          DP-FedC: F<sub>i</sub>(W, H<sub>i</sub>) = ||X<sub>i</sub> − W·H<sub>i</sub>||<sub>F</sub>² + (ρ/2)(Tr(H<sub>i</sub>UH<sub>i</sub>ᵀ) − ||H<sub>i</sub>||<sub>F</sub>²) + (μ<sub>h</sub>/2)||H<sub>i</sub>||<sub>F</sub>²<br>
+          Gaussian Noise Variance: σ<sub>i,t</sub>² = [32 G² (Q₂<sup>t</sup>)² q<sub>i,t</sub>² ln(1.25 q<sub>i,t</sub>/δ)] / ((η<sup>t</sup>)² ε²)<br>
+          k-FED Theorem 3.1: Inactive pair separation nới lỏng từ Ω(√k) → Ω(k<sup>1/4</sup>)
+          <span class="m-note">Bản mới thay mô phỏng Lloyd cứng cũ bằng cập nhật phân rã NMF mềm H<sub>i</sub> ≥ 0, Q₂<sup>t</sup> giảm dần và hỗ trợ ngắt kết nối (stragglers) ở k-FED.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <div class="ctrl-group">
+        <label for="m3-algo">Giao thức:</label>
+        <select id="m3-algo" onchange="m3Reset()">
+          <option value="dpfedc">DP-FedC (NMF Mềm H_i, W_i + DP Noise + Privacy Amp.)</option>
+          <option value="kfed">k-FED (One-Shot Farthest-First · Chịu Straggler)</option>
+          <option value="naive">Naive FedAvg K-Means (Đối chứng Thất bại do Non-IID)</option>
+        </select>
+      </div>
+      <div class="ctrl-group">
+        <label for="m3-skew">Mức Non-IID:</label>
+        <select id="m3-skew" onchange="m3Reset()">
+          <option value="extreme">Non-IID Cực đoan (Mỗi Client chỉ chứa 1–2 / 4 cụm)</option>
+          <option value="mild">Non-IID Nhẹ (Lệch 60/40 tỷ lệ cụm)</option>
+          <option value="iid">IID Đồng đều (4 Client đủ 4 cụm)</option>
+        </select>
+      </div>
+      <div class="ctrl-group">
+        <label for="m3-eps">Ngân sách ε:</label>
+        <input id="m3-eps" type="range" min="1" max="20" step="0.5" value="8" oninput="m3SetEps(this.value)">
+        <span class="mono-val" id="m3-eps-val">8.0</span>
+      </div>
+      <div class="ctrl-group">
+        <label for="m3-q">Tỷ lệ chọn q:</label>
+        <input id="m3-q" type="range" min="0.25" max="1" step="0.25" value="0.75" oninput="m3SetSubQ(this.value)">
+        <span class="mono-val" id="m3-q-val">0.75</span>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn" onclick="m3StepRound()">+1 Vòng Giao tiếp</button>
+        <button type="button" class="btn btn-primary" onclick="m3RunAuto()">Chạy Hội tụ (10 Vòng)</button>
+        <button type="button" class="btn" onclick="m3Reset()">Khởi tạo Lại Mạng</button>
+      </div>
+    </div>
+
+    <div class="controls-bar" style="padding:8px 14px;background:var(--surface);">
+      <span style="font-size:12.5px;font-weight:700;color:var(--ink-muted);">Giả lập Stragglers / Rớt mạng Client (click để bật/tắt):</span>
+      <button type="button" class="btn-chip active" id="cli-tog-0" aria-pressed="true" onclick="m3ToggleClient(0)">Client 1 (Online)</button>
+      <button type="button" class="btn-chip active" id="cli-tog-1" aria-pressed="true" onclick="m3ToggleClient(1)">Client 2 (Online)</button>
+      <button type="button" class="btn-chip active" id="cli-tog-2" aria-pressed="true" onclick="m3ToggleClient(2)">Client 3 (Online)</button>
+      <button type="button" class="btn-chip active" id="cli-tog-3" aria-pressed="true" onclick="m3ToggleClient(3)">Client 4 (Online)</button>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-box"><span class="stat-k">Vòng (Round t)</span><span class="stat-v" id="m3-st-r">0</span></div>
+      <div class="stat-box"><span class="stat-k">Bước cục bộ Q₂ᵗ</span><span class="stat-v" id="m3-st-q2">6</span></div>
+      <div class="stat-box"><span class="stat-k">Độ lệch chuẩn σ_DP</span><span class="stat-v" id="m3-st-sigma">—</span></div>
+      <div class="stat-box"><span class="stat-k">ε khuếch đại (ε' ≈ 2qε)</span><span class="stat-v" id="m3-st-amp">—</span></div>
+      <div class="stat-box"><span class="stat-k">Độ chính xác Toàn cục</span><span class="stat-v" id="m3-st-acc" style="color:var(--green);">—</span></div>
+      <div class="stat-box"><span class="stat-k">Sai số Tâm (Centroid Err)</span><span class="stat-v" id="m3-st-err">—</span></div>
+    </div>
+
+    <div class="grid-equal">
+      <div class="card">
+        <h4>Dữ liệu Riêng tư tại 4 Client &amp; Tâm Cục bộ Wᵢ / Θ⁽ᶻ⁾</h4>
+        <div class="canvas-box"><canvas id="c-m3-clients"></canvas></div>
+      </div>
+      <div class="card">
+        <h4>Parameter Server: Tổng hợp Tâm Toàn cục W (Không thấy điểm thô)</h4>
+        <div class="canvas-box"><canvas id="c-m3-server"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <h4>Đối chứng Đánh đổi Privacy–Utility (Bảng I, DP-FedC 2023 trên TCGA &amp; MNIST, ε̄ = 20)</h4>
+      <div class="canvas-box"><canvas id="c-m3-bench" class="short" style="height:245px;"></canvas></div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- MODULE 04: OUTLIER IMMUNITY (k-means-- WITH FAIR INITIALIZATION) -->
+  <!-- ====================================================================== -->
+  <section class="module" id="mod-4">
+    <div class="module-header">
+      <div>
+        <div class="module-index">Module 04 · Kháng ngoại lệ Đồng thời &amp; Kiểm toán Công bằng</div>
+        <h2 class="module-title">k-means-- (Chawla &amp; Gionis, SDM 2013): Khởi tạo Công bằng 100%</h2>
+      </div>
+      <span class="badge audit">Đã vá lỗi thiên vị khởi tạo từ HTML #1</span>
+    </div>
+
+    <div class="callout info">
+      <strong>Sửa lỗi minh bạch học thuật:</strong> Trong bản HTML cũ, hàm <code>initOutlierCentroids()</code> tự động đặt tâm khởi tạo của <code>k-means--</code> sát ngay <code>trueCenters</code> thật trong khi bắt <code>K-Means++</code> xuất phát từ khởi tạo có nhiễu! Tại đây, cả hai thuật toán bắt buộc xuất phát từ <strong>chính xác cùng 1 bộ tâm khởi đầu</strong> để so sánh thực sự công bằng cơ chế loại bỏ $l$ điểm xa nhất. Hãy <strong>click lên canvas</strong> để tự tay chèn thêm ngoại lệ cực xa!
+    </div>
+
+    <div class="controls-bar">
+      <div class="ctrl-group">
+        <label for="m4-k">Cụm K =</label>
+        <input id="m4-k" type="range" min="2" max="4" value="3" oninput="document.getElementById('m4-k-val').textContent=this.value; m4Reset();">
+        <span class="mono-val" id="m4-k-val">3</span>
+      </div>
+      <div class="ctrl-group">
+        <label for="m4-l">Loại bỏ l =</label>
+        <input id="m4-l" type="range" min="0" max="24" value="10" oninput="m4SetL(this.value)">
+        <span class="mono-val" id="m4-l-val">10</span>
+      </div>
+      <div class="ctrl-group">
+        <label for="m4-n">Nhiễu sẵn có:</label>
+        <input id="m4-n" type="range" min="0" max="16" value="8" oninput="document.getElementById('m4-n-val').textContent=this.value; m4Reset();">
+        <span class="mono-val" id="m4-n-val">8</span>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn" onclick="m4Reset()">Sinh Dữ liệu &amp; Chung Khởi tạo</button>
+        <button type="button" class="btn" onclick="m4Step()">+1 Vòng Lloyd</button>
+        <button type="button" class="btn btn-primary" onclick="m4Converge()">Chạy Hội tụ</button>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-box"><span class="stat-k">Vòng lặp hiện tại</span><span class="stat-v" id="m4-st-iter">0</span></div>
+      <div class="stat-box"><span class="stat-k">Độ lệch Tâm K-Means++ (↓)</span><span class="stat-v" id="m4-st-err-km" style="color:var(--red);">—</span></div>
+      <div class="stat-box"><span class="stat-k">Độ lệch Tâm k-means-- (↓)</span><span class="stat-v" id="m4-st-err-mm" style="color:var(--green);">—</span></div>
+      <div class="stat-box"><span class="stat-k">Outliers Bắt trúng / l</span><span class="stat-v" id="m4-st-recall">—</span></div>
+    </div>
+
+    <div class="grid-equal">
+      <div class="card">
+        <h4>K-Means++ Chuẩn (Bị kéo lệch bởi ngoại lệ vì d²)</h4>
+        <div class="canvas-box"><canvas id="c-m4-km" style="cursor:crosshair;"></canvas></div>
+      </div>
+      <div class="card">
+        <h4>k-means-- (Cùng khởi tạo, gạch bỏ l điểm xa nhất O)</h4>
+        <div class="canvas-box"><canvas id="c-m4-mm" style="cursor:crosshair;"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- MODULE 05: EXPLAINABLE (IMM/ExKMC) · FAIRNESS (Fairlets/Clusterlets) · DEEP (DECS) -->
+  <!-- ====================================================================== -->
+  <section class="module" id="mod-5">
+    <div class="module-header">
+      <div>
+        <div class="module-index">Module 05 · Ba Trụ cột Mở rộng Hiện đại (Trước đây chưa có Mô phỏng)</div>
+        <h2 class="module-title">Khả diễn giải (IMM/ExKMC) · Công bằng (Fairlets/Clusterlets) · Biểu diễn Sâu (DEC→DECS)</h2>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="btn-chip active" id="m5-tab-xai" onclick="m5SwitchTab('xai')">A. Cây Ngưỡng IMM &amp; ExKMC</button>
+      <button type="button" class="btn-chip" id="m5-tab-fair" onclick="m5SwitchTab('fair')">B. Công bằng: Fairlets vs. Clusterlets</button>
+      <button type="button" class="btn-chip" id="m5-tab-deep" onclick="m5SwitchTab('deep')">C. Deep Clustering: DEC → IDEC → DECS (IJCAI-24)</button>
+    </div>
+
+    <!-- TAB A: IMM / ExKMC -->
+    <div class="tab-pane active" id="m5-pane-xai">
+      <div class="controls-bar">
+        <div class="ctrl-group">
+          <label for="m5-leaves">Số lá cây k' (k=3 ở IMM → k'=3k ở ExKMC):</label>
+          <input id="m5-leaves" type="range" min="3" max="10" value="3" oninput="document.getElementById('m5-leaves-val').textContent=this.value; m5UpdateXai();">
+          <span class="mono-val" id="m5-leaves-val">3</span>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="m5RegenXai()">Đổi Phân bố Xoắn/Chéo</button>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h4>Không gian Chia hộp Trục song song (Đường cắt đơn biến x₁ ≤ θ hoặc x₂ ≤ θ)</h4>
+          <div class="canvas-box"><canvas id="c-m5-xai"></canvas></div>
+        </div>
+        <div class="card">
+          <h4>Đánh đổi Diễn giải vs. Chi phí (Surrogate Cost Ratio) &amp; Luật IF–THEN</h4>
+          <div class="stats-row">
+            <div class="stat-box"><span class="stat-k">Chế độ hiện tại</span><span class="stat-v" id="m5-xai-mode">IMM (k'=3)</span></div>
+            <div class="stat-box"><span class="stat-k">Tỷ lệ Giá (Tree / K-Means)</span><span class="stat-v" id="m5-xai-ratio">—</span></div>
+          </div>
+          <div class="canvas-box" style="margin-bottom:10px;"><canvas id="c-m5-xai-curve" class="short" style="height:150px;"></canvas></div>
+          <div class="rules-pre" id="m5-xai-rules"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB B: FAIR CLUSTERING -->
+    <div class="tab-pane" id="m5-pane-fair">
+      <div class="controls-bar">
+        <div class="ctrl-group">
+          <label for="m5-fair-mode">Phương pháp:</label>
+          <select id="m5-fair-mode" onchange="m5RenderFair()">
+            <option value="vanilla">Vanilla K-Means++ (Mù màu → Balance = 0)</option>
+            <option value="fairlets">Fairlets (NIPS 2017: Ghép cặp cân bằng trước khi gom)</option>
+            <option value="clusterlets">Clusterlets (2025: Gom cụm đơn sắc trước, Centroid Match sau)</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <label for="m5-fair-skew">Lệch vị trí Nhóm Đỏ vs Xanh:</label>
+          <input id="m5-fair-skew" type="range" min="0" max="1" step="0.1" value="0.8" oninput="document.getElementById('m5-fair-skew-val').textContent=this.value; m5InitFair();">
+          <span class="mono-val" id="m5-fair-skew-val">0.8</span>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="m5InitFair()">Sinh Lại Mẫu Nhóm</button>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box"><span class="stat-k">Minimum Cluster Balance (↑ công bằng)</span><span class="stat-v" id="m5-fair-bal">—</span></div>
+        <div class="stat-box"><span class="stat-k">Giá K-Means (Spatial WCSS)</span><span class="stat-v" id="m5-fair-cost">—</span></div>
+        <div class="stat-box"><span class="stat-k">Fairness Price Ratio</span><span class="stat-v" id="m5-fair-ratio">—</span></div>
+      </div>
+      <div class="card">
+        <h4>So sánh Ranh giới Cụm &amp; Tỷ lệ Đại diện Nhóm Đỏ (●) vs Nhóm Xanh (■)</h4>
+        <div class="canvas-box"><canvas id="c-m5-fair"></canvas></div>
+        <p style="font-size:13px;color:var(--ink-muted);margin:10px 0 0;" id="m5-fair-note"></p>
+      </div>
+    </div>
+
+    <!-- TAB C: DEEP EMBEDDING (DEC -> IDEC -> DECS) -->
+    <div class="tab-pane" id="m5-pane-deep">
+      <div class="grid-equal">
+        <div class="card">
+          <h4>Thực nghiệm Gốc trên Ảnh số (Table 1 trong DECS, IJCAI-24)</h4>
+          <div class="canvas-box"><canvas id="c-m5-deep-bar"></canvas></div>
+          <p style="font-size:12.5px;color:var(--ink-muted);margin-top:8px;">
+            K-Means gốc trên pixel thô MNIST chỉ đạt <strong>53.2%</strong>; DEC (giảm chiều DAE + KL) đạt <strong>86.3%</strong>; IDEC giữ Decoder bảo toàn cấu trúc cục bộ đạt <strong>88.1%</strong>; DECS bỏ giả nhãn P, tối ưu Sample Stability $O(kn)$ vọt lên <strong>99.0%</strong> (USPS <strong>99.2%</strong>).
+          </p>
+        </div>
+        <div class="card">
+          <h4>Hàm Xác định Tính (Determinacy fq(q)) theo Ngưỡng Otsu t trong DECS</h4>
+          <div class="controls-bar" style="margin-bottom:8px;">
+            <div class="ctrl-group">
+              <label for="m5-otsu">Ngưỡng Otsu t:</label>
+              <input id="m5-otsu" type="range" min="0.2" max="0.8" step="0.05" value="0.5" oninput="document.getElementById('m5-otsu-val').textContent=this.value; m5RenderDeep();">
+              <span class="mono-val" id="m5-otsu-val">0.50</span>
+            </div>
+          </div>
+          <div class="canvas-box"><canvas id="c-m5-deep-fq" class="short" style="height:265px;"></canvas></div>
+          <p style="font-size:12.5px;color:var(--ink-muted);margin-top:8px;">
+            Tại vùng mập mờ $q_{ij} \approx t$, độ xác định $fq \approx 0$; tối thiểu hóa bất ổn $L_c = 1 - \frac{1}{n}\mathbf{1}\cdot\mathbf{sq}$ đẩy $q_{ij}$ tiến về cực $0$ hoặc $1$ với chặn đạo hàm Lipschitz.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- MODULE 06: AUDIT LEDGER, 25-PAPER MATRIX & FUTURE ARCHITECTURE -->
+  <!-- ====================================================================== -->
+  <section class="module" id="mod-6">
+    <div class="module-header">
+      <div>
+        <div class="module-index">Module 06 · Tổng hợp 25 Công trình, Kiểm toán &amp; Kiến trúc Đề xuất</div>
+        <h2 class="module-title">Ma trận Toàn cảnh Tài liệu &amp; Đề xuất Khung FedDenStream-DP</h2>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+        <h3 style="margin:0;">Danh mục Đối chiếu 25 Công bố Khoa học (Lọc theo Nhánh / Mức độ Xác minh)</h3>
+        <div class="btn-row">
+          <button type="button" class="btn-chip active" id="flt-all" onclick="m6Filter('all')">Tất cả (25)</button>
+          <button type="button" class="btn-chip" id="flt-pdf" onclick="m6Filter('pdf')">Full-PDF (17)</button>
+          <button type="button" class="btn-chip" id="flt-web" onclick="m6Filter('web')">Web Verified (8)</button>
+          <button type="button" class="btn-chip" id="flt-stream" onclick="m6Filter('stream')">Streaming</button>
+          <button type="button" class="btn-chip" id="flt-fed" onclick="m6Filter('fed')">Federated</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Thuật toán / Công trình</th>
+              <th>Năm · Nơi công bố</th>
+              <th>Nhánh</th>
+              <th>Cơ chế chính &amp; Hạn chế mở</th>
+              <th>Xác minh</th>
+            </tr>
+          </thead>
+          <tbody id="m6-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card-soft">
+      <h3 style="margin-top:0;">Hướng Nghiên cứu Công bố Tiềm năng: Kiến trúc Bốn tầng FedDenStream-DP</h3>
+      <p style="margin-bottom:8px;">
+        Kết nối khoảng trống giữa <strong>DenStream (2006) / SDOstreamclust (2025)</strong> và <strong>k-FED (2021) / DP-FedC (2023)</strong>:
+      </p>
+      <ol style="margin:0;padding-left:20px;font-size:13.5px;">
+        <li><strong>Client Damped Micro-Clustering:</strong> Duy trì <code>p-MC</code> + <code>o-MC</code> theo trọng số <code>2^(-λt)</code> để thích ứng Concept Drift và cô lập nhiễu cục bộ.</li>
+        <li><strong>Bounded-Sensitivity DP Sketching:</strong> Chỉ tải tâm <code>p-MC</code> có trọng số <code>w ≥ βμ</code> nhằm giới hạn độ nhạy L2 xuống <code>Δ₂ ≤ 2R/(βμ)</code> trước khi cộng nhiễu Gaussian + khuếch đại PCP sampling.</li>
+        <li><strong>Server Density-Graph Merge:</strong> Nối đồ thị các <code>p-MC</code> liên client qua bán kính hiệu chỉnh <code>ε_eff(σ_DP)</code> để sinh tự động <strong>số cụm K(t) biến thiên</strong>.</li>
+        <li><strong>Đánh giá Thực nghiệm Chuẩn:</strong> Chạy giả lập trên <code>CapyMOA DriftStream</code> và đo bằng <strong>Temporal Silhouette (TS)</strong>, kèm tùy chọn giải thích cụm <code>ExKMC</code> ở pha hậu kiểm.</li>
+      </ol>
+    </div>
+
+    <footer class="doc-foot">
+      Tài liệu được thiết kế hoàn toàn ngoại tuyến (Zero-CDN), đồng bộ 100% số liệu kiểm chứng với <em>Bao_cao_Nghien_cuu_Mo_rong_KMeans.md</em> và <em>Bao_cao_Nghien_cuu_Mo_rong_KMeans.tex</em>.
+    </footer>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  // =========================================================================
+  // SHARED CANVAS, PRNG & MATH HELPERS
+  // =========================================================================
+  const PALETTE = ['#154c66', '#c27803', '#127468', '#b42318', '#5b4b9a', '#8a3c6b'];
+
+  function setupCanvas(canvas) {
+    if (!canvas) return null;
+    const rect = canvas.getBoundingClientRect();
+    const w = rect.width || canvas.parentElement.clientWidth || 560;
+    const h = rect.height || parseInt(getComputedStyle(canvas).height, 10) || 340;
+    if (w < 10 || h < 10) return null;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+    }
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  function makeRng(seed) {
+    let s = seed >>> 0;
+    return function () {
+      s = (s * 1664525 + 1013904223) >>> 0;
+      return s / 4294967296;
+    };
+  }
+  function randn(rng) {
+    let u = 0, v = 0;
+    while (u === 0) u = rng();
+    while (v === 0) v = rng();
+    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+  }
+  function clamp01(v) { return Math.max(0.03, Math.min(0.97, v)); }
+  function dist2(a, b) { const dx = a.x - b.x, dy = a.y - b.y; return dx * dx + dy * dy; }
+  function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+
+  function computeWcssAndSil(points, centroids) {
+    if (!points.length || !centroids.length) return { wcss: 0, sil: 0, assign: [] };
+    const assign = new Int32Array(points.length);
+    let wcss = 0;
+    for (let i = 0; i < points.length; i++) {
+      let best = 0, bestD = Infinity;
+      for (let c = 0; c < centroids.length; c++) {
+        const d = dist2(points[i], centroids[c]);
+        if (d < bestD) { bestD = d; best = c; }
+      }
+      assign[i] = best;
+      wcss += bestD;
+    }
+    // Sampled silhouette for responsiveness (up to 160 pts)
+    const step = Math.max(1, Math.floor(points.length / 120));
+    let silSum = 0, silCnt = 0;
+    for (let i = 0; i < points.length; i += step) {
+      const ci = assign[i];
+      const clusterSums = new Float64Array(centroids.length);
+      const clusterCnts = new Int32Array(centroids.length);
+      for (let j = 0; j < points.length; j++) {
+        if (i === j) continue;
+        const cj = assign[j];
+        clusterSums[cj] += dist(points[i], points[j]);
+        clusterCnts[cj]++;
+      }
+      const a = clusterCnts[ci] > 0 ? clusterSums[ci] / clusterCnts[ci] : 0;
+      let b = Infinity;
+      for (let c = 0; c < centroids.length; c++) {
+        if (c !== ci && clusterCnts[c] > 0) b = Math.min(b, clusterSums[c] / clusterCnts[c]);
+      }
+      if (b < Infinity && Math.max(a, b) > 1e-9) {
+        silSum += (b - a) / Math.max(a, b);
+        silCnt++;
+      }
+    }
+    return { wcss: wcss * 100, sil: silCnt ? silSum / silCnt : 0, assign };
+  }
+
+  function kmeansPlusPlusSeeds(points, k, rng) {
+    const seeds = [];
+    if (!points.length) return seeds;
+    const p0 = points[Math.floor(rng() * points.length)];
+    seeds.push({ x: p0.x, y: p0.y });
+    while (seeds.length < k) {
+      const ds = new Float64Array(points.length);
+      let sum = 0;
+      for (let i = 0; i < points.length; i++) {
+        let md = Infinity;
+        for (let s = 0; s < seeds.length; s++) md = Math.min(md, dist2(points[i], seeds[s]));
+        ds[i] = md;
+        sum += md;
+      }
+      let r = rng() * sum, pick = 0;
+      for (let i = 0; i < ds.length; i++) {
+        r -= ds[i];
+        if (r <= 0) { pick = i; break; }
+      }
+      seeds.push({ x: points[pick].x, y: points[pick].y });
+    }
+    return seeds;
+  }
+
+  function drawVoronoiBg(ctx, w, h, centroids, pad) {
+    if (!centroids.length) return;
+    const cell = 10;
+    const iw = w - 2 * pad, ih = h - 2 * pad;
+    for (let px = pad; px < w - pad; px += cell) {
+      for (let py = pad; py < h - pad; py += cell) {
+        const nx = (px + cell * 0.5 - pad) / iw;
+        const ny = (py + cell * 0.5 - pad) / ih;
+        let best = 0, bestD = Infinity;
+        for (let c = 0; c < centroids.length; c++) {
+          const dx = nx - centroids[c].x, dy = ny - centroids[c].y;
+          const d = dx * dx + dy * dy;
+          if (d < bestD) { bestD = d; best = c; }
+        }
+        ctx.fillStyle = PALETTE[best % PALETTE.length] + '18';
+        ctx.fillRect(px, py, cell, cell);
+      }
+    }
+  }
+
+  function drawDiamond(ctx, x, y, r, color) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(Math.PI / 4);
+    ctx.fillStyle = color;
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 2;
+    ctx.fillRect(-r, -r, r * 2, r * 2);
+    ctx.strokeRect(-r, -r, r * 2, r * 2);
+    ctx.restore();
+  }
+
+  // =========================================================================
+  // MODULE 01: K-MEANS VS K-MEANS++ DUEL + MONTE CARLO
+  // =========================================================================
+  const m1State = {
+    k: 4,
+    preset: 'trap',
+    points: [],
+    layers: { voronoi: true, trails: true, aura: true },
+    km: { centers: [], trails: [], iter: 0, phase: 'init', wcssHist: [], converged: false },
+    kpp: { centers: [], trails: [], iter: 0, phase: 'seeding', wcssHist: [], converged: false },
+    mcResults: null,
+    seedCounter: 101
+  };
+
+  window.m1ToggleLayer = function (name) {
+    m1State.layers[name] = !m1State.layers[name];
+    const mapId = { voronoi: 'm1-layer-vor', trails: 'm1-layer-trail', aura: 'm1-layer-aura' };
+    const btn = document.getElementById(mapId[name]);
+    if (btn) {
+      btn.classList.toggle('active', m1State.layers[name]);
+      btn.setAttribute('aria-pressed', m1State.layers[name] ? 'true' : 'false');
+    }
+    m1Render();
+  };
+
+  window.m1SyncK = function (val) {
+    m1State.k = parseInt(val, 10);
+    document.getElementById('m1-k-val').textContent = val;
+    m1InitScenario();
+  };
+
+  window.m1InitScenario = function () {
+    m1State.preset = document.getElementById('m1-preset').value;
+    m1State.seedCounter += 7;
+    const rng = makeRng(m1State.seedCounter);
+    const pts = [];
+    let specs;
+    if (m1State.preset === 'trap') {
+      specs = [
+        { x: 0.16, y: 0.25, n: 45, s: 0.045 },
+        { x: 0.24, y: 0.72, n: 45, s: 0.045 },
+        { x: 0.45, y: 0.48, n: 45, s: 0.048 },
+        { x: 0.84, y: 0.28, n: 32, s: 0.040 },
+        { x: 0.80, y: 0.76, n: 32, s: 0.042 },
+        { x: 0.56, y: 0.16, n: 28, s: 0.038 }
+      ];
+    } else if (m1State.preset === 'dengue') {
+      specs = [
+        { x: 0.22, y: 0.28, n: 75, s: 0.065 },
+        { x: 0.74, y: 0.30, n: 45, s: 0.055 },
+        { x: 0.68, y: 0.78, n: 35, s: 0.050 },
+        { x: 0.25, y: 0.78, n: 26, s: 0.040 },
+        { x: 0.50, y: 0.50, n: 30, s: 0.045 },
+        { x: 0.88, y: 0.56, n: 25, s: 0.040 }
+      ];
+    } else {
+      specs = [
+        { x: 0.18, y: 0.20, n: 35, s: 0.045 },
+        { x: 0.82, y: 0.20, n: 35, s: 0.045 },
+        { x: 0.50, y: 0.50, n: 35, s: 0.045 },
+        { x: 0.18, y: 0.80, n: 35, s: 0.045 },
+        { x: 0.82, y: 0.80, n: 35, s: 0.045 },
+        { x: 0.50, y: 0.18, n: 30, s: 0.040 }
+      ];
+    }
+    const useClusters = Math.max(m1State.k, specs.length === 6 ? Math.min(6, Math.max(4, m1State.k)) : m1State.k);
+    for (let c = 0; c < Math.min(specs.length, useClusters); c++) {
+      const sp = specs[c];
+      for (let i = 0; i < sp.n; i++) {
+        pts.push({
+          x: clamp01(sp.x + randn(rng) * sp.s),
+          y: clamp01(sp.y + randn(rng) * sp.s),
+          trueCluster: c
+        });
+      }
+    }
+    m1State.points = pts;
+
+    // Deliberately pick random uniform sample for naive K-Means
+    const kmCenters = [];
+    const pool = pts.slice();
+    for (let i = 0; i < m1State.k; i++) {
+      const idx = Math.floor(rng() * pool.length);
+      const p = pool.splice(idx, 1)[0];
+      kmCenters.push({ x: p.x, y: p.y });
+    }
+    m1State.km = {
+      centers: kmCenters,
+      trails: kmCenters.map(c => [{ x: c.x, y: c.y }]),
+      iter: 0, phase: 'lloyd', wcssHist: [], converged: false
+    };
+    const mKm = computeWcssAndSil(pts, kmCenters);
+    m1State.km.wcssHist.push(mKm.wcss);
+
+    // K-Means++ starts with 1 seed so user can watch D² seeding step by step
+    const pFirst = pts[Math.floor(rng() * pts.length)];
+    m1State.kpp = {
+      centers: [{ x: pFirst.x, y: pFirst.y }],
+      trails: [[{ x: pFirst.x, y: pFirst.y }]],
+      iter: 0, phase: 'seeding', wcssHist: [], converged: false,
+      rngSeed: m1State.seedCounter + 31
+    };
+    m1State.mcResults = null;
+    m1Render();
+  };
+
+  function lloydStep(points, state) {
+    if (state.converged || !state.centers.length) return;
+    const k = state.centers.length;
+    const sums = Array.from({ length: k }, () => ({ x: 0, y: 0, n: 0 }));
+    for (let i = 0; i < points.length; i++) {
+      let best = 0, bestD = Infinity;
+      for (let c = 0; c < k; c++) {
+        const d = dist2(points[i], state.centers[c]);
+        if (d < bestD) { bestD = d; best = c; }
+      }
+      sums[best].x += points[i].x;
+      sums[best].y += points[i].y;
+      sums[best].n++;
+    }
+    let moved = 0;
+    for (let c = 0; c < k; c++) {
+      if (sums[c].n > 0) {
+        const nx = sums[c].x / sums[c].n, ny = sums[c].y / sums[c].n;
+        moved += Math.hypot(nx - state.centers[c].x, ny - state.centers[c].y);
+        state.centers[c].x = nx;
+        state.centers[c].y = ny;
+        state.trails[c].push({ x: nx, y: ny });
+      }
+    }
+    state.iter++;
+    const res = computeWcssAndSil(points, state.centers);
+    state.wcssHist.push(res.wcss);
+    if (moved < 1e-4 || state.iter >= 25) state.converged = true;
+  }
+
+  window.m1Step = function () {
+    const pts = m1State.points;
+    // Left side: K-Means step
+    if (!m1State.km.converged) lloydStep(pts, m1State.km);
+
+    // Right side: K-Means++ step (seeding D² until K centers, then Lloyd)
+    const kpp = m1State.kpp;
+    if (kpp.phase === 'seeding') {
+      const rng = makeRng(kpp.rngSeed + kpp.centers.length * 13);
+      const ds = new Float64Array(pts.length);
+      let sum = 0;
+      for (let i = 0; i < pts.length; i++) {
+        let md = Infinity;
+        for (let s = 0; s < kpp.centers.length; s++) md = Math.min(md, dist2(pts[i], kpp.centers[s]));
+        ds[i] = md;
+        sum += md;
+      }
+      let r = rng() * sum, pick = 0;
+      for (let i = 0; i < ds.length; i++) { r -= ds[i]; if (r <= 0) { pick = i; break; } }
+      kpp.centers.push({ x: pts[pick].x, y: pts[pick].y });
+      kpp.trails.push([{ x: pts[pick].x, y: pts[pick].y }]);
+      if (kpp.centers.length >= m1State.k) {
+        kpp.phase = 'lloyd';
+        const res = computeWcssAndSil(pts, kpp.centers);
+        kpp.wcssHist.push(res.wcss);
+      }
+    } else if (!kpp.converged) {
+      lloydStep(pts, kpp);
+    }
+    m1Render();
+  };
+
+  window.m1Converge = function () {
+    for (let t = 0; t < 35; t++) {
+      if (m1State.km.converged && m1State.kpp.phase === 'lloyd' && m1State.kpp.converged) break;
+      m1Step();
+    }
+  };
+
+  window.m1RunMonteCarlo = function () {
+    const pts = m1State.points;
+    const k = m1State.k;
+    const runs = 20;
+    const kmVals = [], kppVals = [];
+    for (let r = 0; r < runs; r++) {
+      const rng = makeRng(5000 + r * 97 + m1State.seedCounter);
+      // Random
+      const pool = pts.slice();
+      const c1 = [];
+      for (let i = 0; i < k; i++) c1.push({ ...pool.splice(Math.floor(rng() * pool.length), 1)[0] });
+      const s1 = { centers: c1, trails: c1.map(c => [c]), iter: 0, wcssHist: [], converged: false };
+      for (let it = 0; it < 20; it++) lloydStep(pts, s1);
+      kmVals.push(computeWcssAndSil(pts, s1.centers).wcss);
+
+      // K-Means++
+      const c2 = kmeansPlusPlusSeeds(pts, k, rng);
+      const s2 = { centers: c2, trails: c2.map(c => [c]), iter: 0, wcssHist: [], converged: false };
+      for (let it = 0; it < 20; it++) lloydStep(pts, s2);
+      kppVals.push(computeWcssAndSil(pts, s2.centers).wcss);
+    }
+    const minOpt = Math.min(...kmVals, ...kppVals);
+    const trapThresh = minOpt * 1.18;
+    const kmTraps = kmVals.filter(v => v > trapThresh).length;
+    const kppTraps = kppVals.filter(v => v > trapThresh).length;
+    m1State.mcResults = { kmVals, kppVals, minOpt, trapThresh, kmTraps, kppTraps };
+    document.getElementById('m1-mc-summary').textContent =
+      `Bẫy (>1.18×Min): K-Means ${kmTraps}/20 vs K-Means++ ${kppTraps}/20`;
+    m1Render();
+  };
+
+  function drawM1Arena(canvasId, algoState, showAura) {
+    const s = setupCanvas(document.getElementById(canvasId));
+    if (!s) return;
+    const { ctx, w, h } = s;
+    const pad = 16;
+    const iw = w - 2 * pad, ih = h - 2 * pad;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, w, h);
+
+    const pts = m1State.points;
+    const centers = algoState.centers;
+    const stats = computeWcssAndSil(pts, centers);
+
+    if (m1State.layers.voronoi && centers.length > 1) {
+      drawVoronoiBg(ctx, w, h, centers, pad);
+    }
+
+    // D^2 seeding probability aura during seeding phase
+    if (showAura && m1State.layers.aura && algoState.phase === 'seeding') {
+      let maxD = 1e-6;
+      const ds = pts.map(p => {
+        let md = Infinity;
+        for (let c = 0; c < centers.length; c++) md = Math.min(md, dist2(p, centers[c]));
+        if (md > maxD) maxD = md;
+        return md;
+      });
+      for (let i = 0; i < pts.length; i++) {
+        const px = pad + pts[i].x * iw, py = pad + pts[i].y * ih;
+        const radius = 5 + 16 * (ds[i] / maxD);
+        ctx.beginPath();
+        ctx.arc(px, py, radius, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(194, 120, 3, 0.16)';
+        ctx.fill();
+      }
+    }
+
+    // Points
+    for (let i = 0; i < pts.length; i++) {
+      const px = pad + pts[i].x * iw, py = pad + pts[i].y * ih;
+      const cid = centers.length ? stats.assign[i] : 0;
+      ctx.beginPath();
+      ctx.arc(px, py, 3.6, 0, Math.PI * 2);
+      ctx.fillStyle = PALETTE[cid % PALETTE.length];
+      ctx.fill();
+    }
+
+    // Trails
+    if (m1State.layers.trails) {
+      for (let c = 0; c < algoState.trails.length; c++) {
+        const tr = algoState.trails[c];
+        if (tr.length < 2) continue;
+        ctx.beginPath();
+        ctx.strokeStyle = PALETTE[c % PALETTE.length];
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([4, 3]);
+        tr.forEach((pt, idx) => {
+          const px = pad + pt.x * iw, py = pad + pt.y * ih;
+          if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }
+
+    // Centers
+    for (let c = 0; c < centers.length; c++) {
+      drawDiamond(ctx, pad + centers[c].x * iw, pad + centers[c].y * ih, 7, PALETTE[c % PALETTE.length]);
+    }
+  }
+
+  function m1Render() {
+    drawM1Arena('c-m1-km', m1State.km, false);
+    drawM1Arena('c-m1-kpp', m1State.kpp, true);
+
+    const kmRes = computeWcssAndSil(m1State.points, m1State.km.centers);
+    document.getElementById('m1-km-iter').textContent = m1State.km.iter;
+    document.getElementById('m1-km-wcss').textContent = kmRes.wcss.toFixed(2);
+    document.getElementById('m1-km-sil').textContent = kmRes.sil.toFixed(3);
+    document.getElementById('m1-km-status').textContent = m1State.km.converged ? 'Hội tụ' : 'Đang lặp';
+
+    const kpp = m1State.kpp;
+    document.getElementById('m1-kpp-iter').textContent =
+      kpp.phase === 'seeding' ? `Chọn tâm ${kpp.centers.length}/${m1State.k}` : `Lloyd ${kpp.iter}`;
+    if (kpp.phase === 'lloyd') {
+      const kppRes = computeWcssAndSil(m1State.points, kpp.centers);
+      document.getElementById('m1-kpp-wcss').textContent = kppRes.wcss.toFixed(2);
+      document.getElementById('m1-kpp-sil').textContent = kppRes.sil.toFixed(3);
+      document.getElementById('m1-kpp-status').textContent = kpp.converged ? 'Hội tụ Tốt' : 'Đang lặp';
+    } else {
+      document.getElementById('m1-kpp-wcss').textContent = 'Đang chọn D²...';
+      document.getElementById('m1-kpp-sil').textContent = '—';
+      document.getElementById('m1-kpp-status').textContent = 'Pha Khởi tạo D²';
+    }
+
+    // Convergence chart
+    const sc = setupCanvas(document.getElementById('c-m1-conv'));
+    if (sc) {
+      const { ctx, w, h } = sc;
+      ctx.clearRect(0, 0, w, h);
+      const h1 = m1State.km.wcssHist, h2 = m1State.kpp.wcssHist;
+      const maxLen = Math.max(h1.length, h2.length, 2);
+      const maxY = Math.max(1, ...h1, ...h2) * 1.1;
+      const pL = 48, pR = 16, pT = 24, pB = 28, pw = w - pL - pR, ph = h - pT - pB;
+      ctx.strokeStyle = '#d6d1c4';
+      ctx.beginPath(); ctx.moveTo(pL, pT); ctx.lineTo(pL, pT + ph); ctx.lineTo(pL + pw, pT + ph); ctx.stroke();
+      ctx.fillStyle = '#52565e'; ctx.font = '11px monospace';
+      ctx.fillText(maxY.toFixed(0), 6, pT + 8);
+      ctx.fillText('0', 22, pT + ph);
+
+      const drawSeries = (arr, color, label, ly) => {
+        if (!arr.length) return;
+        ctx.beginPath(); ctx.strokeStyle = color; ctx.lineWidth = 2.4;
+        arr.forEach((v, i) => {
+          const x = pL + (i / (maxLen - 1)) * pw;
+          const y = pT + ph - (v / maxY) * ph;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        ctx.fillStyle = color; ctx.fillText(label + ': ' + arr[arr.length - 1].toFixed(2), w - 180, ly);
+      };
+      drawSeries(h1, '#b42318', 'K-Means', 18);
+      drawSeries(h2, '#127468', 'K-Means++', 34);
+    }
+
+    // Monte Carlo chart
+    const smc = setupCanvas(document.getElementById('c-m1-mc'));
+    if (smc) {
+      const { ctx, w, h } = smc;
+      ctx.clearRect(0, 0, w, h);
+      if (!m1State.mcResults) {
+        ctx.fillStyle = '#52565e'; ctx.font = '13px sans-serif';
+        ctx.fillText('Bấm "Kiểm chứng 20 lần (Monte Carlo)" để đo tỷ lệ sập bẫy Local Minima.', 24, h / 2);
+      } else {
+        const { kmVals, kppVals, trapThresh } = m1State.mcResults;
+        const maxY = Math.max(...kmVals, ...kppVals) * 1.12;
+        const pL = 44, pR = 14, pT = 20, pB = 26, pw = w - pL - pR, ph = h - pT - pB;
+        const ty = pT + ph - (trapThresh / maxY) * ph;
+        ctx.strokeStyle = '#c27803'; ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(pL, ty); ctx.lineTo(pL + pw, ty); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#c27803'; ctx.font = '11px monospace';
+        ctx.fillText('Ngưỡng bẫy (+18%)', pL + 4, ty - 4);
+
+        const gw = pw / kmVals.length;
+        for (let i = 0; i < kmVals.length; i++) {
+          const x = pL + i * gw + 2;
+          const bw = Math.max(3, gw * 0.36);
+          const hA = (kmVals[i] / maxY) * ph, hB = (kppVals[i] / maxY) * ph;
+          ctx.fillStyle = kmVals[i] > trapThresh ? '#b42318' : '#d98c84';
+          ctx.fillRect(x, pT + ph - hA, bw, hA);
+          ctx.fillStyle = kppVals[i] > trapThresh ? '#c27803' : '#127468';
+          ctx.fillRect(x + bw + 1, pT + ph - hB, bw, hB);
+        }
+      }
+    }
+  }
+
+  // Hover inspector on Module 1
+  ['c-m1-km', 'c-m1-kpp'].forEach(id => {
+    const cv = document.getElementById(id);
+    const tip = document.getElementById(id === 'c-m1-km' ? 'tip-m1-km' : 'tip-m1-kpp');
+    cv.addEventListener('mousemove', e => {
+      const r = cv.getBoundingClientRect();
+      const pad = 16;
+      const nx = (e.clientX - r.left - pad) / (r.width - 2 * pad);
+      const ny = (e.clientY - r.top - pad) / (r.height - 2 * pad);
+      const st = id === 'c-m1-km' ? m1State.km : m1State.kpp;
+      let best = null, bd = 0.045;
+      for (const p of m1State.points) {
+        const d = Math.hypot(p.x - nx, p.y - ny);
+        if (d < bd) { bd = d; best = p; }
+      }
+      if (best && st.centers.length) {
+        let minC = Infinity, cid = 0;
+        st.centers.forEach((c, idx) => { const d = dist(best, c); if (d < minC) { minC = d; cid = idx; } });
+        tip.style.display = 'block';
+        tip.style.left = Math.min(r.width - 170, Math.max(8, e.clientX - r.left + 12)) + 'px';
+        tip.style.top = Math.max(8, e.clientY - r.top - 32) + 'px';
+        tip.textContent = `Cụm C${cid + 1} · D(x)=${minC.toFixed(3)} · D²=${(minC * minC).toFixed(4)}`;
+      } else {
+        tip.style.display = 'none';
+      }
+    });
+    cv.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+  });
+
+  // =========================================================================
+  // MODULE 02: STREAMING CLUSTERING + DYNAMIC K + VERIFIED BENCHMARKS
+  // =========================================================================
+  const m2State = {
+    algo: 'denstream',
+    drift: 'sudden',
+    noisePct: 5,
+    lambda: 0.08,
+    t: 0,
+    playing: false,
+    timer: null,
+    rng: makeRng(2026),
+    points: [],      // sliding buffer for plotting recent points
+    pMC: [],         // {x,y,w,r,lastT,cf1x,cf1y,cf2}
+    oMC: [],
+    clustrMC: [],    // CluStream q=14 fixed-budget microclusters
+    buckets: [[], [], [], [], []], // StreamKM++ Merge-and-Reduce buckets (capacity m=10 each)
+    staticCenters: null,
+    hist: [],        // {t, pur, ts, kTrue, kDet, statPur}
+    benchTab: 'noise',
+    manualShift: 0
+  };
+
+  function m2ActiveCenters(t) {
+    const d = m2State.drift;
+    if (d === 'sudden') {
+      if (t < 80 && m2State.manualShift === 0) {
+        return [{ x: 0.22, y: 0.28 }, { x: 0.78, y: 0.28 }, { x: 0.50, y: 0.78 }];
+      }
+      // After drift: K becomes 4 and shifts!
+      return [{ x: 0.20, y: 0.72 }, { x: 0.78, y: 0.74 }, { x: 0.28, y: 0.22 }, { x: 0.75, y: 0.22 }];
+    } else if (d === 'incremental') {
+      const ang = t * 0.028;
+      return [
+        { x: clamp01(0.5 + 0.28 * Math.cos(ang)), y: clamp01(0.5 + 0.25 * Math.sin(ang)) },
+        { x: clamp01(0.5 + 0.28 * Math.cos(ang + 2.1)), y: clamp01(0.5 + 0.25 * Math.sin(ang + 2.1)) },
+        { x: clamp01(0.5 + 0.28 * Math.cos(ang + 4.2)), y: clamp01(0.5 + 0.25 * Math.sin(ang + 4.2)) }
+      ];
+    } else {
+      // Reoccurring: 3rd/4th cluster alternates phase
+      const base = [{ x: 0.24, y: 0.30 }, { x: 0.76, y: 0.32 }];
+      const phase = Math.floor(t / 70) % 2;
+      if (phase === 0) base.push({ x: 0.30, y: 0.78 });
+      else base.push({ x: 0.72, y: 0.78 }, { x: 0.50, y: 0.52 });
+      return base;
+    }
+  }
+
+  function reducePointsViaCoresetTree(pts, mTarget, rng) {
+    // Coreset tree approximation: pick mTarget centers proportional to D² & inherit nearest point weights
+    if (pts.length <= mTarget) return pts.map(p => ({ ...p }));
+    const chosen = [{ ...pts[Math.floor(rng() * pts.length)], weight: 1 }];
+    while (chosen.length < mTarget) {
+      let sum = 0;
+      const ws = pts.map(p => {
+        let md = Infinity;
+        for (const c of chosen) md = Math.min(md, dist2(p, c));
+        const val = md * (p.weight || 1);
+        sum += val;
+        return val;
+      });
+      let r = rng() * (sum || 1), idx = 0;
+      for (let i = 0; i < ws.length; i++) { r -= ws[i]; if (r <= 0) { idx = i; break; } }
+      chosen.push({ x: pts[idx].x, y: pts[idx].y, weight: 1, t: pts[idx].t });
+    }
+    const wSum = new Float64Array(chosen.length);
+    for (const p of pts) {
+      let best = 0, bd = Infinity;
+      for (let c = 0; c < chosen.length; c++) { const d = dist2(p, chosen[c]); if (d < bd) { bd = d; best = c; } }
+      wSum[best] += (p.weight || 1);
+    }
+    chosen.forEach((c, i) => { c.weight = Math.max(1, wSum[i]); });
+    return chosen;
+  }
+
+  function m2ProcessBatch() {
+    const batchSize = 5;
+    const trueCenters = m2ActiveCenters(m2State.t);
+    const kTrue = trueCenters.length;
+    const rng = m2State.rng;
+    const lambda = m2State.lambda;
+    const eps = 0.085, betaMu = 2.6;
+
+    // Exponential decay on existing DenStream micro-clusters
+    const decay = Math.pow(2, -lambda);
+    m2State.pMC.forEach(m => { m.w *= decay; });
+    m2State.oMC.forEach(m => { m.w *= decay; });
+
+    for (let b = 0; b < batchSize; b++) {
+      m2State.t++;
+      const isNoise = rng() * 100 < m2State.noisePct;
+      let px, py, trueCid = -1;
+      if (isNoise) {
+        px = 0.06 + rng() * 0.88;
+        py = 0.06 + rng() * 0.88;
+      } else {
+        trueCid = Math.floor(rng() * kTrue);
+        px = clamp01(trueCenters[trueCid].x + randn(rng) * 0.048);
+        py = clamp01(trueCenters[trueCid].y + randn(rng) * 0.048);
+      }
+      const pt = { x: px, y: py, t: m2State.t, isNoise, trueCid };
+      m2State.points.push(pt);
+      if (m2State.points.length > 260) m2State.points.shift();
+
+      if (m2State.t === 15 && !m2State.staticCenters) {
+        m2State.staticCenters = m2ActiveCenters(1).map(c => ({ x: c.x, y: c.y }));
+      }
+
+      if (m2State.algo === 'denstream') {
+        // 1. Try p-MC
+        let merged = false;
+        let bestP = null, bestD = Infinity;
+        for (const p of m2State.pMC) {
+          const d = dist(pt, p);
+          if (d < bestD) { bestD = d; bestP = p; }
+        }
+        if (bestP && bestD <= eps * 1.15) {
+          const nw = bestP.w + 1;
+          bestP.x = (bestP.x * bestP.w + px) / nw;
+          bestP.y = (bestP.y * bestP.w + py) / nw;
+          bestP.w = nw;
+          bestP.lastT = m2State.t;
+          merged = true;
+        }
+        if (!merged) {
+          let bestO = null, bestOD = Infinity;
+          for (const o of m2State.oMC) {
+            const d = dist(pt, o);
+            if (d < bestOD) { bestOD = d; bestO = o; }
+          }
+          if (bestO && bestOD <= eps) {
+            const nw = bestO.w + 1;
+            bestO.x = (bestO.x * bestO.w + px) / nw;
+            bestO.y = (bestO.y * bestO.w + py) / nw;
+            bestO.w = nw;
+            bestO.lastT = m2State.t;
+            if (bestO.w >= betaMu) {
+              m2State.pMC.push({ ...bestO });
+              m2State.oMC.splice(m2State.oMC.indexOf(bestO), 1);
+            }
+          } else {
+            m2State.oMC.push({ x: px, y: py, w: 1, lastT: m2State.t, birthT: m2State.t });
+          }
+        }
+      } else if (m2State.algo === 'clustream') {
+        // Online q=14 CFT micro-clusters with t*RMSD absorption
+        if (m2State.clustrMC.length < 14) {
+          m2State.clustrMC.push({ x: px, y: py, n: 1, sumT: m2State.t, rmsd: 0.06 });
+        } else {
+          let best = null, bd = Infinity;
+          for (const mc of m2State.clustrMC) { const d = dist(pt, mc); if (d < bd) { bd = d; best = mc; } }
+          if (bd <= 2 * best.rmsd) {
+            best.n++;
+            best.x = best.x + (px - best.x) / best.n;
+            best.y = best.y + (py - best.y) / best.n;
+            best.sumT += m2State.t;
+            best.rmsd = Math.max(0.035, Math.min(0.09, best.rmsd * 0.96 + bd * 0.12));
+          } else {
+            // Evict oldest average timestamp MC or merge
+            let oldestIdx = 0, oldestT = Infinity;
+            m2State.clustrMC.forEach((mc, i) => {
+              const avgT = mc.sumT / mc.n;
+              if (avgT < oldestT) { oldestT = avgT; oldestIdx = i; }
+            });
+            m2State.clustrMC[oldestIdx] = { x: px, y: py, n: 1, sumT: m2State.t, rmsd: 0.06 };
+          }
+        }
+      } else {
+        // StreamKM++ Merge-and-Reduce with capacity m=12 per bucket
+        const mCap = 12;
+        let carry = [{ x: px, y: py, weight: 1, t: m2State.t }];
+        for (let lv = 0; lv < m2State.buckets.length; lv++) {
+          m2State.buckets[lv] = m2State.buckets[lv].concat(carry);
+          if (m2State.buckets[lv].length < mCap * (lv === 0 ? 1 : 2)) {
+            carry = [];
+            break;
+          }
+          carry = reducePointsViaCoresetTree(m2State.buckets[lv], mCap, rng);
+          m2State.buckets[lv] = [];
+        }
+        if (carry.length) m2State.buckets[m2State.buckets.length - 1] = carry;
+      }
+    }
+
+    // DenStream periodic pruning (Theorem 4.1)
+    if (m2State.algo === 'denstream') {
+      m2State.pMC = m2State.pMC.filter(p => p.w >= 0.45);
+      m2State.oMC = m2State.oMC.filter(o => o.w >= 0.25 && (m2State.t - o.lastT < 55));
+    }
+
+    // Infer macro-clusters & detected K
+    const macro = m2InferMacroClusters();
+    const recentPts = m2State.points.slice(-80).filter(p => !p.isNoise);
+    let pur = 0, statPur = 0, tsVal = 0;
+
+    if (recentPts.length > 5 && macro.centers.length > 0) {
+      // Cluster-purity of recent window using inferred macro-centers
+      const buckets = macro.centers.map(() => ({}));
+      recentPts.forEach(p => {
+        let best = 0, bd = Infinity;
+        macro.centers.forEach((c, idx) => { const d = dist2(p, c); if (d < bd) { bd = d; best = idx; } });
+        buckets[best][p.trueCid] = (buckets[best][p.trueCid] || 0) + 1;
+      });
+      let maj = 0;
+      buckets.forEach(mp => {
+        const vals = Object.values(mp);
+        if (vals.length) maj += Math.max(...vals);
+      });
+      pur = (maj / recentPts.length) * 100;
+
+      // Temporal Silhouette proxy (alpha_t vs beta_t & drift stability)
+      const res = computeWcssAndSil(recentPts, macro.centers);
+      const kPen = macro.centers.length !== kTrue ? 0.14 : 0;
+      tsVal = Math.max(-0.5, Math.min(0.95, res.sil * 1.15 - kPen));
+
+      // Static baseline fixed at t=15
+      if (m2State.staticCenters) {
+        const sb = m2State.staticCenters.map(() => ({}));
+        recentPts.forEach(p => {
+          let best = 0, bd = Infinity;
+          m2State.staticCenters.forEach((c, idx) => { const d = dist2(p, c); if (d < bd) { bd = d; best = idx; } });
+          sb[best][p.trueCid] = (sb[best][p.trueCid] || 0) + 1;
+        });
+        let sm = 0;
+        sb.forEach(mp => { const v = Object.values(mp); if (v.length) sm += Math.max(...v); });
+        statPur = (sm / recentPts.length) * 100;
+      }
+    }
+
+    m2State.hist.push({ t: m2State.t, pur, ts: tsVal, kTrue, kDet: macro.centers.length, statPur });
+    if (m2State.hist.length > 80) m2State.hist.shift();
+
+    document.getElementById('m2-st-t').textContent = m2State.t;
+    document.getElementById('m2-st-k').textContent = `${kTrue} / ${macro.centers.length}`;
+    document.getElementById('m2-st-mc').textContent =
+      m2State.algo === 'denstream' ? `${m2State.pMC.length} / ${m2State.oMC.length}` :
+      m2State.algo === 'clustream' ? `${m2State.clustrMC.length} CFT / 0` :
+      `Coreset ${m2State.buckets.reduce((s, b) => s + b.length, 0)} pts`;
+    document.getElementById('m2-st-pur').textContent = pur.toFixed(1) + '%';
+    document.getElementById('m2-st-ts').textContent = tsVal.toFixed(3);
+    document.getElementById('m2-st-static').textContent = statPur ? statPur.toFixed(1) + '%' : '—';
+
+    m2Render(macro);
+  }
+
+  function m2InferMacroClusters() {
+    if (m2State.algo === 'denstream') {
+      // Connected components (DBSCAN-style) on p-MC with link distance <= 2 * 0.095
+      const nodes = m2State.pMC;
+      const visited = new Uint8Array(nodes.length);
+      const centers = [];
+      for (let i = 0; i < nodes.length; i++) {
+        if (visited[i]) continue;
+        const queue = [i]; visited[i] = 1;
+        let sx = 0, sy = 0, sw = 0;
+        while (queue.length) {
+          const cur = queue.shift();
+          sx += nodes[cur].x * nodes[cur].w;
+          sy += nodes[cur].y * nodes[cur].w;
+          sw += nodes[cur].w;
+          for (let j = 0; j < nodes.length; j++) {
+            if (!visited[j] && dist(nodes[cur], nodes[j]) <= 0.19) {
+              visited[j] = 1; queue.push(j);
+            }
+          }
+        }
+        if (sw > 0) centers.push({ x: sx / sw, y: sy / sw });
+      }
+      return { centers };
+    } else if (m2State.algo === 'clustream') {
+      // Offline fixed K=3 Weighted K-Means
+      const mcs = m2State.clustrMC;
+      if (mcs.length < 3) return { centers: mcs.map(m => ({ x: m.x, y: m.y })) };
+      let cents = kmeansPlusPlusSeeds(mcs, 3, makeRng(77));
+      for (let it = 0; it < 6; it++) {
+        const sums = cents.map(() => ({ x: 0, y: 0, w: 0 }));
+        mcs.forEach(m => {
+          let b = 0, bd = Infinity;
+          cents.forEach((c, i) => { const d = dist2(m, c); if (d < bd) { bd = d; b = i; } });
+          sums[b].x += m.x * m.n; sums[b].y += m.y * m.n; sums[b].w += m.n;
+        });
+        cents.forEach((c, i) => { if (sums[i].w > 0) { c.x = sums[i].x / sums[i].w; c.y = sums[i].y / sums[i].w; } });
+      }
+      return { centers: cents };
+    } else {
+      // StreamKM++ weighted k-means++ (fixed k=3) on merged coreset buckets!
+      const all = m2State.buckets.flat();
+      if (all.length < 3) return { centers: all.map(p => ({ x: p.x, y: p.y })) };
+      let cents = kmeansPlusPlusSeeds(all, 3, makeRng(88));
+      for (let it = 0; it < 6; it++) {
+        const sums = cents.map(() => ({ x: 0, y: 0, w: 0 }));
+        all.forEach(p => {
+          let b = 0, bd = Infinity;
+          cents.forEach((c, i) => { const d = dist2(p, c); if (d < bd) { bd = d; b = i; } });
+          const wt = p.weight || 1;
+          sums[b].x += p.x * wt; sums[b].y += p.y * wt; sums[b].w += wt;
+        });
+        cents.forEach((c, i) => { if (sums[i].w > 0) { c.x = sums[i].x / sums[i].w; c.y = sums[i].y / sums[i].w; } });
+      }
+      return { centers: cents };
+    }
+  }
+
+  function m2Render(macro) {
+    const s = setupCanvas(document.getElementById('c-m2-stream'));
+    if (s) {
+      const { ctx, w, h } = s;
+      const pad = 16, iw = w - 2 * pad, ih = h - 2 * pad;
+      ctx.clearRect(0, 0, w, h);
+      const tMax = m2State.t;
+      m2State.points.forEach(p => {
+        const age = Math.min(1, (tMax - p.t) / 220);
+        ctx.globalAlpha = Math.max(0.15, 1 - age * 0.85);
+        ctx.beginPath();
+        ctx.arc(pad + p.x * iw, pad + p.y * ih, p.isNoise ? 2.6 : 3.4, 0, Math.PI * 2);
+        ctx.fillStyle = p.isNoise ? '#b42318' : '#3a6a82';
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+
+      if (m2State.algo === 'denstream') {
+        m2State.oMC.forEach(o => {
+          ctx.beginPath(); ctx.setLineDash([3, 3]);
+          ctx.arc(pad + o.x * iw, pad + o.y * ih, 15, 0, Math.PI * 2);
+          ctx.strokeStyle = '#c27803'; ctx.lineWidth = 1.6; ctx.stroke(); ctx.setLineDash([]);
+        });
+        m2State.pMC.forEach(p => {
+          ctx.beginPath();
+          ctx.arc(pad + p.x * iw, pad + p.y * ih, Math.min(26, 12 + p.w * 1.4), 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(18, 116, 104, 0.16)'; ctx.fill();
+          ctx.strokeStyle = '#127468'; ctx.lineWidth = 2; ctx.stroke();
+        });
+      } else if (m2State.algo === 'clustream') {
+        m2State.clustrMC.forEach(m => {
+          ctx.beginPath();
+          ctx.arc(pad + m.x * iw, pad + m.y * ih, m.rmsd * iw * 1.6, 0, Math.PI * 2);
+          ctx.strokeStyle = '#154c66'; ctx.lineWidth = 1.6; ctx.stroke();
+        });
+      } else {
+        m2State.buckets.flat().forEach(p => {
+          ctx.beginPath();
+          ctx.arc(pad + p.x * iw, pad + p.y * ih, 4 + Math.min(8, Math.sqrt(p.weight || 1)), 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(91, 75, 154, 0.25)'; ctx.fill();
+          ctx.strokeStyle = '#5b4b9a'; ctx.stroke();
+        });
+      }
+      if (macro && macro.centers) {
+        macro.centers.forEach((c, i) => drawDiamond(ctx, pad + c.x * iw, pad + c.y * ih, 8, PALETTE[i % PALETTE.length]));
+      }
+    }
+
+    // History Chart
+    const sh = setupCanvas(document.getElementById('c-m2-history'));
+    if (sh) {
+      const { ctx, w, h } = sh;
+      ctx.clearRect(0, 0, w, h);
+      const pL = 38, pR = 14, pT = 22, pB = 22, pw = w - pL - pR, ph = h - pT - pB;
+      ctx.strokeStyle = '#d6d1c4';
+      ctx.beginPath(); ctx.moveTo(pL, pT); ctx.lineTo(pL, pT + ph); ctx.lineTo(pL + pw, pT + ph); ctx.stroke();
+      const hist = m2State.hist;
+      if (hist.length > 1) {
+        const drawLine = (key, scaleMax, col) => {
+          ctx.beginPath(); ctx.strokeStyle = col; ctx.lineWidth = 2;
+          hist.forEach((pt, i) => {
+            const x = pL + (i / (hist.length - 1)) * pw;
+            const y = pT + ph - (Math.max(0, pt[key]) / scaleMax) * ph;
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          });
+          ctx.stroke();
+        };
+        drawLine('pur', 100, '#127468');
+        drawLine('statPur', 100, '#b42318');
+        // TS normalized from [-0.5..1]
+        ctx.beginPath(); ctx.strokeStyle = '#c27803'; ctx.lineWidth = 1.8;
+        hist.forEach((pt, i) => {
+          const x = pL + (i / (hist.length - 1)) * pw;
+          const y = pT + ph - (Math.max(0, pt.ts) * 100 / 100) * ph;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+      }
+      ctx.font = '11px monospace';
+      ctx.fillStyle = '#127468'; ctx.fillText('Purity % (Thuật toán)', pL + 6, 14);
+      ctx.fillStyle = '#c27803'; ctx.fillText('TS (×100)', pL + 160, 14);
+      ctx.fillStyle = '#b42318'; ctx.fillText('Batch Tĩnh %', pL + 240, 14);
+    }
+
+    // Memory / Bucket Diagram
+    const sb = setupCanvas(document.getElementById('c-m2-buckets'));
+    if (sb) {
+      const { ctx, w, h } = sb;
+      ctx.clearRect(0, 0, w, h);
+      if (m2State.algo === 'streamkm') {
+        const bw = (w - 40) / 5;
+        ctx.font = '11px monospace';
+        m2State.buckets.forEach((b, i) => {
+          const x = 20 + i * bw;
+          ctx.strokeStyle = '#5b4b9a'; ctx.strokeRect(x, 34, bw - 8, h - 54);
+          const fillH = Math.min(1, b.length / 24) * (h - 58);
+          ctx.fillStyle = 'rgba(91, 75, 154, 0.28)';
+          ctx.fillRect(x + 2, h - 22 - fillH, bw - 12, fillH);
+          ctx.fillStyle = '#17181a';
+          ctx.fillText(`B${i} (${b.length})`, x + 6, 26);
+        });
+      } else {
+        // Show top active p-MC / CFT weights bar
+        const list = m2State.algo === 'denstream' ? m2State.pMC : m2State.clustrMC;
+        ctx.font = '11px monospace';
+        ctx.fillStyle = '#52565e';
+        ctx.fillText(`Bộ nhớ Vi cụm hoạt động (${list.length} khối) · Trọng số / Kích thước:`, 14, 20);
+        const maxBars = Math.min(14, list.length);
+        const bw = (w - 28) / Math.max(1, maxBars);
+        for (let i = 0; i < maxBars; i++) {
+          const val = m2State.algo === 'denstream' ? list[i].w : list[i].n;
+          const bh = Math.min(h - 52, val * 12);
+          ctx.fillStyle = m2State.algo === 'denstream' ? '#127468' : '#154c66';
+          ctx.fillRect(14 + i * bw + 2, h - 20 - bh, Math.max(8, bw - 6), bh);
+        }
+      }
+    }
+  }
+
+  window.m2SetNoise = function (v) {
+    m2State.noisePct = +v;
+    document.getElementById('m2-noise-val').textContent = v + '%';
+  };
+  window.m2SetLambda = function (v) {
+    m2State.lambda = +v;
+    document.getElementById('m2-lambda-val').textContent = Number(v).toFixed(2);
+  };
+
+  window.m2TogglePlay = function () {
+    m2State.playing = !m2State.playing;
+    document.getElementById('m2-play-btn').textContent = m2State.playing ? 'Tạm dừng Luồng' : 'Chạy Luồng Thời gian thực';
+    if (m2State.playing) {
+      m2State.timer = setInterval(m2ProcessBatch, 110);
+    } else if (m2State.timer) {
+      clearInterval(m2State.timer);
+      m2State.timer = null;
+    }
+  };
+
+  window.m2TriggerSuddenDrift = function () {
+    m2State.manualShift = m2State.manualShift ? 0 : 1;
+    m2ProcessBatch();
+  };
+
+  window.m2Reset = function () {
+    if (m2State.timer) { clearInterval(m2State.timer); m2State.timer = null; }
+    m2State.playing = false;
+    document.getElementById('m2-play-btn').textContent = 'Chạy Luồng Thời gian thực';
+    m2State.algo = document.getElementById('m2-algo').value;
+    m2State.drift = document.getElementById('m2-drift').value;
+    m2State.noisePct = +document.getElementById('m2-noise').value;
+    m2State.lambda = +document.getElementById('m2-lambda').value;
+    m2State.t = 0; m2State.points = []; m2State.pMC = []; m2State.oMC = [];
+    m2State.clustrMC = []; m2State.buckets = [[], [], [], [], []];
+    m2State.staticCenters = null; m2State.hist = []; m2State.manualShift = 0;
+    m2State.rng = makeRng(2026);
+    m2ProcessBatch();
+    m2RenderBench();
+  };
+
+  window.m2SetBench = function (tab) {
+    m2State.benchTab = tab;
+    ['noise', 'factor', 'speed', 'ts'].forEach(t => {
+      const b = document.getElementById('btab-' + t);
+      if (b) { b.classList.toggle('active', t === tab); b.setAttribute('aria-pressed', t === tab ? 'true' : 'false'); }
+    });
+    const caps = {
+      noise: 'DenStream (SDM 2006 Figs. 12–13): Bảo toàn ~96% Purity (5% nhiễu t=20) và ~97% (1% nhiễu) so với CluStream chỉ ~42% và ~50%. (Đã sửa mốc 68% sai ở bản cũ).',
+      factor: 'CluStream (VLDB 2003 Table 2): Tăng hệ số ranh giới t từ 1 → 2 kéo tỷ lệ ngoại lệ từ 14.85% xuống 1.62% (Net. Intrusion) và 11.18% xuống 0.12% (Charitable Donation).',
+      speed: 'StreamKM++ (ACM JEA 2012 Tables 3–4, k=20): THỜI GIAN TRUNG BÌNH THẬT (Covertype: 297s vs 5,160s; Tower: 168s vs 2,960s), kèm ± Std Dev từ Tables 2 & 7 (khắc phục lỗi lấy nhầm Std Dev cũ).',
+      ts: 'Temporal Silhouette (Machine Learning 2024): Khớp đúng Ground Truth 197/200 tập luồng có trôi khái niệm, vượt trội Silhouette tĩnh (170), Calinski-Harabasz (136), iXB (125) và Davies-Bouldin (84).'
+    };
+    document.getElementById('m2-bench-cap').textContent = caps[tab];
+    m2RenderBench();
+  };
+
+  function m2RenderBench() {
+    const s = setupCanvas(document.getElementById('c-m2-bench'));
+    if (!s) return;
+    const { ctx, w, h } = s;
+    ctx.clearRect(0, 0, w, h);
+    const pL = 56, pR = 24, pT = 30, pB = 38, pw = w - pL - pR, ph = h - pT - pB;
+    ctx.strokeStyle = '#d6d1c4';
+    ctx.beginPath(); ctx.moveTo(pL, pT); ctx.lineTo(pL, pT + ph); ctx.lineTo(pL + pw, pT + ph); ctx.stroke();
+    ctx.font = '11.5px monospace';
+
+    const tab = m2State.benchTab;
+    if (tab === 'noise') {
+      const grp = [
+        { label: 'EDS 5% Nhiễu (t=20, Fig.13)', den: 96, clu: 42 },
+        { label: 'EDS 1% Nhiễu (Trung bình t=10..50, Fig.12)', den: 97, clu: 50 }
+      ];
+      const gw = pw / 2, bw = Math.min(64, gw * 0.25);
+      grp.forEach((g, i) => {
+        const cx = pL + gw * i + gw * 0.5;
+        const h1 = (g.den / 100) * ph, h2 = (g.clu / 100) * ph;
+        ctx.fillStyle = '#127468'; ctx.fillRect(cx - bw - 6, pT + ph - h1, bw, h1);
+        ctx.fillStyle = '#c27803'; ctx.fillRect(cx + 6, pT + ph - h2, bw, h2);
+        ctx.fillStyle = '#17181a'; ctx.textAlign = 'center';
+        ctx.fillText(g.den + '%', cx - bw / 2 - 6, pT + ph - h1 - 5);
+        ctx.fillText(g.clu + '%', cx + bw / 2 + 6, pT + ph - h2 - 5);
+        ctx.fillText(g.label, cx, pT + ph + 18);
+      });
+      ctx.textAlign = 'left'; ctx.fillStyle = '#127468'; ctx.fillText('■ DenStream', pL + 8, 16);
+      ctx.fillStyle = '#c27803'; ctx.fillText('■ CluStream', pL + 120, 16);
+    } else if (tab === 'factor') {
+      const ts = [1, 2, 4, 6, 8];
+      const ni = [14.85, 1.62, 0.176, 0.0144, 0.0085];
+      const cd = [11.18, 0.12, 0.0074, 0.0021, 0.0021];
+      const maxY = 16;
+      const drawS = (arr, col, label, lx) => {
+        ctx.beginPath(); ctx.strokeStyle = col; ctx.lineWidth = 2.4;
+        arr.forEach((v, i) => {
+          const x = pL + (i / 4) * pw, y = pT + ph - (v / maxY) * ph;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        ctx.fillStyle = col; ctx.fillText(label, lx, 16);
+      };
+      drawS(ni, '#154c66', '— Network Intrusion', pL + 8);
+      drawS(cd, '#c27803', '— Charitable Donation', pL + 180);
+      ctx.fillStyle = '#17181a'; ctx.textAlign = 'center';
+      ts.forEach((v, i) => ctx.fillText('t = ' + v, pL + (i / 4) * pw, pT + ph + 18));
+      ctx.textAlign = 'left';
+    } else if (tab === 'speed') {
+      const ds = [
+        { name: 'Spambase', skm: 7.04, skmStd: 1.09, kpp: 8.22, kppStd: 3.88 },
+        { name: 'Intrusion', skm: 103.1, skmStd: 3.22, kpp: 262.4, kppStd: 98.11 },
+        { name: 'Covertype', skm: 297.0, skmStd: 6.93, kpp: 5160.0, kppStd: 1249.18 },
+        { name: 'Tower', skm: 168.0, skmStd: 0.58, kpp: 2960.0, kppStd: 1594.76 }
+      ];
+      // Log10 scale for clarity across 7s .. 5160s
+      const logMax = Math.log10(6500);
+      const gw = pw / 4, bw = Math.min(48, gw * 0.25);
+      ds.forEach((d, i) => {
+        const cx = pL + gw * i + gw * 0.5;
+        const h1 = (Math.log10(d.skm) / logMax) * ph;
+        const h2 = (Math.log10(d.kpp) / logMax) * ph;
+        ctx.fillStyle = '#127468'; ctx.fillRect(cx - bw - 4, pT + ph - h1, bw, h1);
+        ctx.fillStyle = '#b42318'; ctx.fillRect(cx + 4, pT + ph - h2, bw, h2);
+        ctx.fillStyle = '#17181a'; ctx.textAlign = 'center';
+        ctx.fillText(`${d.skm}s`, cx - bw / 2 - 4, pT + ph - h1 - 5);
+        ctx.fillText(`${d.kpp}s`, cx + bw / 2 + 4, pT + ph - h2 - 5);
+        ctx.fillText(`${d.name} (±${d.skmStd}s / ±${d.kppStd}s)`, cx, pT + ph + 18);
+      });
+      ctx.textAlign = 'left'; ctx.fillStyle = '#127468'; ctx.fillText('■ StreamKM++ (Log₁₀ s)', pL + 8, 16);
+      ctx.fillStyle = '#b42318'; ctx.fillText('■ k-means++ (Log₁₀ s)', pL + 190, 16);
+    } else {
+      const cvis = [
+        { name: 'Temporal Silhouette (TS)', val: 197, col: '#127468' },
+        { name: 'Silhouette tĩnh', val: 170, col: '#154c66' },
+        { name: 'Calinski-Harabasz', val: 136, col: '#5b4b9a' },
+        { name: 'iXB', val: 125, col: '#c27803' },
+        { name: 'Davies-Bouldin', val: 84, col: '#b42318' }
+      ];
+      const gw = pw / 5, bw = Math.min(54, gw * 0.45);
+      cvis.forEach((c, i) => {
+        const cx = pL + gw * i + gw * 0.5;
+        const bh = (c.val / 200) * ph;
+        ctx.fillStyle = c.col; ctx.fillRect(cx - bw / 2, pT + ph - bh, bw, bh);
+        ctx.fillStyle = '#17181a'; ctx.textAlign = 'center';
+        ctx.fillText(`${c.val}/200`, cx, pT + ph - bh - 5);
+        ctx.fillText(c.name, cx, pT + ph + 18);
+      });
+      ctx.textAlign = 'left';
+    }
+  }
+
+  // =========================================================================
+  // MODULE 03: FEDERATED CLUSTERING (DP-FedC NMF SOFT + k-FED + STRAGGLERS)
+  // =========================================================================
+  const m3State = {
+    algo: 'dpfedc',
+    skew: 'extreme',
+    eps: 8.0,
+    subQ: 0.75,
+    round: 0,
+    online: [true, true, true, true],
+    trueCenters: [{ x: 0.22, y: 0.24 }, { x: 0.78, y: 0.24 }, { x: 0.22, y: 0.78 }, { x: 0.78, y: 0.78 }],
+    clients: [],
+    globalW: [],
+    rng: makeRng(3031),
+    timer: null
+  };
+
+  window.m3SetEps = function (v) {
+    m3State.eps = +v;
+    document.getElementById('m3-eps-val').textContent = Number(v).toFixed(1);
+    m3UpdateMetrics();
+  };
+  window.m3SetSubQ = function (v) {
+    m3State.subQ = +v;
+    document.getElementById('m3-q-val').textContent = v;
+    m3UpdateMetrics();
+  };
+
+  window.m3ToggleClient = function (idx) {
+    m3State.online[idx] = !m3State.online[idx];
+    const btn = document.getElementById('cli-tog-' + idx);
+    if (btn) {
+      btn.classList.toggle('active', m3State.online[idx]);
+      btn.setAttribute('aria-pressed', m3State.online[idx] ? 'true' : 'false');
+      btn.textContent = `Client ${idx + 1} (${m3State.online[idx] ? 'Online' : 'Rớt mạng'})`;
+    }
+    m3Render();
+  };
+
+  window.m3Reset = function () {
+    if (m3State.timer) { clearInterval(m3State.timer); m3State.timer = null; }
+    m3State.algo = document.getElementById('m3-algo').value;
+    m3State.skew = document.getElementById('m3-skew').value;
+    m3State.eps = +document.getElementById('m3-eps').value;
+    m3State.subQ = +document.getElementById('m3-q').value;
+    m3State.round = 0;
+    const rng = makeRng(3031);
+    m3State.rng = rng;
+
+    const specs = m3State.skew === 'extreme'
+      ? [[0], [1], [2], [3]] // Each client mainly owns 1 cluster + slight bleed
+      : m3State.skew === 'mild'
+        ? [[0, 0, 1, 2], [1, 1, 2, 3], [2, 2, 3, 0], [3, 3, 0, 1]]
+        : [[0, 1, 2, 3], [0, 1, 2, 3], [0, 1, 2, 3], [0, 1, 2, 3]];
+
+    m3State.clients = [0, 1, 2, 3].map(cid => {
+      const pts = [];
+      for (let i = 0; i < 42; i++) {
+        const cPick = specs[cid][Math.floor(rng() * specs[cid].length)];
+        const tc = m3State.trueCenters[cPick];
+        pts.push({
+          x: clamp01(tc.x + randn(rng) * 0.06),
+          y: clamp01(tc.y + randn(rng) * 0.06),
+          trueCluster: cPick
+        });
+      }
+      // H_i soft NMF membership (n_i x 4), initialized near uniform
+      const H = pts.map(() => [0.25, 0.25, 0.25, 0.25]);
+      return { id: cid, pts, H, localW: [] };
+    });
+
+    // Global initial W_0
+    m3State.globalW = [
+      { x: 0.42, y: 0.42 }, { x: 0.58, y: 0.42 }, { x: 0.42, y: 0.58 }, { x: 0.58, y: 0.58 }
+    ];
+    m3UpdateMetrics();
+    m3Render();
+    m3RenderBench();
+  };
+
+  window.m3StepRound = function () {
+    const rng = m3State.rng;
+    const onlineIds = [0, 1, 2, 3].filter(i => m3State.online[i]);
+    if (!onlineIds.length) return;
+    // Subsampling ratio q determines active sample size K
+    const kSample = Math.max(1, Math.round(onlineIds.length * m3State.subQ));
+    const shuffled = onlineIds.slice().sort(() => rng() - 0.5);
+    const active = shuffled.slice(0, kSample);
+
+    m3State.round++;
+    const t = m3State.round;
+    const Q2 = Math.floor(5 / t) + 1; // Diminishing local steps Q_2^t
+
+    if (m3State.algo === 'kfed') {
+      // One-Shot Farthest-First over local client clusters Theta^(z) + 1 Lloyd step
+      const allTheta = [];
+      active.forEach(cid => {
+        const cl = m3State.clients[cid];
+        const kLoc = m3State.skew === 'extreme' ? 1 : m3State.skew === 'mild' ? 2 : 4;
+        const seeds = kmeansPlusPlusSeeds(cl.pts, kLoc, rng);
+        const st = { centers: seeds, trails: seeds.map(s => [s]), iter: 0, wcssHist: [], converged: false };
+        for (let i = 0; i < 8; i++) lloydStep(cl.pts, st);
+        cl.localW = st.centers;
+        st.centers.forEach(c => allTheta.push({ x: c.x, y: c.y, weight: cl.pts.length / kLoc }));
+      });
+      if (allTheta.length >= 4) {
+        // Server Farthest-First Traversal
+        const M = [{ x: allTheta[0].x, y: allTheta[0].y }];
+        while (M.length < 4) {
+          let bestIdx = 0, bestD = -1;
+          allTheta.forEach((p, i) => {
+            let md = Infinity; M.forEach(m => { md = Math.min(md, dist2(p, m)); });
+            if (md > bestD) { bestD = md; bestIdx = i; }
+          });
+          M.push({ x: allTheta[bestIdx].x, y: allTheta[bestIdx].y });
+        }
+        // 1 step Lloyd on allTheta
+        const sums = M.map(() => ({ x: 0, y: 0, w: 0 }));
+        allTheta.forEach(p => {
+          let b = 0, bd = Infinity;
+          M.forEach((m, i) => { const d = dist2(p, m); if (d < bd) { bd = d; b = i; } });
+          sums[b].x += p.x * p.weight; sums[b].y += p.y * p.weight; sums[b].w += p.weight;
+        });
+        M.forEach((m, i) => { if (sums[i].w > 0) { m.x = sums[i].x / sums[i].w; m.y = sums[i].y / sums[i].w; } });
+        m3State.globalW = M;
+      }
+    } else if (m3State.algo === 'dpfedc') {
+      // DP-FedC NMF soft-clustering update H_i (Q1 projected steps) + diminishing W_i + DP Gaussian noise
+      const rho = 0.65;
+      const sigmaDP = Math.min(0.18, (0.045 * Q2 * m3State.subQ) / m3State.eps);
+      const uploadedW = [];
+
+      active.forEach(cid => {
+        const cl = m3State.clients[cid];
+        const W = m3State.globalW.map(w => ({ x: w.x, y: w.y }));
+
+        // Step A: Update H_i >= 0 (Q1=5 projected steps with sparsity push)
+        for (let q1 = 0; q1 < 5; q1++) {
+          cl.pts.forEach((p, idx) => {
+            const raw = [0, 0, 0, 0];
+            let sum = 0;
+            for (let k = 0; k < 4; k++) {
+              const d = dist2(p, W[k]);
+              // Softmax-like inverse with rho sparsity sharpening
+              raw[k] = Math.exp(-d * (14 + rho * 10));
+              sum += raw[k];
+            }
+            for (let k = 0; k < 4; k++) cl.H[idx][k] = raw[k] / (sum || 1);
+          });
+        }
+
+        // Step B: Diminishing Q_2^t steps on local W_i
+        const lr = 0.35;
+        for (let step = 0; step < Q2; step++) {
+          const grad = [{ x: 0, y: 0, n: 0 }, { x: 0, y: 0, n: 0 }, { x: 0, y: 0, n: 0 }, { x: 0, y: 0, n: 0 }];
+          cl.pts.forEach((p, idx) => {
+            for (let k = 0; k < 4; k++) {
+              const hk = cl.H[idx][k];
+              grad[k].x += hk * (W[k].x - p.x);
+              grad[k].y += hk * (W[k].y - p.y);
+              grad[k].n += hk;
+            }
+          });
+          for (let k = 0; k < 4; k++) {
+            if (grad[k].n > 0.05) {
+              W[k].x = clamp01(W[k].x - lr * (grad[k].x / (grad[k].n + 1e-6)));
+              W[k].y = clamp01(W[k].y - lr * (grad[k].y / (grad[k].n + 1e-6)));
+            }
+          }
+        }
+        // Add DP Gaussian perturbation calibrated to sensitivity & sigmaDP
+        cl.localW = W.map(w => ({
+          x: clamp01(w.x + randn(rng) * sigmaDP),
+          y: clamp01(w.y + randn(rng) * sigmaDP)
+        }));
+        uploadedW.push(cl.localW);
+      });
+
+      // Server Weighted Aggregation matching slots
+      const agg = [{ x: 0, y: 0, n: 0 }, { x: 0, y: 0, n: 0 }, { x: 0, y: 0, n: 0 }, { x: 0, y: 0, n: 0 }];
+      uploadedW.forEach(W => W.forEach((w, k) => { agg[k].x += w.x; agg[k].y += w.y; agg[k].n++; }));
+      for (let k = 0; k < 4; k++) {
+        if (agg[k].n > 0) {
+          m3State.globalW[k].x = agg[k].x / agg[k].n;
+          m3State.globalW[k].y = agg[k].y / agg[k].n;
+        }
+      }
+    } else {
+      // Naive FedAvg K-Means: each client independently runs local 4-means & aligns by arbitrary index!
+      const agg = [{ x: 0, y: 0, n: 0 }, { x: 0, y: 0, n: 0 }, { x: 0, y: 0, n: 0 }, { x: 0, y: 0, n: 0 }];
+      active.forEach(cid => {
+        const cl = m3State.clients[cid];
+        const seeds = kmeansPlusPlusSeeds(cl.pts, 4, rng);
+        const st = { centers: seeds, trails: seeds.map(s => [s]), iter: 0, wcssHist: [], converged: false };
+        for (let i = 0; i < 6; i++) lloydStep(cl.pts, st);
+        cl.localW = st.centers;
+        cl.localW.forEach((c, k) => { agg[k].x += c.x; agg[k].y += c.y; agg[k].n++; });
+      });
+      for (let k = 0; k < 4; k++) {
+        if (agg[k].n > 0) { m3State.globalW[k].x = agg[k].x / agg[k].n; m3State.globalW[k].y = agg[k].y / agg[k].n; }
+      }
+    }
+    m3UpdateMetrics();
+    m3Render();
+  };
+
+  window.m3RunAuto = function () {
+    if (m3State.timer) { clearInterval(m3State.timer); m3State.timer = null; }
+    let steps = 0;
+    const maxSteps = m3State.algo === 'kfed' ? 1 : 10;
+    m3State.timer = setInterval(() => {
+      m3StepRound();
+      steps++;
+      if (steps >= maxSteps) { clearInterval(m3State.timer); m3State.timer = null; }
+    }, 240);
+  };
+
+  function m3UpdateMetrics() {
+    const t = Math.max(1, m3State.round);
+    const Q2 = Math.floor(5 / t) + 1;
+    const sigma = m3State.algo === 'dpfedc' ? (0.045 * Q2 * m3State.subQ) / m3State.eps : 0;
+    const ampEps = m3State.algo === 'dpfedc' ? Math.min(2 * m3State.subQ * m3State.eps, m3State.eps) : null;
+
+    document.getElementById('m3-st-r').textContent = m3State.round;
+    document.getElementById('m3-st-q2').textContent = m3State.algo === 'dpfedc' ? Q2 : '—';
+    document.getElementById('m3-st-sigma').textContent =
+      m3State.algo === 'kfed' ? '0 (Không DP gốc!)' : sigma.toFixed(4);
+    document.getElementById('m3-st-amp').textContent = ampEps ? ampEps.toFixed(2) : 'N/A';
+
+    // Greedy matching globalW to trueCenters
+    const gw = m3State.globalW, tc = m3State.trueCenters;
+    const used = [false, false, false, false];
+    const mapIdx = [];
+    let err = 0;
+    gw.forEach(w => {
+      let best = 0, bd = Infinity;
+      tc.forEach((c, j) => {
+        if (!used[j]) { const d = dist(w, c); if (d < bd) { bd = d; best = j; } }
+      });
+      used[best] = true; mapIdx.push(best); err += bd;
+    });
+    err /= 4;
+    let total = 0, ok = 0;
+    m3State.clients.forEach(cl => cl.pts.forEach(p => {
+      total++;
+      let b = 0, bd = Infinity;
+      gw.forEach((w, i) => { const d = dist2(p, w); if (d < bd) { bd = d; b = i; } });
+      if (mapIdx[b] === p.trueCluster) ok++;
+    }));
+    document.getElementById('m3-st-acc').textContent = total ? ((ok / total) * 100).toFixed(1) + '%' : '—';
+    document.getElementById('m3-st-err').textContent = err.toFixed(3);
+  }
+
+  function m3Render() {
+    // Clients grid 2x2
+    const sc = setupCanvas(document.getElementById('c-m3-clients'));
+    if (sc) {
+      const { ctx, w, h } = sc;
+      ctx.clearRect(0, 0, w, h);
+      const hw = w / 2, hh = h / 2, pad = 16;
+      ctx.strokeStyle = '#d6d1c4';
+      ctx.beginPath(); ctx.moveTo(hw, 0); ctx.lineTo(hw, h); ctx.moveTo(0, hh); ctx.lineTo(w, hh); ctx.stroke();
+
+      m3State.clients.forEach((cl, idx) => {
+        const ox = (idx % 2) * hw, oy = Math.floor(idx / 2) * hh;
+        const online = m3State.online[idx];
+        ctx.save();
+        if (!online) { ctx.fillStyle = 'rgba(180,35,24,0.06)'; ctx.fillRect(ox, oy, hw, hh); }
+        ctx.font = '700 11px monospace';
+        ctx.fillStyle = online ? '#154c66' : '#b42318';
+        ctx.fillText(`Client ${idx + 1} ${online ? '' : '[OFFLINE]'}`, ox + 8, oy + 14);
+        ctx.globalAlpha = online ? 1 : 0.25;
+        cl.pts.forEach(p => {
+          ctx.beginPath();
+          ctx.arc(ox + pad + p.x * (hw - 2 * pad), oy + pad + p.y * (hh - 2 * pad), 3, 0, Math.PI * 2);
+          ctx.fillStyle = PALETTE[p.trueCluster % 4];
+          ctx.fill();
+        });
+        cl.localW.forEach((c, ci) => {
+          drawDiamond(ctx, ox + pad + c.x * (hw - 2 * pad), oy + pad + c.y * (hh - 2 * pad), 5, '#17181a');
+        });
+        ctx.restore();
+      });
+    }
+
+    // Server Global View
+    const ss = setupCanvas(document.getElementById('c-m3-server'));
+    if (ss) {
+      const { ctx, w, h } = ss;
+      const pad = 20, iw = w - 2 * pad, ih = h - 2 * pad;
+      ctx.clearRect(0, 0, w, h);
+      drawVoronoiBg(ctx, w, h, m3State.globalW, pad);
+
+      // True center ghosts
+      m3State.trueCenters.forEach((tc, i) => {
+        const px = pad + tc.x * iw, py = pad + tc.y * ih;
+        ctx.beginPath(); ctx.setLineDash([3, 3]);
+        ctx.arc(px, py, 16, 0, Math.PI * 2);
+        ctx.strokeStyle = '#52565e'; ctx.stroke(); ctx.setLineDash([]);
+        ctx.font = '10px monospace'; ctx.fillStyle = '#52565e';
+        ctx.fillText(`True C${i + 1}`, px - 18, py - 20);
+      });
+
+      m3State.globalW.forEach((gw, i) => {
+        drawDiamond(ctx, pad + gw.x * iw, pad + gw.y * ih, 9, PALETTE[i % 4]);
+      });
+    }
+  }
+
+  function m3RenderBench() {
+    const s = setupCanvas(document.getElementById('c-m3-bench'));
+    if (!s) return;
+    const { ctx, w, h } = s;
+    ctx.clearRect(0, 0, w, h);
+    const pL = 52, pR = 20, pT = 28, pB = 34, pw = w - pL - pR, ph = h - pT - pB;
+    ctx.strokeStyle = '#d6d1c4';
+    ctx.beginPath(); ctx.moveTo(pL, pT); ctx.lineTo(pL, pT + ph); ctx.lineTo(pL + pw, pT + ph); ctx.stroke();
+
+    // Exact Table I numbers from DP-FedC (2023)
+    const rows = [
+      { name: 'DK++', tcgaNo: 65.4, tcgaDP: 50.1, mnNo: 42.6, mnDP: 26.8 },
+      { name: 'DKM', tcgaNo: 38.7, tcgaDP: 31.0, mnNo: 43.3, mnDP: 26.1 },
+      { name: 'FKM', tcgaNo: 70.2, tcgaDP: 58.4, mnNo: 43.2, mnDP: 31.8 },
+      { name: 'FZKM', tcgaNo: 72.8, tcgaDP: 66.9, mnNo: 47.1, mnDP: 36.4 },
+      { name: 'DP-FedC', tcgaNo: 76.7, tcgaDP: 72.2, mnNo: 50.5, mnDP: 43.1 }
+    ];
+    const gw = pw / 5, bw = Math.min(22, gw * 0.18);
+    ctx.font = '11px monospace';
+    rows.forEach((r, i) => {
+      const cx = pL + gw * i + gw * 0.5;
+      const bars = [
+        { v: r.tcgaNo, col: '#154c66' },
+        { v: r.tcgaDP, col: '#127468' },
+        { v: r.mnNo, col: '#c27803' },
+        { v: r.mnDP, col: '#b42318' }
+      ];
+      bars.forEach((b, j) => {
+        const x = cx - 2 * bw + j * bw + 1;
+        const bh = (b.v / 90) * ph;
+        ctx.fillStyle = b.col; ctx.fillRect(x, pT + ph - bh, bw - 2, bh);
+      });
+      ctx.fillStyle = '#17181a'; ctx.textAlign = 'center';
+      ctx.fillText(r.name, cx, pT + ph + 16);
+      ctx.fillText(`${r.tcgaDP}% / ${r.mnDP}%`, cx, pT + ph - (r.tcgaNo / 90) * ph - 6);
+    });
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#154c66'; ctx.fillText('■ TCGA (Không DP)', pL + 6, 15);
+    ctx.fillStyle = '#127468'; ctx.fillText('■ TCGA (DP ε̄=20)', pL + 145, 15);
+    ctx.fillStyle = '#c27803'; ctx.fillText('■ MNIST (Không DP)', pL + 290, 15);
+    ctx.fillStyle = '#b42318'; ctx.fillText('■ MNIST (DP)', pL + 440, 15);
+  }
+
+  // =========================================================================
+  // MODULE 04: k-means-- UNBIASED FAIR ARENA
+  // =========================================================================
+  const m4State = {
+    k: 3, l: 10, nOut: 8, iter: 0,
+    trueCenters: [],
+    inliers: [], outliers: [], customOutliers: [],
+    kmCenters: [], mmCenters: [], excluded: new Set(),
+    seed: 404
+  };
+
+  window.m4Reset = function () {
+    m4State.k = +document.getElementById('m4-k').value;
+    m4State.l = +document.getElementById('m4-l').value;
+    m4State.nOut = +document.getElementById('m4-n').value;
+    m4State.seed += 19;
+    const rng = makeRng(m4State.seed);
+    m4State.iter = 0; m4State.customOutliers = []; m4State.excluded = new Set();
+
+    const tc = [];
+    for (let c = 0; c < m4State.k; c++) {
+      const ang = (c / m4State.k) * Math.PI * 2 + 0.4;
+      tc.push({ x: 0.45 + 0.23 * Math.cos(ang), y: 0.48 + 0.23 * Math.sin(ang) });
+    }
+    m4State.trueCenters = tc;
+    m4State.inliers = [];
+    tc.forEach((c, ci) => {
+      for (let i = 0; i < 34; i++) {
+        m4State.inliers.push({ x: clamp01(c.x + randn(rng) * 0.042), y: clamp01(c.y + randn(rng) * 0.042), isOut: false, tc: ci });
+      }
+    });
+    m4State.outliers = [];
+    for (let i = 0; i < m4State.nOut; i++) {
+      const farX = i % 2 === 0 ? 0.91 + rng() * 0.05 : 0.05 + rng() * 0.05;
+      const farY = i % 3 === 0 ? 0.90 + rng() * 0.06 : 0.06 + rng() * 0.08;
+      m4State.outliers.push({ x: clamp01(farX), y: clamp01(farY), isOut: true });
+    }
+
+    // FAIRNESS FIX: BOTH algorithms receive IDENTICAL D^2 initial seeds on ALL points!
+    const all = m4State.inliers.concat(m4State.outliers);
+    const sharedInit = kmeansPlusPlusSeeds(all, m4State.k, rng);
+    m4State.kmCenters = sharedInit.map(c => ({ x: c.x, y: c.y }));
+    m4State.mmCenters = sharedInit.map(c => ({ x: c.x, y: c.y }));
+    m4UpdateStats();
+    m4Render();
+  };
+
+  window.m4Step = function (skipInc) {
+    const all = m4State.inliers.concat(m4State.outliers, m4State.customOutliers);
+    const k = m4State.k;
+    const l = Math.min(m4State.l, Math.max(0, all.length - k));
+
+    // Standard K-Means++ step
+    const s1 = Array.from({ length: k }, () => ({ x: 0, y: 0, n: 0 }));
+    all.forEach(p => {
+      let b = 0, bd = Infinity;
+      m4State.kmCenters.forEach((c, idx) => { const d = dist2(p, c); if (d < bd) { bd = d; b = idx; } });
+      s1[b].x += p.x; s1[b].y += p.y; s1[b].n++;
+    });
+    s1.forEach((s, i) => { if (s.n > 0) { m4State.kmCenters[i].x = s.x / s.n; m4State.kmCenters[i].y = s.y / s.n; } });
+
+    // k-means-- step: assign, sort top-l farthest, exclude from M-step
+    const dists = all.map((p, idx) => {
+      let b = 0, bd = Infinity;
+      m4State.mmCenters.forEach((c, ci) => { const d = dist2(p, c); if (d < bd) { bd = d; b = ci; } });
+      return { idx, b, bd };
+    });
+    dists.sort((a, b) => b.bd - a.bd);
+    m4State.excluded = new Set(dists.slice(0, l).map(d => d.idx));
+
+    const s2 = Array.from({ length: k }, () => ({ x: 0, y: 0, n: 0 }));
+    dists.slice(l).forEach(d => {
+      const p = all[d.idx];
+      s2[d.b].x += p.x; s2[d.b].y += p.y; s2[d.b].n++;
+    });
+    s2.forEach((s, i) => { if (s.n > 0) { m4State.mmCenters[i].x = s.x / s.n; m4State.mmCenters[i].y = s.y / s.n; } });
+
+    if (!skipInc) m4State.iter++;
+    m4UpdateStats();
+    m4Render();
+  };
+
+  window.m4SetL = function (v) {
+    m4State.l = +v;
+    document.getElementById('m4-l-val').textContent = v;
+    m4Step(true);
+  };
+
+  window.m4Converge = function () {
+    for (let i = 0; i < 15; i++) m4Step();
+  };
+
+  function meanMatchErr(centers, tc) {
+    const used = new Array(tc.length).fill(false);
+    let sum = 0;
+    centers.forEach(c => {
+      let b = 0, bd = Infinity;
+      tc.forEach((t, i) => { if (!used[i]) { const d = dist(c, t); if (d < bd) { bd = d; b = i; } } });
+      used[b] = true; sum += bd;
+    });
+    return sum / tc.length;
+  }
+
+  function m4UpdateStats() {
+    const all = m4State.inliers.concat(m4State.outliers, m4State.customOutliers);
+    const totalOut = all.filter(p => p.isOut).length;
+    let hits = 0;
+    m4State.excluded.forEach(idx => { if (all[idx] && all[idx].isOut) hits++; });
+
+    document.getElementById('m4-st-iter').textContent = m4State.iter;
+    document.getElementById('m4-st-err-km').textContent = meanMatchErr(m4State.kmCenters, m4State.trueCenters).toFixed(4);
+    document.getElementById('m4-st-err-mm').textContent = meanMatchErr(m4State.mmCenters, m4State.trueCenters).toFixed(4);
+    document.getElementById('m4-st-recall').textContent = `${hits} / ${totalOut} (l=${m4State.l})`;
+  }
+
+  function m4Render() {
+    const all = m4State.inliers.concat(m4State.outliers, m4State.customOutliers);
+    const drawSide = (id, centers, checkExcl) => {
+      const s = setupCanvas(document.getElementById(id));
+      if (!s) return;
+      const { ctx, w, h } = s;
+      const pad = 16, iw = w - 2 * pad, ih = h - 2 * pad;
+      ctx.clearRect(0, 0, w, h);
+      drawVoronoiBg(ctx, w, h, centers, pad);
+
+      m4State.trueCenters.forEach(tc => {
+        ctx.beginPath(); ctx.setLineDash([3, 3]);
+        ctx.arc(pad + tc.x * iw, pad + tc.y * ih, 12, 0, Math.PI * 2);
+        ctx.strokeStyle = '#52565e'; ctx.stroke(); ctx.setLineDash([]);
+      });
+
+      all.forEach((p, idx) => {
+        const px = pad + p.x * iw, py = pad + p.y * ih;
+        const isExcl = checkExcl && m4State.excluded.has(idx);
+        if (isExcl) {
+          ctx.strokeStyle = '#b42318'; ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(px - 5, py - 5); ctx.lineTo(px + 5, py + 5);
+          ctx.moveTo(px + 5, py - 5); ctx.lineTo(px - 5, py + 5);
+          ctx.stroke();
+        } else {
+          let b = 0, bd = Infinity;
+          centers.forEach((c, ci) => { const d = dist2(p, c); if (d < bd) { bd = d; b = ci; } });
+          ctx.beginPath();
+          ctx.arc(px, py, p.isOut ? 4.8 : 3.4, 0, Math.PI * 2);
+          ctx.fillStyle = p.isOut ? '#b42318' : PALETTE[b % PALETTE.length];
+          ctx.fill();
+        }
+      });
+      centers.forEach((c, ci) => drawDiamond(ctx, pad + c.x * iw, pad + c.y * ih, 7, PALETTE[ci % PALETTE.length]));
+    };
+    drawSide('c-m4-km', m4State.kmCenters, false);
+    drawSide('c-m4-mm', m4State.mmCenters, true);
+  }
+
+  ['c-m4-km', 'c-m4-mm'].forEach(id => {
+    document.getElementById(id).addEventListener('click', e => {
+      const r = e.currentTarget.getBoundingClientRect();
+      const pad = 16;
+      const nx = clamp01((e.clientX - r.left - pad) / (r.width - 2 * pad));
+      const ny = clamp01((e.clientY - r.top - pad) / (r.height - 2 * pad));
+      m4State.customOutliers.push({ x: nx, y: ny, isOut: true });
+      m4Step(true);
+    });
+  });
+
+  // =========================================================================
+  // MODULE 05: XAI (IMM/ExKMC) · FAIRNESS (Fairlets/Clusterlets) · DEEP (DECS)
+  // =========================================================================
+  const m5State = {
+    tab: 'xai',
+    xaiPts: [], xaiRef: [], xaiSeed: 505, xaiSplits: [],
+    fairPts: [], fairSkew: 0.8, fairSeed: 606
+  };
+
+  window.m5SwitchTab = function (t) {
+    m5State.tab = t;
+    ['xai', 'fair', 'deep'].forEach(id => {
+      document.getElementById('m5-tab-' + id).classList.toggle('active', id === t);
+      document.getElementById('m5-pane-' + id).classList.toggle('active', id === t);
+    });
+    requestAnimationFrame(() => {
+      if (t === 'xai') m5UpdateXai();
+      if (t === 'fair') m5RenderFair();
+      if (t === 'deep') m5RenderDeep();
+    });
+  };
+
+  window.m5RegenXai = function () {
+    m5State.xaiSeed += 13;
+    const rng = makeRng(m5State.xaiSeed);
+    const pts = [];
+    // Diagonal elongated clusters (hard for 1-axis IMM at k'=k, easy as k' -> 2k..3k in ExKMC!)
+    const blobs = [
+      { cx: 0.25, cy: 0.30, ang: 0.65, c: 0 },
+      { cx: 0.56, cy: 0.55, ang: 0.65, c: 1 },
+      { cx: 0.80, cy: 0.32, ang: -0.5, c: 2 }
+    ];
+    blobs.forEach(b => {
+      for (let i = 0; i < 45; i++) {
+        const u = randn(rng) * 0.11, v = randn(rng) * 0.035;
+        const x = clamp01(b.cx + u * Math.cos(b.ang) - v * Math.sin(b.ang));
+        const y = clamp01(b.cy + u * Math.sin(b.ang) + v * Math.cos(b.ang));
+        pts.push({ x, y, cid: b.c });
+      }
+    });
+    m5State.xaiPts = pts;
+    // Reference K-Means centers
+    const ref = [{ x: 0.25, y: 0.30 }, { x: 0.56, y: 0.55 }, { x: 0.80, y: 0.32 }];
+    for (let it = 0; it < 12; it++) {
+      const sums = ref.map(() => ({ x: 0, y: 0, n: 0 }));
+      pts.forEach(p => {
+        let b = 0, bd = Infinity;
+        ref.forEach((c, idx) => { const d = dist2(p, c); if (d < bd) { bd = d; b = idx; } });
+        p.cid = b; sums[b].x += p.x; sums[b].y += p.y; sums[b].n++;
+      });
+      sums.forEach((s, i) => { if (s.n > 0) { ref[i].x = s.x / s.n; ref[i].y = s.y / s.n; } });
+    }
+    m5State.xaiRef = ref;
+    m5UpdateXai();
+  };
+
+  function buildExplainableTree(pts, ref, maxLeaves) {
+    // Surrogate cost helper: cost of leaf assigned to best reference center
+    function leafSurrogateCost(subset) {
+      if (!subset.length) return 0;
+      let best = Infinity;
+      ref.forEach(c => {
+        let s = 0; subset.forEach(p => { s += dist2(p, c); });
+        if (s < best) best = s;
+      });
+      return best;
+    }
+    function bestRefId(subset) {
+      let b = 0, best = Infinity;
+      ref.forEach((c, i) => {
+        let s = 0; subset.forEach(p => { s += dist2(p, c); });
+        if (s < best) { best = s; b = i; }
+      });
+      return b;
+    }
+
+    const leaves = [{ pts, box: { x0: 0, y0: 0, x1: 1, y1: 1 }, rule: 'Gốc' }];
+    const cuts = [];
+    while (leaves.length < maxLeaves) {
+      let bestLeafIdx = -1, bestGain = 1e-6, bestAxis = 'x', bestTh = 0.5, bestL = [], bestR = [];
+      leaves.forEach((lf, li) => {
+        if (lf.pts.length < 4) return;
+        const baseCost = leafSurrogateCost(lf.pts);
+        ['x', 'y'].forEach(ax => {
+          const sorted = lf.pts.slice().sort((a, b) => a[ax] - b[ax]);
+          for (let s = 2; s < sorted.length - 2; s += 2) {
+            const th = 0.5 * (sorted[s][ax] + sorted[s + 1][ax]);
+            const L = sorted.slice(0, s + 1), R = sorted.slice(s + 1);
+            const gain = baseCost - (leafSurrogateCost(L) + leafSurrogateCost(R));
+            if (gain > bestGain) {
+              bestGain = gain; bestLeafIdx = li; bestAxis = ax; bestTh = th; bestL = L; bestR = R;
+            }
+          }
+        });
+      });
+      if (bestLeafIdx === -1) break;
+      const target = leaves.splice(bestLeafIdx, 1)[0];
+      cuts.push({ axis: bestAxis, th: bestTh, box: target.box });
+      const bL = { ...target.box }, bR = { ...target.box };
+      if (bestAxis === 'x') { bL.x1 = bestTh; bR.x0 = bestTh; }
+      else { bL.y1 = bestTh; bR.y0 = bestTh; }
+      const feat = bestAxis === 'x' ? 'x₁' : 'x₂';
+      leaves.push({ pts: bestL, box: bL, rule: `${target.rule} → ${feat} ≤ ${bestTh.toFixed(2)}` });
+      leaves.push({ pts: bestR, box: bR, rule: `${target.rule} → ${feat} > ${bestTh.toFixed(2)}` });
+    }
+    let treeCost = 0;
+    leaves.forEach(lf => {
+      lf.predCid = bestRefId(lf.pts);
+      treeCost += leafSurrogateCost(lf.pts);
+    });
+    return { leaves, cuts, treeCost };
+  }
+
+  window.m5UpdateXai = function () {
+    const kPrime = +document.getElementById('m5-leaves').value;
+    const baseCost = m5State.xaiPts.reduce((s, p) => s + dist2(p, m5State.xaiRef[p.cid]), 0);
+    const res = buildExplainableTree(m5State.xaiPts, m5State.xaiRef, kPrime);
+    const ratio = baseCost > 0 ? res.treeCost / baseCost : 1;
+
+    document.getElementById('m5-xai-mode').textContent = kPrime === 3 ? 'IMM (k\' = k = 3)' : `ExKMC (k' = ${kPrime})`;
+    document.getElementById('m5-xai-ratio').textContent = ratio.toFixed(3) + '×';
+
+    // Rules text
+    const rBox = document.getElementById('m5-xai-rules');
+    rBox.innerHTML = res.leaves.map((lf, idx) =>
+      `Lá ${idx + 1} [Cụm C${lf.predCid + 1}, n=${lf.pts.length}]: ${lf.rule}`
+    ).join('<br>');
+
+    // Canvas
+    const s = setupCanvas(document.getElementById('c-m5-xai'));
+    if (s) {
+      const { ctx, w, h } = s;
+      const pad = 16, iw = w - 2 * pad, ih = h - 2 * pad;
+      ctx.clearRect(0, 0, w, h);
+      res.leaves.forEach(lf => {
+        ctx.fillStyle = PALETTE[lf.predCid % PALETTE.length] + '1b';
+        ctx.fillRect(pad + lf.box.x0 * iw, pad + lf.box.y0 * ih, (lf.box.x1 - lf.box.x0) * iw, (lf.box.y1 - lf.box.y0) * ih);
+      });
+      res.cuts.forEach(ct => {
+        ctx.beginPath(); ctx.strokeStyle = '#17181a'; ctx.lineWidth = 2; ctx.setLineDash([5, 3]);
+        if (ct.axis === 'x') {
+          ctx.moveTo(pad + ct.th * iw, pad + ct.box.y0 * ih);
+          ctx.lineTo(pad + ct.th * iw, pad + ct.box.y1 * ih);
+        } else {
+          ctx.moveTo(pad + ct.box.x0 * iw, pad + ct.th * ih);
+          ctx.lineTo(pad + ct.box.x1 * iw, pad + ct.th * ih);
+        }
+        ctx.stroke(); ctx.setLineDash([]);
+      });
+      m5State.xaiPts.forEach(p => {
+        ctx.beginPath(); ctx.arc(pad + p.x * iw, pad + p.y * ih, 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = PALETTE[p.cid % PALETTE.length]; ctx.fill();
+      });
+      m5State.xaiRef.forEach((c, i) => drawDiamond(ctx, pad + c.x * iw, pad + c.y * ih, 7, PALETTE[i % PALETTE.length]));
+    }
+
+    // Surrogate ratio curve for k' = 3..10
+    const sc = setupCanvas(document.getElementById('c-m5-xai-curve'));
+    if (sc) {
+      const { ctx, w, h } = sc;
+      ctx.clearRect(0, 0, w, h);
+      const ks = [3, 4, 5, 6, 7, 8, 9, 10];
+      const rats = ks.map(kp => buildExplainableTree(m5State.xaiPts, m5State.xaiRef, kp).treeCost / baseCost);
+      const maxR = Math.max(1.6, ...rats) * 1.05;
+      const pL = 38, pR = 14, pT = 16, pB = 24, pw = w - pL - pR, ph = h - pT - pB;
+      ctx.strokeStyle = '#d6d1c4';
+      ctx.beginPath(); ctx.moveTo(pL, pT); ctx.lineTo(pL, pT + ph); ctx.lineTo(pL + pw, pT + ph); ctx.stroke();
+      const y1 = pT + ph - (1 / maxR) * ph;
+      ctx.strokeStyle = '#127468'; ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(pL, y1); ctx.lineTo(pL + pw, y1); ctx.stroke(); ctx.setLineDash([]);
+      ctx.beginPath(); ctx.strokeStyle = '#154c66'; ctx.lineWidth = 2.3;
+      rats.forEach((v, i) => {
+        const x = pL + (i / (ks.length - 1)) * pw, y = pT + ph - (v / maxR) * ph;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+      ctx.font = '10.5px monospace'; ctx.fillStyle = '#17181a'; ctx.textAlign = 'center';
+      ks.forEach((kVal, i) => ctx.fillText(kVal, pL + (i / (ks.length - 1)) * pw, pT + ph + 14));
+      ctx.textAlign = 'left';
+    }
+  };
+
+  window.m5InitFair = function () {
+    m5State.fairSkew = +document.getElementById('m5-fair-skew').value;
+    m5State.fairSeed += 11;
+    const rng = makeRng(m5State.fairSeed);
+    const pts = [];
+    const sk = m5State.fairSkew;
+    // Left half mostly RED circles (group=0), Right half mostly BLUE squares (group=1)
+    for (let i = 0; i < 36; i++) {
+      const grp = i < 18 ? 0 : 1;
+      const cx = grp === 0 ? 0.5 - sk * 0.28 : 0.5 + sk * 0.28;
+      const cy = i % 2 === 0 ? 0.28 : 0.72;
+      pts.push({ x: clamp01(cx + randn(rng) * 0.08), y: clamp01(cy + randn(rng) * 0.09), grp, cluster: 0 });
+    }
+    m5State.fairPts = pts;
+    m5RenderFair();
+  };
+
+  window.m5RenderFair = function () {
+    const mode = document.getElementById('m5-fair-mode').value;
+    const pts = m5State.fairPts.map(p => ({ ...p }));
+    const reds = pts.filter(p => p.grp === 0);
+    const blues = pts.filter(p => p.grp === 1);
+
+    // First compute vanilla K-Means++ (K=2) for cost reference
+    const rng = makeRng(99);
+    const vanC = kmeansPlusPlusSeeds(pts, 2, rng);
+    const sVan = { centers: vanC, trails: [[], []], iter: 0, wcssHist: [], converged: false };
+    for (let i = 0; i < 12; i++) lloydStep(pts, sVan);
+    const vanCost = computeWcssAndSil(pts, sVan.centers).wcss;
+
+    let pairs = [];
+    if (mode === 'vanilla') {
+      pts.forEach(p => { p.cluster = dist2(p, sVan.centers[0]) < dist2(p, sVan.centers[1]) ? 0 : 1; });
+    } else if (mode === 'fairlets') {
+      // Nearest greedy matching (1 red, 1 blue) -> assign each (r,b) fairlet jointly to K=2!
+      const usedB = new Set();
+      reds.forEach(r => {
+        let best = null, bd = Infinity;
+        blues.forEach((b, bi) => { if (!usedB.has(bi)) { const d = dist(r, b); if (d < bd) { bd = d; best = { b, bi }; } } });
+        if (best) {
+          usedB.add(best.bi);
+          const mid = { x: (r.x + best.b.x) / 2, y: (r.y + best.b.y) / 2, r, b: best.b };
+          pairs.push(mid);
+        }
+      });
+      const fC = kmeansPlusPlusSeeds(pairs, 2, makeRng(102));
+      const sF = { centers: fC, trails: [[], []], iter: 0, wcssHist: [], converged: false };
+      for (let i = 0; i < 10; i++) lloydStep(pairs, sF);
+      pairs.forEach(pr => {
+        const cl = dist2(pr, sF.centers[0]) < dist2(pr, sF.centers[1]) ? 0 : 1;
+        pr.r.cluster = cl; pr.b.cluster = cl;
+      });
+    } else {
+      // Clusterlets: cluster RED into 2 cohesive clusterlets, cluster BLUE into 2 clusterlets, then match across groups!
+      const rC = kmeansPlusPlusSeeds(reds, 2, makeRng(201));
+      const sR = { centers: rC, trails: [[], []], iter: 0, wcssHist: [], converged: false };
+      for (let i = 0; i < 8; i++) lloydStep(reds, sR);
+      const bC = kmeansPlusPlusSeeds(blues, 2, makeRng(202));
+      const sB = { centers: bC, trails: [[], []], iter: 0, wcssHist: [], converged: false };
+      for (let i = 0; i < 8; i++) lloydStep(blues, sB);
+
+      // Centroid Matcher: pair (rC[0], bC[0]) vs (rC[1], bC[1]) choosing balanced pairing minimizing joint spread
+      const dDirect = dist(rC[0], bC[0]) + dist(rC[1], bC[1]);
+      const dCross = dist(rC[0], bC[1]) + dist(rC[1], bC[0]);
+      const swap = dCross < dDirect;
+      reds.forEach(p => { p.cluster = dist2(p, rC[0]) < dist2(p, rC[1]) ? 0 : 1; });
+      blues.forEach(p => {
+        const bCl = dist2(p, bC[0]) < dist2(p, bC[1]) ? 0 : 1;
+        p.cluster = swap ? 1 - bCl : bCl;
+      });
+    }
+
+    // Recompute centers, WCSS and Balance = min_c min(#R/#B, #B/#R)
+    const cFinal = [0, 1].map(ci => {
+      const sub = pts.filter(p => p.cluster === ci);
+      if (!sub.length) return { x: 0.5, y: 0.5 };
+      return { x: sub.reduce((a, b) => a + b.x, 0) / sub.length, y: sub.reduce((a, b) => a + b.y, 0) / sub.length };
+    });
+    const curCost = pts.reduce((s, p) => s + dist2(p, cFinal[p.cluster]), 0) * 100;
+    const balC = [0, 1].map(ci => {
+      const nr = pts.filter(p => p.cluster === ci && p.grp === 0).length;
+      const nb = pts.filter(p => p.cluster === ci && p.grp === 1).length;
+      if (nr === 0 || nb === 0) return 0;
+      return Math.min(nr / nb, nb / nr);
+    });
+    const minBal = Math.min(...balC);
+
+    document.getElementById('m5-fair-bal').textContent = minBal.toFixed(3);
+    document.getElementById('m5-fair-cost').textContent = curCost.toFixed(2);
+    document.getElementById('m5-fair-ratio').textContent = (curCost / Math.max(0.01, vanCost)).toFixed(2) + '×';
+    document.getElementById('m5-fair-note').textContent =
+      mode === 'vanilla' ? 'K-Means++ thuần túy tối ưu khoảng cách hình học nên thường dồn 100% nhóm Đỏ vào 1 cụm và Xanh vào cụm kia (Balance ≈ 0)!' :
+      mode === 'fairlets' ? 'Fairlets nối từng cặp (Đỏ, Xanh) thành đơn vị công bằng tối thiểu trước khi phân cụm (Balance đạt 1.0 nếu cùng kích thước).' :
+      'Clusterlets gom nhóm nội bộ Đỏ & Xanh trước để giữ cấu trúc đơn sắc tự nhiên rồi ghép các cụm con tương ứng qua Centroid Matcher.';
+
+    const s = setupCanvas(document.getElementById('c-m5-fair'));
+    if (s) {
+      const { ctx, w, h } = s;
+      const pad = 20, iw = w - 2 * pad, ih = h - 2 * pad;
+      ctx.clearRect(0, 0, w, h);
+      pairs.forEach(pr => {
+        ctx.beginPath(); ctx.strokeStyle = '#9aa3ad'; ctx.setLineDash([2, 2]);
+        ctx.moveTo(pad + pr.r.x * iw, pad + pr.r.y * ih);
+        ctx.lineTo(pad + pr.b.x * iw, pad + pr.b.y * ih);
+        ctx.stroke(); ctx.setLineDash([]);
+      });
+      pts.forEach(p => {
+        const px = pad + p.x * iw, py = pad + p.y * ih;
+        const fill = p.grp === 0 ? '#b42318' : '#154c66';
+        const ring = p.cluster === 0 ? '#127468' : '#c27803';
+        ctx.strokeStyle = ring; ctx.lineWidth = 2.4; ctx.fillStyle = fill;
+        if (p.grp === 0) {
+          ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        } else {
+          ctx.fillRect(px - 5, py - 5, 10, 10); ctx.strokeRect(px - 6, py - 6, 12, 12);
+        }
+      });
+    }
+  };
+
+  window.m5RenderDeep = function () {
+    // 1. Table 1 Accuracy Chart (Cheng et al., IJCAI-24)
+    const sb = setupCanvas(document.getElementById('c-m5-deep-bar'));
+    if (sb) {
+      const { ctx, w, h } = sb;
+      ctx.clearRect(0, 0, w, h);
+      const pL = 46, pR = 16, pT = 28, pB = 34, pw = w - pL - pR, ph = h - pT - pB;
+      ctx.strokeStyle = '#d6d1c4';
+      ctx.beginPath(); ctx.moveTo(pL, pT); ctx.lineTo(pL, pT + ph); ctx.lineTo(pL + pw, pT + ph); ctx.stroke();
+      const algos = [
+        { name: 'k-means', mn: 53.2, usps: 66.8 },
+        { name: 'DEC (2016)', mn: 86.3, usps: 76.2 },
+        { name: 'IDEC (2017)', mn: 88.1, usps: 76.1 },
+        { name: 'DeepDPM', mn: 98.0, usps: 94.0 },
+        { name: 'DECS (2024)', mn: 99.0, usps: 99.2 }
+      ];
+      const gw = pw / 5, bw = Math.min(34, gw * 0.28);
+      ctx.font = '10.5px monospace';
+      algos.forEach((a, i) => {
+        const cx = pL + gw * i + gw * 0.5;
+        const h1 = (a.mn / 105) * ph, h2 = (a.usps / 105) * ph;
+        ctx.fillStyle = '#154c66'; ctx.fillRect(cx - bw - 2, pT + ph - h1, bw, h1);
+        ctx.fillStyle = '#127468'; ctx.fillRect(cx + 2, pT + ph - h2, bw, h2);
+        ctx.fillStyle = '#17181a'; ctx.textAlign = 'center';
+        ctx.fillText(a.mn + '%', cx - bw / 2 - 2, pT + ph - h1 - 4);
+        ctx.fillText(a.usps + '%', cx + bw / 2 + 2, pT + ph - h2 - 4);
+        ctx.fillText(a.name, cx, pT + ph + 16);
+      });
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#154c66'; ctx.fillText('■ MNIST-full ACC', pL + 6, 15);
+      ctx.fillStyle = '#127468'; ctx.fillText('■ USPS ACC', pL + 145, 15);
+    }
+
+    // 2. DECS Determinacy Curve Eq. 6
+    const sf = setupCanvas(document.getElementById('c-m5-deep-fq'));
+    if (sf) {
+      const { ctx, w, h } = sf;
+      const t = +document.getElementById('m5-otsu').value;
+      ctx.clearRect(0, 0, w, h);
+      const pL = 44, pR = 16, pT = 22, pB = 30, pw = w - pL - pR, ph = h - pT - pB;
+      ctx.strokeStyle = '#d6d1c4';
+      ctx.beginPath(); ctx.moveTo(pL, pT); ctx.lineTo(pL, pT + ph); ctx.lineTo(pL + pw, pT + ph); ctx.stroke();
+      ctx.beginPath(); ctx.strokeStyle = '#b42318'; ctx.lineWidth = 2.6;
+      for (let i = 0; i <= 100; i++) {
+        const q = i / 100;
+        const off = q - t;
+        const fq = q < t ? (off * off) / (t * t) : (off * off) / ((1 - t) * (1 - t));
+        const x = pL + q * pw, y = pT + ph - fq * ph;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      const tx = pL + t * pw;
+      ctx.strokeStyle = '#127468'; ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.moveTo(tx, pT); ctx.lineTo(tx, pT + ph); ctx.stroke(); ctx.setLineDash([]);
+      ctx.font = '11px monospace'; ctx.fillStyle = '#127468';
+      ctx.fillText(`Ngưỡng Otsu t = ${t.toFixed(2)} (Bất định fq=0)`, Math.min(w - 220, tx + 6), 16);
+      ctx.fillStyle = '#52565e';
+      ctx.fillText('0.0', pL - 6, pT + ph + 16);
+      ctx.fillText('q_ij → 1.0', w - 72, pT + ph + 16);
+    }
+  };
+
+  // =========================================================================
+  // MODULE 06: 25-PAPER VERIFIED LITERATURE TABLE
+  // =========================================================================
+  const LITERATURE = [
+    { name: 'CluStream', yr: '2003 · VLDB', branch: 'stream', mech: 'Online–Offline; Vector CFT (2d+3); Kim tự tháp ảnh chụp; Hạn chế: biết trước K & yếu trước nhiễu.', src: 'pdf' },
+    { name: 'DenStream', yr: '2006 · SIAM SDM', branch: 'stream', mech: 'Cửa sổ suy giảm 2^(-λt); p-MC & o-MC (outlier buffer); DBSCAN tìm K(t) tự động; ~96% Purity dưới 5% nhiễu.', src: 'pdf' },
+    { name: 'k-means++', yr: '2007 · SODA', branch: 'core', mech: 'Khởi tạo D(x)² đạt cận kỳ vọng 8(ln k + 2)·OPT trên RAM tĩnh.', src: 'web' },
+    { name: 'The ClusTree', yr: '2011 · KAIS', branch: 'stream', mech: 'Cây phân cấp micro-cluster hỗ trợ gom cụm anytime khi tốc độ luồng biến thiên.', src: 'web' },
+    { name: 'StreamKM++', yr: '2012 · ACM JEA', branch: 'stream', mech: '(k, 6ε)-Coreset bằng Coreset Tree + Merge-and-Reduce; Tower 4.9M chỉ 168s vs 2,960s, nhưng kém dưới Concept Drift.', src: 'pdf' },
+    { name: 'k-means--', yr: '2013 · SIAM SDM', branch: 'outlier', mech: 'Thống nhất tìm K tâm & loại l điểm xa nhất mỗi bước; cần biết trước K và l.', src: 'web' },
+    { name: 'DEC', yr: '2016 · ICML', branch: 'deep', mech: 'Autoencoder + Student-t KL(P||Q); bỏ decoder dẫn tới biến dạng đa tạp.', src: 'pdf' },
+    { name: 'IDEC', yr: '2017 · IJCAI', branch: 'deep', mech: 'Giữ nguyên Decoder (L = Lr + γLc, γ=0.1) bảo toàn cấu trúc cục bộ.', src: 'pdf' },
+    { name: 'Fairlets', yr: '2017 · NeurIPS', branch: 'fair', mech: 'Ghép cặp nhóm nhạy cảm thành tiểu cụm cân bằng tối thiểu trước khi gom cụm.', src: 'pdf' },
+    { name: 'Fair (k,p)-Clustering', yr: '2019 · NeurIPS', branch: 'fair', mech: 'LP Relaxation + Iterative Rounding; đa nhóm chồng lấn & chuẩn l_p; (ρ+2)-approx, vi phạm ≤ 4Δ+3.', src: 'pdf' },
+    { name: 'IMM', yr: '2020 · ICML', branch: 'xai', mech: 'Cây quyết định k lá trực giao 1 biến tối thiểu mistakes; cận O(k) medians & O(k²) means.', src: 'pdf' },
+    { name: 'ExKMC', yr: '2020 · arXiv', branch: 'xai', mech: 'Mở rộng lên k\'>k lá bằng Surrogate Cost; 2k–4k lá đạt sát 1–2% k-means tự do.', src: 'pdf' },
+    { name: 'k-FED', yr: '2021 · ICML', branch: 'fed', mech: 'One-shot Non-IID (k\'≤√k) + Farthest-First Traversal; yếu hóa tách biệt xuống Ω(k^1/4); chưa có DP.', src: 'pdf' },
+    { name: 'River', yr: '2021 · JMLR', branch: 'stream', mech: 'Thư viện Python từng mẫu (learn_one, dict 1D) hợp nhất creme & scikit-multiflow.', src: 'pdf' },
+    { name: 'Adaptive-Harmony LDP', yr: '2022 · Preprint', branch: 'fed', mech: 'Nhiễu hóa ε-LDP 1 bit/1 tọa độ + Parameter Shuffling; ứng dụng CNN FL, cần chuẩn hóa biên cho gom cụm.', src: 'pdf' },
+    { name: 'DP-FedC', yr: '2023 · arXiv', branch: 'fed', mech: 'NMF mềm + phạt thưa ρ + Q2^t giảm dần + lấy mẫu khuếch đại DP; hội tụ O(1/√R) dưới Non-IID.', src: 'pdf' },
+    { name: 'Temporal Silhouette', yr: '2024 · Mach. Learn.', branch: 'stream', mech: 'CVI nội tại cho luồng trôi khái niệm & Temporal Outliers; khớp GT 197/200 lần.', src: 'pdf' },
+    { name: 'DECS (Sample Stability)', yr: '2024 · IJCAI', branch: 'deep', mech: 'Bỏ giả nhãn P, tối ưu bất ổn mẫu O(kn) với ngưỡng Otsu & Lipschitz; 99.0% MNIST, 99.2% USPS.', src: 'pdf' },
+    { name: 'CapyMOA', yr: '2025 · arXiv', branch: 'stream', mech: 'API Python tốc độ Java MOA + PyTorch; DriftStream & phân tách đánh giá current vs future window.', src: 'pdf' },
+    { name: 'Clusterlets', yr: '2025 · arXiv', branch: 'fair', mech: 'Đảo Fairlets: gom cụm đơn sắc từng nhóm rồi khớp bằng Pinball/Centroid Matchers (độ lệch G-B ≤ 0.008).', src: 'pdf' },
+    { name: 'GAN-FC / PPFC-GAN', yr: '2025 · J. Supercomp.', branch: 'fed', mech: 'Client huấn luyện GAN cục bộ sinh mẫu giả lập gửi Server gom cụm sâu khắc phục Non-IID.', src: 'web' },
+    { name: 'SDOstreamclust', yr: '2025 · IJCNN', branch: 'stream', mech: 'Sparse Data Observers phi lồi, nhẹ, thích ứng Concept Drift không cần giả định tâm cầu.', src: 'web' },
+    { name: 'Cross-device IoT FL', yr: '2026 · IJMLC', branch: 'fed', mech: 'Gom cụm chuỗi thời gian bảo mật trên thiết bị IoT hạn chế tài nguyên.', src: 'web' },
+    { name: 'Federated Survey', yr: '2026 · IEEE TPAMI', branch: 'fed', mech: 'Tổng quan phân loại ngang/dọc & biểu diễn sâu; xác nhận bài toán mở Dynamic Federated Clustering.', src: 'web' },
+    { name: 'Beyond Predefined K', yr: '2026 · IEEE TKDE', branch: 'stream', mech: 'Tổng quan phân loại các phương pháp tự động ước lượng/tìm số cụm K chưa biết.', src: 'web' }
+  ];
+
+  window.m6Filter = function (f) {
+    ['all', 'pdf', 'web', 'stream', 'fed'].forEach(id => {
+      document.getElementById('flt-' + id).classList.toggle('active', id === f);
+    });
+    const rows = LITERATURE.filter(item => {
+      if (f === 'all') return true;
+      if (f === 'pdf' || f === 'web') return item.src === f;
+      return item.branch === f;
+    });
+    document.getElementById('m6-tbody').innerHTML = rows.map(r => `
+      <tr>
+        <td><strong>${r.name}</strong></td>
+        <td style="font-family:var(--font-mono);font-size:12px;">${r.yr}</td>
+        <td><span class="tag" style="background:var(--surface-soft);">${r.branch.toUpperCase()}</span></td>
+        <td>${r.mech}</td>
+        <td>${r.src === 'pdf'
+          ? '<span class="tag pdf">Full-PDF Verified</span>'
+          : '<span class="tag web">Web Verified</span>'}</td>
+      </tr>
+    `).join('');
+  };
+
+  // =========================================================================
+  // BOOTSTRAP & RESIZE HANDLER
+  // =========================================================================
+  window.addEventListener('resize', () => {
+    m1Render();
+    m2Render(m2InferMacroClusters());
+    m2RenderBench();
+    m3Render();
+    m3RenderBench();
+    m4Render();
+    if (m5State.tab === 'xai') m5UpdateXai();
+    if (m5State.tab === 'fair') m5RenderFair();
+    if (m5State.tab === 'deep') m5RenderDeep();
+  });
+
+  window.addEventListener('DOMContentLoaded', () => {
+    m1InitScenario();
+    m2Reset();
+    m3Reset();
+    m4Reset();
+    m5RegenXai();
+    m5InitFair();
+    m6Filter('all');
+  });
+})();
+</script>
+</body>
+</html>

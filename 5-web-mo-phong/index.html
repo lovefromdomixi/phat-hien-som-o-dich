@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Mô phỏng phát hiện ổ dịch</title>
+<meta name="claude:search" content="Mô phỏng tương tác cho thấy ca bệnh rơi xuống bản đồ theo từng ngày và bốn cách làm cùng tìm ổ dịch: k-means++, vi cụm có quên kiểu DenStream, vi cụm kết hợp quét nhiều bán kính, và quét Kulldorff đầy đủ hoặc đếm ca cục bộ. Người xem đặt ổ dịch, đổi tốc độ lây, xem đường điểm số và chạy 100 lần để so sánh. Interactive outbreak detection and stream clustering simulator, k-means comparison.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--sc:light-dark(#8a3fb8,#b58cf0);--cn:light-dark(#5b7a12,#a6c34a);--bg:light-dark(#fff,#0c1a1e);--ink:light-dark(#0f242c,#e6f0f2);--soft:light-dark(#4a5f67,#a3b7bd);--line:light-dark(#d5e2e6,#26404a);--field:light-dark(#edf5f6,#122930);--top:light-dark(#0b5663,#07333c);--km:light-dark(#6d7a80,#a9b6bb);--mc:light-dark(#b25f00,#f0a24a);--px:light-dark(#0b7a8a,#4cc3d4);--red:light-dark(#c8232c,#ff6b70);--town:light-dark(#dceaec,#17343c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Be Vietnam Pro',system-ui,sans-serif;overflow-x:clip}
+.band{padding:28px max(4vw,16px)}.in{max-width:1240px;margin:auto}
+header{background:var(--top);color:#fff}header .in{display:flex;flex-wrap:wrap;gap:8px 40px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(28px,4.4vw,42px);line-height:1.1;margin:0;font-weight:700;text-wrap:balance}
+header p{margin:0;max-width:56ch}h2{font-size:24px;line-height:1.2;margin:0 0 8px}h3{font-size:17px;margin:0;line-height:1.3}p{margin:0 0 12px;max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin-bottom:18px}
+button,select{font:inherit;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;cursor:pointer}
+button.go{background:var(--px);border-color:var(--px);color:var(--bg);font-weight:600;min-width:92px}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--mc);outline-offset:2px}
+label{display:grid;font-size:14px;color:var(--soft);gap:2px}
+#day{font-size:22px;font-weight:700;min-width:8.2em;line-height:44px}
+.maps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+canvas{width:100%;aspect-ratio:1;display:block;background:var(--field);border-radius:8px;cursor:crosshair;touch-action:manipulation}
+.maps p{font-size:14px;color:var(--soft);margin:2px 0 8px}.st{font-weight:600;margin:8px 0 0!important;font-size:16px!important;color:var(--ink)!important}.st.on{color:var(--red)!important}
+.st small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.tint{background:var(--field)}
+svg{display:block;width:100%;height:230px}svg text{font:14px 'Be Vietnam Pro',system-ui,sans-serif;paint-order:stroke;stroke:var(--field);stroke-width:5px;stroke-linejoin:round}
+.res{display:grid;gap:14px;margin:18px 0}.row{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr) 88px 88px;gap:4px 18px;align-items:center}
+.trk{position:relative;height:30px;background:var(--bg);border-radius:4px}.trk i{position:absolute;inset:0 auto 0 0;border-radius:4px}.trk b{position:absolute;top:2px;padding-left:8px;white-space:nowrap}
+.hd{font-size:14px;color:var(--soft)}.num{text-align:right;font-variant-numeric:tabular-nums}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}.how p{margin-top:6px}
+ul{padding-left:20px;margin:0;max-width:75ch}li{margin-bottom:6px}
+table{border-collapse:collapse;margin:14px 0 8px;font-variant-numeric:tabular-nums}th,td{padding:8px 18px 8px 0;text-align:right;border-bottom:1px solid var(--line);font-weight:400}th:first-child{text-align:left}thead th{color:var(--soft);font-size:14px}.wide{overflow-x:auto}
+@media(max-width:1000px){.maps,.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.maps,.how{grid-template-columns:minmax(0,1fr)}.maps>div{display:grid;grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) 76px 76px}.row .trk{grid-column:1/-1;grid-row:2}.row .hd2{display:none}}
+</style></head><body>
+<header class="band"><div class="in"><h1>Ai phát hiện ổ dịch trước?</h1><p>Ca bệnh mới rơi xuống bản đồ mỗi ngày. Bốn cách làm nhìn cùng dữ liệu và tự quyết định khi nào báo động. Bấm lên bản đồ để đặt thêm ổ dịch.</p></div></header>
+<main>
+<section class="band"><div class="in">
+<div class="bar">
+<button class="go" id="play">Chạy</button><button id="next">Thêm 1 ngày</button><button id="redo">Làm lại</button><button id="fresh">Dữ liệu mới</button><span id="day" aria-live="polite"></span>
+</div>
+<div class="bar">
+<label>Tốc độ lây mỗi ngày<select id="growth"><option value=".06">6%</option><option value=".12" selected>12%</option><option value=".2">20%</option></select></label>
+<label>Ca nền mỗi ngày<select id="rate"><option>20</option><option selected>40</option><option>80</option><option>200</option></select></label>
+<label>Ca rải rác (nhiễu)<select id="noise"><option value=".1">10%</option><option value=".3" selected>30%</option></select></label>
+<label>Số cụm k của k-means++<select id="k"><option>8</option><option selected>20</option><option value="n3">Số ca / 3</option></select></label>
+<label>Ổ dịch có sẵn<select id="ob"><option value="1" selected>Từ ngày 21</option><option value="0">Không có</option></select></label>
+<label>Cách đối chiếu (ô thứ tư)<select id="cmp"><option value="scan" selected>Quét Kulldorff đầy đủ</option><option value="cnt">Đếm ca cục bộ</option></select></label>
+</div>
+<div class="maps" id="maps"></div>
+</div></section>
+<section class="band tint"><div class="in"><h2>Điểm bất thường theo ngày</h2><p>Mỗi cách có ngưỡng riêng. Đường vượt vạch đỏ thì báo động.</p><svg id="chart" role="img" aria-label="Điểm bất thường của từng cách theo ngày, so với ngưỡng báo động"></svg></div></section>
+<section class="band"><div class="in"><h2 id="rt"></h2><p id="rs"></p><button class="go" id="many">Chạy 100 lần với cài đặt hiện tại</button><div class="res" id="res" style="--f:var(--field)"></div>
+<h2 style="margin-top:36px">Càng nhiều ca, cách đề xuất càng thua quét Kulldorff</h2><p>Số ngày trung bình đến khi báo động, mọi cách cùng mức báo nhầm 5%. Mỗi cột là số ca nền mỗi ngày.</p><div class="wide"><table><thead><tr><th scope="col">Cách làm</th><th scope="col">20</th><th scope="col">40</th><th scope="col">80</th><th scope="col">200</th><th scope="col">500</th></tr></thead><tbody><tr><th scope="row">K-means++, k = 20</th><td>4,4</td><td>5,2</td><td>6,9</td><td>9,3</td><td>12,7</td></tr><tr><th scope="row">Vi cụm và quét (đề xuất)</th><td>2,8</td><td>3,4</td><td>4,6</td><td>6,8</td><td>11,9</td></tr><tr><th scope="row">Quét Kulldorff đầy đủ</th><td>2,9</td><td>3,5</td><td>4,5</td><td>5,8</td><td>7,3</td></tr></tbody></table></div></div></section>
+<section class="band tint"><div class="in"><h2>Các cách làm khác nhau ở đâu</h2><div class="how">
+<div><h3>K-means++ chạy lại mỗi ngày</h3><p>Lấy ca của 7 ngày gần nhất, chia thành k cụm, rồi so số ca từng cụm với mức nền. Cụm thường rộng hơn ổ dịch, nên tín hiệu bị pha loãng bởi ca nền xung quanh.</p></div>
+<div><h3>Vi cụm có quên</h3><p>Mỗi ca mới nhập vào vòng tròn nhỏ gần nhất hoặc mở vòng mới. Trọng số cũ giảm một nửa sau 4 ngày, nên không cần lưu lại từng ca và không cần chọn k. Đây là ý tưởng chính của DenStream.</p></div>
+<div><h3>Vi cụm và quét (đề xuất)</h3><p>Dùng vi cụm nhỏ hơn, rồi thử bốn cỡ vòng tròn quanh mỗi vi cụm. Vòng nào có số ca cao bất thường nhất thì được chấm điểm bằng tỷ số Kulldorff, thước đo quen thuộc trong dịch tễ.</p></div>
+<div><h3>Hai cách đối chiếu</h3><p><b>Quét Kulldorff đầy đủ</b> thử bốn cỡ vòng tròn quanh từng ca của 7 ngày gần nhất, không gộp ca. <b>Đếm ca cục bộ</b> chỉ đếm số ca trong bán kính 0,04 và không trừ mức nền, nên khu đông dân dễ lấn át ổ dịch.</p></div>
+</div></div></section>
+<section class="band"><div class="in"><h2>Đọc kết quả cho đúng</h2><ul>
+<li>Toàn bộ ca bệnh, khu dân cư và ổ dịch ở đây là dữ liệu giả lập, không phải số liệu của nơi nào.</li>
+<li>Ngưỡng của từng cách được chỉnh trên 1.000 đến 2.000 lần chạy không có dịch, nhắm tới 5% số lần bị báo nhầm trong 60 ngày. Trên 2.000 lần kiểm tra riêng với cài đặt mặc định, mức báo nhầm thật là 4,4% đến 5,5%.</li>
+<li>Phần lớn lợi thế đến từ bước quét: thêm bước quét vào k-means++ (k = 20) thì độ trễ trung bình giảm từ 5,2 xuống 4,0 ngày, còn cách đề xuất là 3,4 ngày.</li>
+<li>Cách đề xuất kém đi khi nhiều ca vì nó đếm ca mới theo cả vi cụm, còn ca nền thì đếm từng ca. Khi thử đếm hai bên cùng một kiểu, ở mức 500 ca nền mỗi ngày nó báo động sau 8,1 ngày thay vì 11,9, so với 7,3 của quét Kulldorff. Trang này vẫn chạy bản gốc.</li>
+<li>Các thuật toán là bản viết gọn để minh họa, chưa phải DenStream gốc hay phần mềm SaTScan. Ổ dịch hình tròn và đứng yên, dễ hơn thực tế.</li>
+<li>Báo động được tính là đúng chỗ khi tâm báo động cách ổ dịch dưới 0,06 chiều rộng bản đồ.</li>
+</ul></div></section>
+</main>
+<script id="core">
+// Phần thuật toán: chạy được cả trong trang web lẫn trong Node.
+const BASE = 40, DAYS = 60, WIN = 7, RADII = [.02, .04, .08, .15];
+const METHODS = ['km', 'mc', 'px', 'scan', 'cnt'];
+
+function rng(seed) {
+  let a = seed >>> 0;
+  const u = () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const n = () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+  const pois = m => { if (m > 60) return Math.max(0, Math.round(m + Math.sqrt(m) * n())); const L = Math.exp(-m); let k = 0, p = 1; do { k++; p *= u(); } while (p > L); return k - 1; };
+  return { u, n, pois };
+}
+
+// Tạo 8 khu dân cư và BASE ngày số ca nền.
+function makeWorld(seed, cfg) {
+  const r = rng(seed), towns = [];
+  for (let i = 0; i < 8; i++) towns.push({ x: r.u() * .8 + .1, y: r.u() * .8 + .1, w: -Math.log((1 - r.u()) * (1 - r.u())), sd: .02 + r.u() * .04 });
+  const tot = towns.reduce((s, t) => s + t.w, 0);
+  towns.forEach(t => t.w /= tot);
+  const w = { r, towns, cfg, hist: [] };
+  for (let d = 0; d < BASE; d++) w.hist.push(...background(w).map(p => ({ x: p.x, y: p.y })));
+  // 7 ngày cuối của giai đoạn nền dùng làm cửa sổ đầu tiên
+  w.recent = [];
+  for (let d = 0; d < WIN - 1; d++) w.recent.push(background(w));
+  return w;
+}
+function background(w) {
+  const { r, towns, cfg } = w, out = [];
+  for (let i = r.pois(cfg.rate); i > 0; i--) {
+    if (r.u() < cfg.noise) { out.push({ x: r.u(), y: r.u() }); continue; }
+    let v = r.u(), t = towns[7];
+    for (const q of towns) { if ((v -= q.w) < 0) { t = q; break; } }
+    out.push({ x: t.x + r.n() * t.sd, y: t.y + r.n() * t.sd });
+  }
+  return out;
+}
+// Ca bệnh của một ngày: ca nền cộng ca từ các ổ dịch đang hoạt động.
+function dayCases(w, day, outbreaks) {
+  const out = background(w);
+  for (const o of outbreaks) if (day >= o.day)
+    for (let i = w.r.pois(Math.min(2 * Math.pow(1 + w.cfg.growth, day - o.day), 25)); i > 0; i--)
+      out.push({ x: o.x + w.r.n() * .015, y: o.y + w.r.n() * .015, ob: true });
+  return out;
+}
+
+const d2 = (a, b) => { const u = a.x - b.x, v = a.y - b.y; return u * u + v * v; };
+// Tỷ số hợp lý Poisson của Kulldorff: c ca quan sát, e ca kỳ vọng, tổng N.
+function llr(c, e, N) {
+  e = Math.min(e, N - 1e-9); if (c <= e) return 0;
+  c = Math.min(c, N - 1e-9);
+  return c * Math.log(c / e) + (N - c) * Math.log((N - c) / (N - e));
+}
+function ringCounts(c, pts, weight) {
+  const n = [0, 0, 0, 0];
+  for (const p of pts) { const u = p.x - c.x, v = p.y - c.y, q = u * u + v * v; if (q > .0225) continue; const w = weight ? p.w : 1; n[3] += w; if (q <= .0064) { n[2] += w; if (q <= .0016) { n[1] += w; if (q <= .0004) n[0] += w; } } }
+  return n;
+}
+
+// Lưới ô 0,05 để đếm ca nền quanh một điểm mà không phải duyệt toàn bộ lịch sử.
+const G = 24, cell = v => Math.max(0, Math.min(G - 1, Math.floor(v * 20) + 2));
+function makeGrid(H) {
+  const g = Array.from({ length: G * G }, () => []);
+  for (const p of H) g[cell(p.y) * G + cell(p.x)].push(p.x, p.y);
+  return g.map(a => Float64Array.from(a));
+}
+function gridCounts(c, g) {
+  let a = 0, b = 0, d = 0, e = 0;
+  const x0 = cell(c.x - .15), x1 = cell(c.x + .15), y1 = cell(c.y + .15);
+  for (let y = cell(c.y - .15); y <= y1; y++) for (let x = x0; x <= x1; x++) {
+    const A = g[y * G + x];
+    for (let i = 0; i < A.length; i += 2) {
+      const u = A[i] - c.x, v = A[i + 1] - c.y, q = u * u + v * v;
+      if (q <= .0225) { e++; if (q <= .0064) { d++; if (q <= .0016) { b++; if (q <= .0004) a++; } } }
+    }
+  }
+  return [a, b, d, e];
+}
+
+function kmeans(P, k, r) {
+  let best = null;
+  for (let s = 0; s < 3; s++) {
+    let C = [P[Math.floor(r.u() * P.length)]];
+    const D = P.map(p => d2(p, C[0]));
+    while (C.length < k) {                         // khởi tạo k-means++
+      let v = r.u() * D.reduce((a, b) => a + b, 0), i = 0;
+      while (i < P.length - 1 && (v -= D[i]) > 0) i++;
+      C.push(P[i]); P.forEach((p, j) => { D[j] = Math.min(D[j], d2(p, P[i])); });
+    }
+    C = C.map(c => ({ x: c.x, y: c.y }));
+    let cost;
+    for (let it = 0; it < 30; it++) {              // các vòng lặp Lloyd
+      const S = C.map(() => [0, 0, 0]); cost = 0;
+      for (const p of P) { const [j, q] = nearest(p, C); S[j][0] += p.x; S[j][1] += p.y; S[j][2]++; cost += q; }
+      let mv = 0;
+      C = C.map((c, j) => { if (!S[j][2]) return c; const m = { x: S[j][0] / S[j][2], y: S[j][1] / S[j][2] }; mv += d2(c, m); return m; });
+      if (mv < 1e-9) break;
+    }
+    if (!best || cost < best.cost) best = { cost, C };
+  }
+  return best.C;
+}
+function nearest(p, C) { let b = -1, q = 1e9; for (let i = 0; i < C.length; i++) { const u = p.x - C[i].x, v = p.y - C[i].y, t = u * u + v * v; if (t < q) { q = t; b = i; } } return [b, q]; }
+
+function newDetector(w, seed) {
+  const s = { w, r: rng(seed ^ 0x5bd1e995), win: w.recent.slice(), mc: [], px: [], nb: w.hist.length, g: makeGrid(w.hist) };
+  for (const day of w.recent) { absorb(s.mc, day, .04); absorb(s.px, day, .015); }
+  return s;
+}
+// Vi cụm có quên: giảm trọng số cũ (nửa đời 4 ngày) rồi cộng từng ca mới.
+function absorb(M, pts, eps) {
+  for (const m of M) m.w *= 2 ** -.25;
+  for (let i = M.length - 1; i >= 0; i--) if (M[i].w <= .1) M.splice(i, 1);
+  for (const p of pts) {
+    const [i, q] = nearest(p, M);
+    if (i >= 0 && q <= eps * eps) { const m = M[i]; m.w++; m.x += (p.x - m.x) / m.w; m.y += (p.y - m.y) / m.w; }
+    else M.push({ x: p.x, y: p.y, w: 1 });
+  }
+}
+const now = () => performance.now();
+// Xử lý một ngày; trả về điểm số cao nhất, vị trí, bán kính và thời gian tính của từng cách.
+function step(s, cases, which = METHODS) {
+  s.win.push(cases); if (s.win.length > WIN) s.win.shift();
+  const P = s.win.flat(), N = P.length, H = s.w.hist, nb = s.nb, out = {};
+  const best = () => ({ s: -1 }), take = (b, v, c, rad) => { if (v > b.s) { b.s = v; b.x = c.x; b.y = c.y; b.rad = rad; } };
+  if (which.includes('km')) {
+    const t = now(), k = s.w.cfg.k === 'n3' ? Math.max(1, Math.round(N / 3)) : s.w.cfg.k, C = kmeans(P, k, s.r), c = Array(k).fill(0), h = Array(k).fill(0), b = best();
+    for (const p of P) c[nearest(p, C)[0]]++;
+    for (const p of H) h[nearest(p, C)[0]]++;       // đếm lại ca nền theo cụm mới
+    C.forEach((q, j) => { const v = llr(c[j], (h[j] + .5) / (nb + .5 * k) * N, N); if (v > b.s) b.j = j; take(b, v, q); });
+    s.C = C; b.ms = now() - t; out.km = b;
+  }
+  for (const [m, eps] of [['mc', .04], ['px', .015]]) if (which.includes(m)) {
+    const t = now(), M = s[m], b = best(); absorb(M, cases, eps);
+    const W = M.reduce((a, q) => a + q.w, 0);
+    for (const q of M) {
+      const h = gridCounts(q, s.g);
+      if (m === 'mc') take(b, llr(q.w, (h[1] + .5) / (nb + 1) * W, W), q, .04);
+      else ringCounts(q, M, true).forEach((c, j) => take(b, llr(c, (h[j] + .5) / (nb + 1) * W, W), q, RADII[j]));
+    }
+    b.ms = now() - t; out[m] = b;
+  }
+  // scan: quét Kulldorff quanh từng ca. cnt: số ca nhiều nhất trong bán kính 0,04, không trừ mức nền.
+  if (which.includes('scan') || which.includes('cnt')) {
+    const t = now(), b = best(), q = best();
+    for (const p of P) {
+      const n = ringCounts(p, P); take(q, n[1], p, .04);
+      if (which.includes('scan')) { const h = gridCounts(p, s.g); n.forEach((c, j) => take(b, llr(c, (h[j] + .5) / (nb + 1) * N, N), p, RADII[j])); }
+    }
+    b.ms = q.ms = now() - t; out.scan = b; out.cnt = q;
+  }
+  return out;
+}
+// Một lần chạy trọn vẹn, dùng cho việc chỉnh ngưỡng và cho nút chạy 100 lần.
+function runOnce(seed, cfg, outbreak) {
+  const w = makeWorld(seed, cfg), s = newDetector(w, seed), obs = [];
+  if (outbreak) obs.push({ x: w.r.u() * .8 + .1, y: w.r.u() * .8 + .1, day: 20 });
+  const log = [];
+  for (let d = 0; d < DAYS; d++) log.push(step(s, dayCases(w, d, obs)));
+  return { log, ob: obs[0] };
+}
+// Tóm tắt nhiều lần chạy theo ngưỡng thr = {km, mc, px, scan, cnt}.
+function verdict(run, thr, m) {
+  const { log, ob } = run;
+  for (let d = 0; d < DAYS; d++) if (log[d][m].s > thr[m]) {
+    if (d < ob.day) return { early: true };
+    return { delay: d - ob.day, hit: Math.sqrt(d2(log[d][m], ob)) < .06 };
+  }
+  return { missed: true, delay: DAYS - ob.day };
+}
+const quant = (a, q) => { a = [...a].sort((x, y) => x - y); if (!a.length) return NaN; const i = (a.length - 1) * q, l = Math.floor(i); return a[l] + (a[Math.min(l + 1, a.length - 1)] - a[l]) * (i - l); };
+
+</script>
+<script>
+{
+const THR = {"20|0.3":{"km8":7.87,"km20":9.32,"mc":8.08,"px":12.8,"scan":16.38,"kmn3":11.11,"cnt":36},"20|0.1":{"km8":8.46,"km20":9.51,"mc":6.86,"px":12.6,"scan":16.32,"kmn3":9.97,"cnt":44},"40|0.3":{"km8":7.79,"km20":8.74,"mc":9.12,"px":13.68,"scan":18.88,"kmn3":11.52,"cnt":65},"40|0.1":{"km8":8.04,"km20":9.22,"mc":7.49,"px":13.5,"scan":16.8,"kmn3":11.3,"cnt":80.05},"80|0.3":{"km8":7.8,"km20":8.83,"mc":9.76,"px":14.87,"scan":19.49,"kmn3":11.72,"cnt":120},"80|0.1":{"km8":8.03,"km20":9.06,"mc":8.14,"px":14.72,"scan":19.3,"kmn3":11.58,"cnt":149.05},"200|0.3":{"km8":8.12,"km20":9,"mc":7.13,"px":18.13,"scan":19.6,"kmn3":13.39,"cnt":279},"200|0.1":{"km8":7.71,"km20":9.21,"mc":9.39,"px":20.29,"scan":19.44,"kmn3":12.8,"cnt":344.05}}, PRE = {"km":{"avg":5.214,"hit":0.9908,"fa":0.0545},"mc":{"avg":5.156,"hit":0.9979,"fa":0.052},"px":{"avg":3.416,"hit":0.9959,"fa":0.044},"scan":{"avg":3.54,"hit":0.997,"fa":0.0485},"cnt":{"avg":16.663,"hit":0.9928,"fa":0.044}};
+const $ = i => document.getElementById(i), M = [
+  { m: 'km', n: 'K-means++ chạy lại', c: '--km', d: 'Tô vùng của cụm đáng ngờ nhất' },
+  { m: 'mc', n: 'Vi cụm có quên', c: '--mc', d: 'Mỗi vòng là một vi cụm' },
+  { m: 'px', n: 'Vi cụm và quét (đề xuất)', c: '--px', d: 'Vòng lớn là vùng đáng ngờ nhất' }];
+const REF = { scan: { m: 'scan', n: 'Quét Kulldorff đầy đủ', c: '--sc', d: 'Vòng lớn là vùng đáng ngờ nhất' }, cnt: { m: 'cnt', n: 'Đếm ca cục bộ', c: '--cn', d: 'Vòng lớn là nơi có nhiều ca nhất' } };
+M.push(REF.scan);
+const ALL = [...M, REF.cnt];
+const fmt = (v, d = 0) => v.toFixed(d).replace('.', ',');
+$('maps').innerHTML = M.map(q => `<div><h3>${q.n}</h3><p>${q.d}</p><canvas role="img" aria-label="Bản đồ ca bệnh, ${q.n}"></canvas><p class="st"></p></div>`).join('');
+const BOX = [...$('maps').children].map(e => ({ h: e.children[0], d: e.children[1], cv: e.children[2], st: e.children[3] }));
+let S, timer;
+const FIELDS = ['growth', 'rate', 'noise', 'k', 'ob'];
+const cfg = () => ({ growth: +$('growth').value, rate: +$('rate').value, noise: +$('noise').value, k: +$('k').value || 'n3' });
+const thrOf = c => { const t = THR[c.rate + '|' + c.noise]; return { km: t['km' + c.k], mc: t.mc, px: t.px, scan: t.scan, cnt: t.cnt }; };
+
+function start(seed, days = 0, extra = []) {
+  const c = cfg(), w = makeWorld(seed, c);
+  S = { seed, w, c, thr: thrOf(c), det: newDetector(w, seed), obs: [], log: [], extra: [] };
+  if (+$('ob').value) { const r = rng(seed ^ 0x9e3779b9); S.obs.push({ x: r.u() * .8 + .1, y: r.u() * .8 + .1, day: 20 }); }
+  while (S.log.length < days) { extra.filter(o => o.day === S.log.length).forEach(put); advance(); }
+  extra.filter(o => o.day === days).forEach(put);
+  draw();
+}
+function put(o) { S.obs.push(o); S.extra.push(o); }
+function advance() { S.log.push(step(S.det, dayCases(S.w, S.log.length, S.obs))); }
+function next() { if (S.log.length >= DAYS) return pause(); advance(); draw(); if (S.log.length >= DAYS) pause(); }
+function pause() { clearInterval(timer); timer = 0; $('play').textContent = 'Chạy'; }
+$('play').onclick = () => { if (timer) return pause(); if (S.log.length >= DAYS) start(S.seed); $('play').textContent = 'Dừng'; timer = setInterval(next, 450); };
+$('next').onclick = () => { pause(); next(); };
+$('redo').onclick = () => { pause(); start(S.seed); };
+$('fresh').onclick = () => { pause(); start(Math.floor(Math.random() * 1e6), 0); };
+function pick() { const q = M[3] = REF[$('cmp').value], b = BOX[3]; b.h.textContent = q.n; b.d.textContent = q.d; b.cv.setAttribute('aria-label', 'Bản đồ ca bệnh, ' + q.n); }
+$('cmp').onchange = () => { pick(); draw(); };
+FIELDS.forEach(i => $(i).onchange = () => { pause(); start(S.seed, S.log.length, S.extra); });
+
+// Tình trạng của một cách: báo nhầm trước dịch, báo đúng, hay chưa báo.
+function status(m) {
+  const first = Math.min(...S.obs.map(o => o.day)), a = S.log.map((l, d) => l[m].s > S.thr[m] ? d : -1).filter(d => d >= 0);
+  const fa = a.filter(d => d < first).length, h = a.find(d => d >= first), note = fa ? `${fa} ngày báo nhầm trước dịch` : '';
+  if (h === undefined) return { t: 'Chưa báo động', note, on: false };
+  const l = S.log[h][m], ok = S.obs.some(o => o.day <= h && Math.sqrt(d2(o, l)) < .06);
+  return { t: `Báo động ngày ${h + 1}`, note: [`sau ${h - first} ngày, ${ok ? 'đúng chỗ' : 'sai chỗ'}`, note].filter(Boolean).join('; '), on: true };
+}
+function draw() {
+  const n = S.log.length, css = getComputedStyle(document.documentElement), probe = document.createElement('i'); document.body.append(probe);
+  const col = v => { probe.style.color = `var(${v})`; return getComputedStyle(probe).color; };
+  const C = Object.fromEntries(['--ink', '--red', '--town', '--soft', '--km', '--mc', '--px', '--sc', '--cn', '--field'].map(v => [v, col(v)])); probe.remove();
+  $('day').textContent = n ? `Ngày ${n} trên ${DAYS}` : 'Chưa bắt đầu';
+  $('next').disabled = n >= DAYS;
+  for (const [i, q] of M.entries()) {
+    const cv = BOX[i].cv, W = Math.round(cv.clientWidth * devicePixelRatio) || 300, g = cv.getContext('2d'), last = n && S.log[n - 1][q.m], hot = n && last.s > S.thr[q.m];
+    cv.width = cv.height = W; const u = devicePixelRatio;
+    const disc = (x, y, r) => { g.beginPath(); g.arc(x * W, y * W, r * W, 0, 7); };
+    g.fillStyle = C['--town']; for (const t of S.w.towns) { disc(t.x, t.y, t.sd * 2); g.fill(); }
+    if (q.m === 'km' && n) {
+      const st = Math.max(4, Math.round(W / 90)); g.fillStyle = hot ? C['--red'] : C['--km']; g.globalAlpha = .28;
+      for (let y = 0; y < W; y += st) for (let x = 0; x < W; x += st) if (nearest({ x: (x + st / 2) / W, y: (y + st / 2) / W }, S.det.C)[0] === last.j) g.fillRect(x, y, st, st);
+      g.globalAlpha = 1;
+    }
+    if (S.det[q.m]) { g.strokeStyle = C[q.c]; g.lineWidth = u; for (const m of S.det[q.m]) { g.globalAlpha = Math.min(1, .15 + m.w / 12); disc(m.x, m.y, q.m === 'mc' ? .04 : .015); g.stroke(); } g.globalAlpha = 1; }
+    g.fillStyle = C['--ink'];
+    S.det.win.forEach((D, i) => { g.globalAlpha = .12 + .7 * (i + 1) / S.det.win.length; for (const p of D) { g.beginPath(); g.arc(p.x * W, p.y * W, 1.7 * u, 0, 7); g.fill(); } }); g.globalAlpha = 1;
+    if (q.m === 'km' && n) { g.fillStyle = C['--km']; for (const c of S.det.C) { g.beginPath(); g.arc(c.x * W, c.y * W, 4.5 * u, 0, 7); g.fill(); g.strokeStyle = C['--field']; g.lineWidth = 1.5 * u; g.stroke(); } }
+    if (q.m !== 'km' && n) { g.strokeStyle = hot ? C['--red'] : C[q.c]; g.lineWidth = 3 * u; disc(last.x, last.y, Math.max(last.rad, .03)); g.stroke(); }
+    g.font = `600 ${13 * u}px "Be Vietnam Pro",sans-serif`;
+    for (const o of S.obs) if (n > o.day || S.extra.includes(o)) {
+      g.setLineDash([4 * u, 4 * u]); g.strokeStyle = C['--ink']; g.lineWidth = 1.5 * u; disc(o.x, o.y, .062); g.stroke(); g.setLineDash([]);
+      const s = 'Ổ dịch thật', w = g.measureText(s).width, x = Math.max(4 * u, Math.min(W - w - 4 * u, o.x * W - w / 2)), y = o.y < .14 ? (o.y + .062) * W + 17 * u : (o.y - .062) * W - 7 * u;
+      g.strokeStyle = C['--field']; g.lineWidth = 4 * u; g.strokeText(s, x, y); g.fillStyle = C['--ink']; g.fillText(s, x, y);
+    }
+    const s = status(q.m), e = BOX[i].st; e.className = 'st' + (s.on ? ' on' : ''); e.textContent = s.t + ' '; const k = document.createElement('small'); k.textContent = s.note || '\u00a0'; e.append(k);
+  }
+  chart();
+}
+function chart() {
+  const el = $('chart'), W = el.clientWidth, H = 230, small = W < 560, L = 34, R = small ? 12 : 190, T = 22, B = 200, cap = 3, x = d => L + d / (DAYS - 1) * (W - L - R), y = v => B - Math.min(v, cap) / cap * (B - T);
+  let h = [0, 2, 3].map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 8}" y="${y(v) + 5}" text-anchor="end" fill="var(--soft)">${v}</text>`).join('');
+  h += `<line x1="${L}" x2="${W - R}" y1="${y(1)}" y2="${y(1)}" stroke="var(--red)" stroke-width="2"/><text x="${W - R}" y="${y(1) + 18}" text-anchor="end" fill="var(--red)">Ngưỡng báo động</text>`;
+  for (const d of [1, 20, 40, 60]) h += `<text x="${x(d - 1)}" y="222" text-anchor="${d === 60 ? 'end' : d === 1 ? 'start' : 'middle'}" fill="var(--soft)">${d === 1 ? 'Ngày 1' : d}</text>`;
+  const f = Math.min(...S.obs.map(o => o.day));
+  if (f < DAYS && (S.log.length > f || S.extra.length)) h += `<line x1="${x(f)}" x2="${x(f)}" y1="${T - 4}" y2="${B}" stroke="var(--ink)" stroke-dasharray="4 4"/><text x="${x(f) - 6}" y="${T + 6}" text-anchor="end" fill="var(--ink)">Dịch bắt đầu</text>`;
+  if (S.log.length) {
+    const ends = [];
+    for (const q of M) { const p = S.log.map((l, d) => [x(d), y(l[q.m].s / S.thr[q.m])]); h += `<polyline fill="none" stroke="var(${q.c})" stroke-width="2.5" stroke-linejoin="round" points="${p.map(a => a.map(v => v.toFixed(1)).join()).join(' ')}"/>`; ends.push({ q, x: p.at(-1)[0], y: Math.abs(p.at(-1)[1] - y(1)) < 11 ? y(1) - 11 : p.at(-1)[1] }); }
+    ends.sort((a, b) => a.y - b.y); for (let i = ends.length - 1; i >= 0; i--) ends[i].t = Math.min(ends[i].y, i < ends.length - 1 ? ends[i + 1].t - 19 : B);
+    ends.forEach((e, i) => { e.t = Math.max(e.t, i ? ends[i - 1].t + 19 : T); });
+    if (!small) h += ends.map(e => `<text x="${e.x + 8}" y="${e.t + 5}" fill="var(${e.q.c})" font-weight="600">${e.q.n.replace(' (đề xuất)', '')}</text>`).join('');
+  }
+  if (small) h += M.map((q, i) => `<text x="${L + [0, 66, 128, 194][i]}" y="13" fill="var(${q.c})" font-weight="600">${['K-means', 'Vi cụm', 'Đề xuất', $('cmp').value === 'scan' ? 'Kulldorff' : 'Đếm ca'][i]}</text>`).join('');
+  el.innerHTML = h;
+}
+for (const b of BOX) b.cv.onclick = e => { const r = e.currentTarget.getBoundingClientRect(); if (S.log.length >= DAYS) return; put({ x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height, day: S.log.length }); draw(); };
+
+function table(R, title, sub) {
+  $('rt').textContent = title; $('rs').textContent = sub;
+  const top = Math.max(...ALL.map(q => R[q.m].avg), 1) * 1.35;
+  $('res').innerHTML = `<div class="row hd"><span>Cách làm</span><span class="hd2">Số ngày từ khi dịch bắt đầu đến khi báo động (trung bình)</span><span class="num">Đúng chỗ</span><span class="num">Báo nhầm</span></div>` + ALL.map(q => { const r = R[q.m]; return `<div class="row"><span>${q.n}</span><div class="trk" style="background:var(--field)"><i style="width:${r.avg / top * 100}%;background:var(${q.c})"></i><b style="left:${r.avg / top * 100}%">${fmt(r.avg, 1)} ngày</b></div><span class="num">${fmt(r.hit * 100)}%</span><span class="num">${fmt(r.fa * 100, Math.round(r.fa * 1000) % 10 ? 1 : 0)}%</span></div>`; }).join('');
+}
+table(PRE, 'Khi ít ca, cách đề xuất gần ngang quét Kulldorff và sớm hơn k-means++', 'Trung bình 1.000 lần có dịch, với lây 12%, 40 ca nền, 30% nhiễu và k = 20. Lần không phát hiện được tính là 40 ngày. Báo nhầm là tỷ lệ báo động trong 60 ngày, đo trên 2.000 lần không có dịch.');
+$('many').onclick = async () => {
+  const c = cfg(), thr = thrOf(c), btn = $('many'), N = 100, n = Math.min(4, navigator.hardwareConcurrency || 2), base = Math.floor(Math.random() * 1e8);
+  btn.disabled = true; pause(); let done = 0; const runs = [];
+  const url = URL.createObjectURL(new Blob([$('core').textContent + ';onmessage=e=>{const {from,to,base,cfg,thr}=e.data;for(let i=from;i<to;i++){const r=runOnce(base+i,cfg,true);postMessage(Object.fromEntries(METHODS.map(m=>[m,verdict(r,thr,m)])))}}'], { type: 'text/javascript' }));
+  const ws = [];
+  try {
+    await Promise.all(Array.from({ length: n }, (_, j) => new Promise((ok, no) => {
+      const w = new Worker(url), from = Math.round(N * j / n), to = Math.round(N * (j + 1) / n); let left = to - from; ws.push(w); w.onerror = no;
+      w.onmessage = e => { runs.push(e.data); btn.textContent = `Đang chạy ${++done}/${N}`; if (!--left) ok(); };
+      w.postMessage({ from, to, base, cfg: c, thr });
+    })));
+    const R = {};
+    for (const q of ALL) { const v = runs.map(r => r[q.m]), ok = v.filter(a => !a.early); R[q.m] = { avg: ok.reduce((a, b) => a + b.delay, 0) / ok.length, hit: ok.length ? ok.filter(a => a.hit).length / ok.length : 0, fa: (N - ok.length) / N }; }
+    table(R, `100 lần vừa chạy: đề xuất ${fmt(R.px.avg, 1)} ngày, k-means++ ${fmt(R.km.avg, 1)}, quét Kulldorff ${fmt(R.scan.avg, 1)}`, `Cài đặt: lây ${fmt(c.growth * 100)}%, ${c.rate} ca nền mỗi ngày, ${fmt(c.noise * 100)}% nhiễu, k = ${c.k === 'n3' ? 'số ca / 3' : c.k}. Báo nhầm ở đây chỉ tính 20 ngày trước khi dịch bắt đầu, và các lần đó không được tính vào số ngày.`);
+  } catch (e) { $('rs').textContent = 'Trình duyệt này không chạy được phần tính nền, nên bảng vẫn là kết quả trước đó.'; }
+  ws.forEach(w => w.terminate()); URL.revokeObjectURL(url); btn.disabled = false; btn.textContent = 'Chạy lại 100 lần với cài đặt hiện tại';
+};
+const boot = d => { if (d && d.f) [...FIELDS, 'cmp'].forEach(i => { if (d.f[i]) $(i).value = d.f[i]; }); pick(); start(d?.seed ?? 11, d?.n ?? 26, d?.extra ?? []); const ro = new ResizeObserver(() => draw()); ro.observe($('maps')); const mo = new MutationObserver(() => draw()); mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] }); matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => draw()); };
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({ seed: S.seed, n: S.log.length, extra: S.extra, f: Object.fromEntries([...FIELDS, 'cmp'].map(i => [i, $(i).value])) }));
+hot?.ready ? hot.ready(boot) : boot(hot?.data);
+}
+</script></body></html>

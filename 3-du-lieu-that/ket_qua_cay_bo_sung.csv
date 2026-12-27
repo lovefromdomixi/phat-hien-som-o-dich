@@ -1,0 +1,2101 @@
+﻿mua,o_dich,phuong_phap,do_tre,bao_dong_khi_khong_cay
+mua_vang,0,k-means++ (k=20),38.0,inf
+mua_vang,0,k-means++ (k=n/3),24.0,inf
+mua_vang,0,Vi cụm có quên,7.0,inf
+mua_vang,0,Đề xuất (vi cụm + quét),10.0,inf
+mua_vang,0,Quét Kulldorff,13.0,inf
+mua_vang,0,Đếm cục bộ,6.0,inf
+mua_vang,0,"Đếm cục bộ, cửa sổ theo ngày thông báo",6.0,inf
+mua_vang,0,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,0,Quét tại tâm k-means++ (k=n/3),13.0,inf
+mua_vang,0,"Đề xuất, nền kết thúc trước 28 ngày",9.0,inf
+mua_vang,0,"Đề xuất, nền kết thúc trước 42 ngày",9.0,inf
+mua_vang,1,k-means++ (k=20),15.0,inf
+mua_vang,1,k-means++ (k=n/3),14.0,inf
+mua_vang,1,Vi cụm có quên,2.0,inf
+mua_vang,1,Đề xuất (vi cụm + quét),4.0,inf
+mua_vang,1,Quét Kulldorff,4.0,inf
+mua_vang,1,Đếm cục bộ,11.0,inf
+mua_vang,1,"Đếm cục bộ, cửa sổ theo ngày thông báo",11.0,inf
+mua_vang,1,"k-means++ (k=n/3), kỳ vọng cục bộ",11.0,inf
+mua_vang,1,Quét tại tâm k-means++ (k=n/3),11.0,inf
+mua_vang,1,"Đề xuất, nền kết thúc trước 28 ngày",4.0,inf
+mua_vang,1,"Đề xuất, nền kết thúc trước 42 ngày",4.0,inf
+mua_vang,2,k-means++ (k=20),27.0,inf
+mua_vang,2,k-means++ (k=n/3),32.0,inf
+mua_vang,2,Vi cụm có quên,8.0,inf
+mua_vang,2,Đề xuất (vi cụm + quét),9.0,inf
+mua_vang,2,Quét Kulldorff,13.0,inf
+mua_vang,2,Đếm cục bộ,8.0,inf
+mua_vang,2,"Đếm cục bộ, cửa sổ theo ngày thông báo",8.0,inf
+mua_vang,2,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,2,Quét tại tâm k-means++ (k=n/3),13.0,inf
+mua_vang,2,"Đề xuất, nền kết thúc trước 28 ngày",9.0,inf
+mua_vang,2,"Đề xuất, nền kết thúc trước 42 ngày",9.0,inf
+mua_vang,3,k-means++ (k=20),13.0,inf
+mua_vang,3,k-means++ (k=n/3),8.0,inf
+mua_vang,3,Vi cụm có quên,22.0,inf
+mua_vang,3,Đề xuất (vi cụm + quét),24.0,inf
+mua_vang,3,Quét Kulldorff,9.0,inf
+mua_vang,3,Đếm cục bộ,8.0,inf
+mua_vang,3,"Đếm cục bộ, cửa sổ theo ngày thông báo",8.0,inf
+mua_vang,3,"k-means++ (k=n/3), kỳ vọng cục bộ",11.0,inf
+mua_vang,3,Quét tại tâm k-means++ (k=n/3),9.0,inf
+mua_vang,3,"Đề xuất, nền kết thúc trước 28 ngày",9.0,inf
+mua_vang,3,"Đề xuất, nền kết thúc trước 42 ngày",17.0,inf
+mua_vang,4,k-means++ (k=20),25.0,inf
+mua_vang,4,k-means++ (k=n/3),34.0,inf
+mua_vang,4,Vi cụm có quên,9.0,inf
+mua_vang,4,Đề xuất (vi cụm + quét),12.0,inf
+mua_vang,4,Quét Kulldorff,15.0,inf
+mua_vang,4,Đếm cục bộ,8.0,inf
+mua_vang,4,"Đếm cục bộ, cửa sổ theo ngày thông báo",8.0,inf
+mua_vang,4,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,4,Quét tại tâm k-means++ (k=n/3),15.0,inf
+mua_vang,4,"Đề xuất, nền kết thúc trước 28 ngày",12.0,inf
+mua_vang,4,"Đề xuất, nền kết thúc trước 42 ngày",12.0,inf
+mua_vang,5,k-means++ (k=20),17.0,inf
+mua_vang,5,k-means++ (k=n/3),19.0,inf
+mua_vang,5,Vi cụm có quên,10.0,inf
+mua_vang,5,Đề xuất (vi cụm + quét),12.0,inf
+mua_vang,5,Quét Kulldorff,15.0,inf
+mua_vang,5,Đếm cục bộ,4.0,inf
+mua_vang,5,"Đếm cục bộ, cửa sổ theo ngày thông báo",4.0,inf
+mua_vang,5,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,5,Quét tại tâm k-means++ (k=n/3),15.0,inf
+mua_vang,5,"Đề xuất, nền kết thúc trước 28 ngày",10.0,inf
+mua_vang,5,"Đề xuất, nền kết thúc trước 42 ngày",10.0,inf
+mua_vang,6,k-means++ (k=20),28.0,inf
+mua_vang,6,k-means++ (k=n/3),32.0,inf
+mua_vang,6,Vi cụm có quên,13.0,inf
+mua_vang,6,Đề xuất (vi cụm + quét),7.0,inf
+mua_vang,6,Quét Kulldorff,9.0,inf
+mua_vang,6,Đếm cục bộ,8.0,inf
+mua_vang,6,"Đếm cục bộ, cửa sổ theo ngày thông báo",8.0,inf
+mua_vang,6,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,6,Quét tại tâm k-means++ (k=n/3),13.0,inf
+mua_vang,6,"Đề xuất, nền kết thúc trước 28 ngày",7.0,inf
+mua_vang,6,"Đề xuất, nền kết thúc trước 42 ngày",7.0,inf
+mua_vang,7,k-means++ (k=20),16.0,inf
+mua_vang,7,k-means++ (k=n/3),15.0,inf
+mua_vang,7,Vi cụm có quên,2.0,inf
+mua_vang,7,Đề xuất (vi cụm + quét),5.0,inf
+mua_vang,7,Quét Kulldorff,5.0,inf
+mua_vang,7,Đếm cục bộ,8.0,inf
+mua_vang,7,"Đếm cục bộ, cửa sổ theo ngày thông báo",8.0,inf
+mua_vang,7,"k-means++ (k=n/3), kỳ vọng cục bộ",5.0,inf
+mua_vang,7,Quét tại tâm k-means++ (k=n/3),5.0,inf
+mua_vang,7,"Đề xuất, nền kết thúc trước 28 ngày",5.0,inf
+mua_vang,7,"Đề xuất, nền kết thúc trước 42 ngày",5.0,inf
+mua_vang,8,k-means++ (k=20),27.0,inf
+mua_vang,8,k-means++ (k=n/3),24.0,inf
+mua_vang,8,Vi cụm có quên,45.0,inf
+mua_vang,8,Đề xuất (vi cụm + quét),18.0,inf
+mua_vang,8,Quét Kulldorff,23.0,inf
+mua_vang,8,Đếm cục bộ,22.0,inf
+mua_vang,8,"Đếm cục bộ, cửa sổ theo ngày thông báo",21.0,inf
+mua_vang,8,"k-means++ (k=n/3), kỳ vọng cục bộ",45.0,inf
+mua_vang,8,Quét tại tâm k-means++ (k=n/3),23.0,inf
+mua_vang,8,"Đề xuất, nền kết thúc trước 28 ngày",17.0,inf
+mua_vang,8,"Đề xuất, nền kết thúc trước 42 ngày",18.0,inf
+mua_vang,9,k-means++ (k=20),15.0,inf
+mua_vang,9,k-means++ (k=n/3),7.0,inf
+mua_vang,9,Vi cụm có quên,2.0,inf
+mua_vang,9,Đề xuất (vi cụm + quét),3.0,inf
+mua_vang,9,Quét Kulldorff,3.0,inf
+mua_vang,9,Đếm cục bộ,6.0,inf
+mua_vang,9,"Đếm cục bộ, cửa sổ theo ngày thông báo",6.0,inf
+mua_vang,9,"k-means++ (k=n/3), kỳ vọng cục bộ",5.0,inf
+mua_vang,9,Quét tại tâm k-means++ (k=n/3),3.0,inf
+mua_vang,9,"Đề xuất, nền kết thúc trước 28 ngày",2.0,inf
+mua_vang,9,"Đề xuất, nền kết thúc trước 42 ngày",2.0,inf
+mua_vang,10,k-means++ (k=20),inf,inf
+mua_vang,10,k-means++ (k=n/3),inf,inf
+mua_vang,10,Vi cụm có quên,8.0,inf
+mua_vang,10,Đề xuất (vi cụm + quét),10.0,inf
+mua_vang,10,Quét Kulldorff,11.0,inf
+mua_vang,10,Đếm cục bộ,5.0,inf
+mua_vang,10,"Đếm cục bộ, cửa sổ theo ngày thông báo",5.0,inf
+mua_vang,10,"k-means++ (k=n/3), kỳ vọng cục bộ",11.0,inf
+mua_vang,10,Quét tại tâm k-means++ (k=n/3),11.0,inf
+mua_vang,10,"Đề xuất, nền kết thúc trước 28 ngày",10.0,inf
+mua_vang,10,"Đề xuất, nền kết thúc trước 42 ngày",10.0,inf
+mua_vang,11,k-means++ (k=20),6.0,inf
+mua_vang,11,k-means++ (k=n/3),6.0,inf
+mua_vang,11,Vi cụm có quên,0.0,inf
+mua_vang,11,Đề xuất (vi cụm + quét),0.0,inf
+mua_vang,11,Quét Kulldorff,2.0,inf
+mua_vang,11,Đếm cục bộ,7.0,inf
+mua_vang,11,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_vang,11,"k-means++ (k=n/3), kỳ vọng cục bộ",6.0,inf
+mua_vang,11,Quét tại tâm k-means++ (k=n/3),2.0,inf
+mua_vang,11,"Đề xuất, nền kết thúc trước 28 ngày",0.0,inf
+mua_vang,11,"Đề xuất, nền kết thúc trước 42 ngày",0.0,inf
+mua_vang,12,k-means++ (k=20),34.0,inf
+mua_vang,12,k-means++ (k=n/3),28.0,inf
+mua_vang,12,Vi cụm có quên,5.0,inf
+mua_vang,12,Đề xuất (vi cụm + quét),5.0,inf
+mua_vang,12,Quét Kulldorff,12.0,inf
+mua_vang,12,Đếm cục bộ,6.0,inf
+mua_vang,12,"Đếm cục bộ, cửa sổ theo ngày thông báo",6.0,inf
+mua_vang,12,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,12,Quét tại tâm k-means++ (k=n/3),12.0,inf
+mua_vang,12,"Đề xuất, nền kết thúc trước 28 ngày",9.0,inf
+mua_vang,12,"Đề xuất, nền kết thúc trước 42 ngày",5.0,inf
+mua_vang,13,k-means++ (k=20),11.0,inf
+mua_vang,13,k-means++ (k=n/3),5.0,inf
+mua_vang,13,Vi cụm có quên,4.0,inf
+mua_vang,13,Đề xuất (vi cụm + quét),5.0,inf
+mua_vang,13,Quét Kulldorff,9.0,inf
+mua_vang,13,Đếm cục bộ,9.0,inf
+mua_vang,13,"Đếm cục bộ, cửa sổ theo ngày thông báo",9.0,inf
+mua_vang,13,"k-means++ (k=n/3), kỳ vọng cục bộ",9.0,inf
+mua_vang,13,Quét tại tâm k-means++ (k=n/3),9.0,inf
+mua_vang,13,"Đề xuất, nền kết thúc trước 28 ngày",5.0,inf
+mua_vang,13,"Đề xuất, nền kết thúc trước 42 ngày",5.0,inf
+mua_vang,14,k-means++ (k=20),12.0,inf
+mua_vang,14,k-means++ (k=n/3),12.0,inf
+mua_vang,14,Vi cụm có quên,1.0,inf
+mua_vang,14,Đề xuất (vi cụm + quét),1.0,inf
+mua_vang,14,Quét Kulldorff,5.0,inf
+mua_vang,14,Đếm cục bộ,10.0,inf
+mua_vang,14,"Đếm cục bộ, cửa sổ theo ngày thông báo",10.0,inf
+mua_vang,14,"k-means++ (k=n/3), kỳ vọng cục bộ",4.0,inf
+mua_vang,14,Quét tại tâm k-means++ (k=n/3),5.0,inf
+mua_vang,14,"Đề xuất, nền kết thúc trước 28 ngày",1.0,inf
+mua_vang,14,"Đề xuất, nền kết thúc trước 42 ngày",1.0,inf
+mua_vang,15,k-means++ (k=20),3.0,inf
+mua_vang,15,k-means++ (k=n/3),16.0,inf
+mua_vang,15,Vi cụm có quên,2.0,inf
+mua_vang,15,Đề xuất (vi cụm + quét),2.0,inf
+mua_vang,15,Quét Kulldorff,2.0,inf
+mua_vang,15,Đếm cục bộ,6.0,inf
+mua_vang,15,"Đếm cục bộ, cửa sổ theo ngày thông báo",6.0,inf
+mua_vang,15,"k-means++ (k=n/3), kỳ vọng cục bộ",7.0,inf
+mua_vang,15,Quét tại tâm k-means++ (k=n/3),7.0,inf
+mua_vang,15,"Đề xuất, nền kết thúc trước 28 ngày",2.0,inf
+mua_vang,15,"Đề xuất, nền kết thúc trước 42 ngày",2.0,inf
+mua_vang,16,k-means++ (k=20),12.0,inf
+mua_vang,16,k-means++ (k=n/3),10.0,inf
+mua_vang,16,Vi cụm có quên,3.0,inf
+mua_vang,16,Đề xuất (vi cụm + quét),3.0,inf
+mua_vang,16,Quét Kulldorff,3.0,inf
+mua_vang,16,Đếm cục bộ,5.0,inf
+mua_vang,16,"Đếm cục bộ, cửa sổ theo ngày thông báo",5.0,inf
+mua_vang,16,"k-means++ (k=n/3), kỳ vọng cục bộ",4.0,inf
+mua_vang,16,Quét tại tâm k-means++ (k=n/3),3.0,inf
+mua_vang,16,"Đề xuất, nền kết thúc trước 28 ngày",3.0,inf
+mua_vang,16,"Đề xuất, nền kết thúc trước 42 ngày",3.0,inf
+mua_vang,17,k-means++ (k=20),28.0,inf
+mua_vang,17,k-means++ (k=n/3),29.0,inf
+mua_vang,17,Vi cụm có quên,10.0,inf
+mua_vang,17,Đề xuất (vi cụm + quét),14.0,inf
+mua_vang,17,Quét Kulldorff,15.0,inf
+mua_vang,17,Đếm cục bộ,9.0,inf
+mua_vang,17,"Đếm cục bộ, cửa sổ theo ngày thông báo",9.0,inf
+mua_vang,17,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,17,Quét tại tâm k-means++ (k=n/3),15.0,inf
+mua_vang,17,"Đề xuất, nền kết thúc trước 28 ngày",13.0,inf
+mua_vang,17,"Đề xuất, nền kết thúc trước 42 ngày",13.0,inf
+mua_vang,18,k-means++ (k=20),22.0,inf
+mua_vang,18,k-means++ (k=n/3),22.0,inf
+mua_vang,18,Vi cụm có quên,8.0,inf
+mua_vang,18,Đề xuất (vi cụm + quét),13.0,inf
+mua_vang,18,Quét Kulldorff,15.0,inf
+mua_vang,18,Đếm cục bộ,8.0,inf
+mua_vang,18,"Đếm cục bộ, cửa sổ theo ngày thông báo",8.0,inf
+mua_vang,18,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,18,Quét tại tâm k-means++ (k=n/3),15.0,inf
+mua_vang,18,"Đề xuất, nền kết thúc trước 28 ngày",13.0,inf
+mua_vang,18,"Đề xuất, nền kết thúc trước 42 ngày",13.0,inf
+mua_vang,19,k-means++ (k=20),24.0,inf
+mua_vang,19,k-means++ (k=n/3),30.0,inf
+mua_vang,19,Vi cụm có quên,5.0,inf
+mua_vang,19,Đề xuất (vi cụm + quét),5.0,inf
+mua_vang,19,Quét Kulldorff,7.0,inf
+mua_vang,19,Đếm cục bộ,5.0,inf
+mua_vang,19,"Đếm cục bộ, cửa sổ theo ngày thông báo",5.0,inf
+mua_vang,19,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,19,Quét tại tâm k-means++ (k=n/3),7.0,inf
+mua_vang,19,"Đề xuất, nền kết thúc trước 28 ngày",5.0,inf
+mua_vang,19,"Đề xuất, nền kết thúc trước 42 ngày",5.0,inf
+mua_vang,20,k-means++ (k=20),21.0,inf
+mua_vang,20,k-means++ (k=n/3),31.0,inf
+mua_vang,20,Vi cụm có quên,9.0,inf
+mua_vang,20,Đề xuất (vi cụm + quét),15.0,inf
+mua_vang,20,Quét Kulldorff,17.0,inf
+mua_vang,20,Đếm cục bộ,9.0,inf
+mua_vang,20,"Đếm cục bộ, cửa sổ theo ngày thông báo",9.0,inf
+mua_vang,20,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,20,Quét tại tâm k-means++ (k=n/3),18.0,inf
+mua_vang,20,"Đề xuất, nền kết thúc trước 28 ngày",14.0,inf
+mua_vang,20,"Đề xuất, nền kết thúc trước 42 ngày",15.0,inf
+mua_vang,21,k-means++ (k=20),16.0,inf
+mua_vang,21,k-means++ (k=n/3),12.0,inf
+mua_vang,21,Vi cụm có quên,5.0,inf
+mua_vang,21,Đề xuất (vi cụm + quét),5.0,inf
+mua_vang,21,Quét Kulldorff,5.0,inf
+mua_vang,21,Đếm cục bộ,10.0,inf
+mua_vang,21,"Đếm cục bộ, cửa sổ theo ngày thông báo",10.0,inf
+mua_vang,21,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,21,Quét tại tâm k-means++ (k=n/3),5.0,inf
+mua_vang,21,"Đề xuất, nền kết thúc trước 28 ngày",5.0,inf
+mua_vang,21,"Đề xuất, nền kết thúc trước 42 ngày",5.0,inf
+mua_vang,22,k-means++ (k=20),16.0,inf
+mua_vang,22,k-means++ (k=n/3),37.0,inf
+mua_vang,22,Vi cụm có quên,9.0,inf
+mua_vang,22,Đề xuất (vi cụm + quét),12.0,inf
+mua_vang,22,Quét Kulldorff,14.0,inf
+mua_vang,22,Đếm cục bộ,8.0,inf
+mua_vang,22,"Đếm cục bộ, cửa sổ theo ngày thông báo",8.0,inf
+mua_vang,22,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,22,Quét tại tâm k-means++ (k=n/3),14.0,inf
+mua_vang,22,"Đề xuất, nền kết thúc trước 28 ngày",12.0,inf
+mua_vang,22,"Đề xuất, nền kết thúc trước 42 ngày",12.0,inf
+mua_vang,23,k-means++ (k=20),9.0,inf
+mua_vang,23,k-means++ (k=n/3),16.0,inf
+mua_vang,23,Vi cụm có quên,6.0,inf
+mua_vang,23,Đề xuất (vi cụm + quét),7.0,inf
+mua_vang,23,Quét Kulldorff,7.0,inf
+mua_vang,23,Đếm cục bộ,7.0,inf
+mua_vang,23,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_vang,23,"k-means++ (k=n/3), kỳ vọng cục bộ",7.0,inf
+mua_vang,23,Quét tại tâm k-means++ (k=n/3),7.0,inf
+mua_vang,23,"Đề xuất, nền kết thúc trước 28 ngày",6.0,inf
+mua_vang,23,"Đề xuất, nền kết thúc trước 42 ngày",6.0,inf
+mua_vang,24,k-means++ (k=20),27.0,inf
+mua_vang,24,k-means++ (k=n/3),20.0,inf
+mua_vang,24,Vi cụm có quên,11.0,inf
+mua_vang,24,Đề xuất (vi cụm + quét),9.0,inf
+mua_vang,24,Quét Kulldorff,11.0,inf
+mua_vang,24,Đếm cục bộ,11.0,inf
+mua_vang,24,"Đếm cục bộ, cửa sổ theo ngày thông báo",11.0,inf
+mua_vang,24,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,24,Quét tại tâm k-means++ (k=n/3),14.0,inf
+mua_vang,24,"Đề xuất, nền kết thúc trước 28 ngày",9.0,inf
+mua_vang,24,"Đề xuất, nền kết thúc trước 42 ngày",9.0,inf
+mua_vang,25,k-means++ (k=20),11.0,inf
+mua_vang,25,k-means++ (k=n/3),11.0,inf
+mua_vang,25,Vi cụm có quên,9.0,inf
+mua_vang,25,Đề xuất (vi cụm + quét),9.0,inf
+mua_vang,25,Quét Kulldorff,11.0,inf
+mua_vang,25,Đếm cục bộ,12.0,inf
+mua_vang,25,"Đếm cục bộ, cửa sổ theo ngày thông báo",12.0,inf
+mua_vang,25,"k-means++ (k=n/3), kỳ vọng cục bộ",11.0,inf
+mua_vang,25,Quét tại tâm k-means++ (k=n/3),11.0,inf
+mua_vang,25,"Đề xuất, nền kết thúc trước 28 ngày",9.0,inf
+mua_vang,25,"Đề xuất, nền kết thúc trước 42 ngày",9.0,inf
+mua_vang,26,k-means++ (k=20),24.0,inf
+mua_vang,26,k-means++ (k=n/3),32.0,inf
+mua_vang,26,Vi cụm có quên,inf,inf
+mua_vang,26,Đề xuất (vi cụm + quét),16.0,inf
+mua_vang,26,Quét Kulldorff,16.0,inf
+mua_vang,26,Đếm cục bộ,13.0,inf
+mua_vang,26,"Đếm cục bộ, cửa sổ theo ngày thông báo",13.0,inf
+mua_vang,26,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,26,Quét tại tâm k-means++ (k=n/3),18.0,inf
+mua_vang,26,"Đề xuất, nền kết thúc trước 28 ngày",15.0,inf
+mua_vang,26,"Đề xuất, nền kết thúc trước 42 ngày",15.0,inf
+mua_vang,27,k-means++ (k=20),8.0,inf
+mua_vang,27,k-means++ (k=n/3),15.0,inf
+mua_vang,27,Vi cụm có quên,21.0,inf
+mua_vang,27,Đề xuất (vi cụm + quét),14.0,inf
+mua_vang,27,Quét Kulldorff,8.0,inf
+mua_vang,27,Đếm cục bộ,14.0,inf
+mua_vang,27,"Đếm cục bộ, cửa sổ theo ngày thông báo",14.0,inf
+mua_vang,27,"k-means++ (k=n/3), kỳ vọng cục bộ",8.0,inf
+mua_vang,27,Quét tại tâm k-means++ (k=n/3),8.0,inf
+mua_vang,27,"Đề xuất, nền kết thúc trước 28 ngày",14.0,inf
+mua_vang,27,"Đề xuất, nền kết thúc trước 42 ngày",14.0,inf
+mua_vang,28,k-means++ (k=20),35.0,inf
+mua_vang,28,k-means++ (k=n/3),13.0,inf
+mua_vang,28,Vi cụm có quên,13.0,inf
+mua_vang,28,Đề xuất (vi cụm + quét),16.0,inf
+mua_vang,28,Quét Kulldorff,16.0,inf
+mua_vang,28,Đếm cục bộ,3.0,inf
+mua_vang,28,"Đếm cục bộ, cửa sổ theo ngày thông báo",3.0,inf
+mua_vang,28,"k-means++ (k=n/3), kỳ vọng cục bộ",16.0,inf
+mua_vang,28,Quét tại tâm k-means++ (k=n/3),16.0,inf
+mua_vang,28,"Đề xuất, nền kết thúc trước 28 ngày",14.0,inf
+mua_vang,28,"Đề xuất, nền kết thúc trước 42 ngày",15.0,inf
+mua_vang,29,k-means++ (k=20),8.0,inf
+mua_vang,29,k-means++ (k=n/3),11.0,inf
+mua_vang,29,Vi cụm có quên,6.0,inf
+mua_vang,29,Đề xuất (vi cụm + quét),6.0,inf
+mua_vang,29,Quét Kulldorff,6.0,inf
+mua_vang,29,Đếm cục bộ,10.0,inf
+mua_vang,29,"Đếm cục bộ, cửa sổ theo ngày thông báo",10.0,inf
+mua_vang,29,"k-means++ (k=n/3), kỳ vọng cục bộ",6.0,inf
+mua_vang,29,Quét tại tâm k-means++ (k=n/3),6.0,inf
+mua_vang,29,"Đề xuất, nền kết thúc trước 28 ngày",6.0,inf
+mua_vang,29,"Đề xuất, nền kết thúc trước 42 ngày",6.0,inf
+mua_vang,30,k-means++ (k=20),9.0,inf
+mua_vang,30,k-means++ (k=n/3),16.0,inf
+mua_vang,30,Vi cụm có quên,3.0,inf
+mua_vang,30,Đề xuất (vi cụm + quét),3.0,inf
+mua_vang,30,Quét Kulldorff,3.0,inf
+mua_vang,30,Đếm cục bộ,13.0,inf
+mua_vang,30,"Đếm cục bộ, cửa sổ theo ngày thông báo",13.0,inf
+mua_vang,30,"k-means++ (k=n/3), kỳ vọng cục bộ",5.0,inf
+mua_vang,30,Quét tại tâm k-means++ (k=n/3),3.0,inf
+mua_vang,30,"Đề xuất, nền kết thúc trước 28 ngày",3.0,inf
+mua_vang,30,"Đề xuất, nền kết thúc trước 42 ngày",3.0,inf
+mua_vang,31,k-means++ (k=20),12.0,inf
+mua_vang,31,k-means++ (k=n/3),6.0,inf
+mua_vang,31,Vi cụm có quên,1.0,inf
+mua_vang,31,Đề xuất (vi cụm + quét),5.0,inf
+mua_vang,31,Quét Kulldorff,5.0,inf
+mua_vang,31,Đếm cục bộ,11.0,inf
+mua_vang,31,"Đếm cục bộ, cửa sổ theo ngày thông báo",11.0,inf
+mua_vang,31,"k-means++ (k=n/3), kỳ vọng cục bộ",9.0,inf
+mua_vang,31,Quét tại tâm k-means++ (k=n/3),5.0,inf
+mua_vang,31,"Đề xuất, nền kết thúc trước 28 ngày",5.0,inf
+mua_vang,31,"Đề xuất, nền kết thúc trước 42 ngày",5.0,inf
+mua_vang,32,k-means++ (k=20),41.0,inf
+mua_vang,32,k-means++ (k=n/3),36.0,inf
+mua_vang,32,Vi cụm có quên,10.0,inf
+mua_vang,32,Đề xuất (vi cụm + quét),14.0,inf
+mua_vang,32,Quét Kulldorff,15.0,inf
+mua_vang,32,Đếm cục bộ,9.0,inf
+mua_vang,32,"Đếm cục bộ, cửa sổ theo ngày thông báo",9.0,inf
+mua_vang,32,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,32,Quét tại tâm k-means++ (k=n/3),15.0,inf
+mua_vang,32,"Đề xuất, nền kết thúc trước 28 ngày",13.0,inf
+mua_vang,32,"Đề xuất, nền kết thúc trước 42 ngày",13.0,inf
+mua_vang,33,k-means++ (k=20),19.0,inf
+mua_vang,33,k-means++ (k=n/3),14.0,inf
+mua_vang,33,Vi cụm có quên,5.0,inf
+mua_vang,33,Đề xuất (vi cụm + quét),5.0,inf
+mua_vang,33,Quét Kulldorff,9.0,inf
+mua_vang,33,Đếm cục bộ,10.0,inf
+mua_vang,33,"Đếm cục bộ, cửa sổ theo ngày thông báo",10.0,inf
+mua_vang,33,"k-means++ (k=n/3), kỳ vọng cục bộ",17.0,inf
+mua_vang,33,Quét tại tâm k-means++ (k=n/3),9.0,inf
+mua_vang,33,"Đề xuất, nền kết thúc trước 28 ngày",5.0,inf
+mua_vang,33,"Đề xuất, nền kết thúc trước 42 ngày",5.0,inf
+mua_vang,34,k-means++ (k=20),4.0,inf
+mua_vang,34,k-means++ (k=n/3),6.0,inf
+mua_vang,34,Vi cụm có quên,4.0,inf
+mua_vang,34,Đề xuất (vi cụm + quét),4.0,inf
+mua_vang,34,Quét Kulldorff,4.0,inf
+mua_vang,34,Đếm cục bộ,6.0,inf
+mua_vang,34,"Đếm cục bộ, cửa sổ theo ngày thông báo",6.0,inf
+mua_vang,34,"k-means++ (k=n/3), kỳ vọng cục bộ",4.0,inf
+mua_vang,34,Quét tại tâm k-means++ (k=n/3),4.0,inf
+mua_vang,34,"Đề xuất, nền kết thúc trước 28 ngày",4.0,inf
+mua_vang,34,"Đề xuất, nền kết thúc trước 42 ngày",4.0,inf
+mua_vang,35,k-means++ (k=20),7.0,inf
+mua_vang,35,k-means++ (k=n/3),13.0,inf
+mua_vang,35,Vi cụm có quên,3.0,inf
+mua_vang,35,Đề xuất (vi cụm + quét),6.0,inf
+mua_vang,35,Quét Kulldorff,6.0,inf
+mua_vang,35,Đếm cục bộ,11.0,inf
+mua_vang,35,"Đếm cục bộ, cửa sổ theo ngày thông báo",11.0,inf
+mua_vang,35,"k-means++ (k=n/3), kỳ vọng cục bộ",6.0,inf
+mua_vang,35,Quét tại tâm k-means++ (k=n/3),6.0,inf
+mua_vang,35,"Đề xuất, nền kết thúc trước 28 ngày",3.0,inf
+mua_vang,35,"Đề xuất, nền kết thúc trước 42 ngày",3.0,inf
+mua_vang,36,k-means++ (k=20),28.0,inf
+mua_vang,36,k-means++ (k=n/3),25.0,inf
+mua_vang,36,Vi cụm có quên,12.0,inf
+mua_vang,36,Đề xuất (vi cụm + quét),12.0,inf
+mua_vang,36,Quét Kulldorff,13.0,inf
+mua_vang,36,Đếm cục bộ,10.0,inf
+mua_vang,36,"Đếm cục bộ, cửa sổ theo ngày thông báo",10.0,inf
+mua_vang,36,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,36,Quét tại tâm k-means++ (k=n/3),13.0,inf
+mua_vang,36,"Đề xuất, nền kết thúc trước 28 ngày",12.0,inf
+mua_vang,36,"Đề xuất, nền kết thúc trước 42 ngày",12.0,inf
+mua_vang,37,k-means++ (k=20),21.0,inf
+mua_vang,37,k-means++ (k=n/3),15.0,inf
+mua_vang,37,Vi cụm có quên,0.0,inf
+mua_vang,37,Đề xuất (vi cụm + quét),0.0,inf
+mua_vang,37,Quét Kulldorff,4.0,inf
+mua_vang,37,Đếm cục bộ,12.0,inf
+mua_vang,37,"Đếm cục bộ, cửa sổ theo ngày thông báo",12.0,inf
+mua_vang,37,"k-means++ (k=n/3), kỳ vọng cục bộ",4.0,inf
+mua_vang,37,Quét tại tâm k-means++ (k=n/3),4.0,inf
+mua_vang,37,"Đề xuất, nền kết thúc trước 28 ngày",0.0,inf
+mua_vang,37,"Đề xuất, nền kết thúc trước 42 ngày",0.0,inf
+mua_vang,38,k-means++ (k=20),44.0,inf
+mua_vang,38,k-means++ (k=n/3),29.0,inf
+mua_vang,38,Vi cụm có quên,8.0,inf
+mua_vang,38,Đề xuất (vi cụm + quét),8.0,inf
+mua_vang,38,Quét Kulldorff,11.0,inf
+mua_vang,38,Đếm cục bộ,9.0,inf
+mua_vang,38,"Đếm cục bộ, cửa sổ theo ngày thông báo",9.0,inf
+mua_vang,38,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,38,Quét tại tâm k-means++ (k=n/3),11.0,inf
+mua_vang,38,"Đề xuất, nền kết thúc trước 28 ngày",9.0,inf
+mua_vang,38,"Đề xuất, nền kết thúc trước 42 ngày",9.0,inf
+mua_vang,39,k-means++ (k=20),7.0,inf
+mua_vang,39,k-means++ (k=n/3),11.0,inf
+mua_vang,39,Vi cụm có quên,3.0,inf
+mua_vang,39,Đề xuất (vi cụm + quét),3.0,inf
+mua_vang,39,Quét Kulldorff,4.0,inf
+mua_vang,39,Đếm cục bộ,7.0,inf
+mua_vang,39,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_vang,39,"k-means++ (k=n/3), kỳ vọng cục bộ",4.0,inf
+mua_vang,39,Quét tại tâm k-means++ (k=n/3),4.0,inf
+mua_vang,39,"Đề xuất, nền kết thúc trước 28 ngày",3.0,inf
+mua_vang,39,"Đề xuất, nền kết thúc trước 42 ngày",3.0,inf
+mua_vang,40,k-means++ (k=20),18.0,inf
+mua_vang,40,k-means++ (k=n/3),18.0,inf
+mua_vang,40,Vi cụm có quên,1.0,inf
+mua_vang,40,Đề xuất (vi cụm + quét),1.0,inf
+mua_vang,40,Quét Kulldorff,5.0,inf
+mua_vang,40,Đếm cục bộ,7.0,inf
+mua_vang,40,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_vang,40,"k-means++ (k=n/3), kỳ vọng cục bộ",8.0,inf
+mua_vang,40,Quét tại tâm k-means++ (k=n/3),5.0,inf
+mua_vang,40,"Đề xuất, nền kết thúc trước 28 ngày",1.0,inf
+mua_vang,40,"Đề xuất, nền kết thúc trước 42 ngày",1.0,inf
+mua_vang,41,k-means++ (k=20),25.0,inf
+mua_vang,41,k-means++ (k=n/3),14.0,inf
+mua_vang,41,Vi cụm có quên,7.0,inf
+mua_vang,41,Đề xuất (vi cụm + quét),10.0,inf
+mua_vang,41,Quét Kulldorff,13.0,inf
+mua_vang,41,Đếm cục bộ,6.0,inf
+mua_vang,41,"Đếm cục bộ, cửa sổ theo ngày thông báo",6.0,inf
+mua_vang,41,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,41,Quét tại tâm k-means++ (k=n/3),13.0,inf
+mua_vang,41,"Đề xuất, nền kết thúc trước 28 ngày",10.0,inf
+mua_vang,41,"Đề xuất, nền kết thúc trước 42 ngày",10.0,inf
+mua_vang,42,k-means++ (k=20),1.0,inf
+mua_vang,42,k-means++ (k=n/3),2.0,inf
+mua_vang,42,Vi cụm có quên,1.0,inf
+mua_vang,42,Đề xuất (vi cụm + quét),1.0,inf
+mua_vang,42,Quét Kulldorff,1.0,inf
+mua_vang,42,Đếm cục bộ,3.0,inf
+mua_vang,42,"Đếm cục bộ, cửa sổ theo ngày thông báo",3.0,inf
+mua_vang,42,"k-means++ (k=n/3), kỳ vọng cục bộ",1.0,inf
+mua_vang,42,Quét tại tâm k-means++ (k=n/3),1.0,inf
+mua_vang,42,"Đề xuất, nền kết thúc trước 28 ngày",1.0,inf
+mua_vang,42,"Đề xuất, nền kết thúc trước 42 ngày",1.0,inf
+mua_vang,43,k-means++ (k=20),7.0,inf
+mua_vang,43,k-means++ (k=n/3),12.0,inf
+mua_vang,43,Vi cụm có quên,4.0,inf
+mua_vang,43,Đề xuất (vi cụm + quét),4.0,inf
+mua_vang,43,Quét Kulldorff,4.0,inf
+mua_vang,43,Đếm cục bộ,9.0,inf
+mua_vang,43,"Đếm cục bộ, cửa sổ theo ngày thông báo",9.0,inf
+mua_vang,43,"k-means++ (k=n/3), kỳ vọng cục bộ",5.0,inf
+mua_vang,43,Quét tại tâm k-means++ (k=n/3),4.0,inf
+mua_vang,43,"Đề xuất, nền kết thúc trước 28 ngày",4.0,inf
+mua_vang,43,"Đề xuất, nền kết thúc trước 42 ngày",4.0,inf
+mua_vang,44,k-means++ (k=20),12.0,inf
+mua_vang,44,k-means++ (k=n/3),27.0,inf
+mua_vang,44,Vi cụm có quên,13.0,inf
+mua_vang,44,Đề xuất (vi cụm + quét),10.0,inf
+mua_vang,44,Quét Kulldorff,11.0,inf
+mua_vang,44,Đếm cục bộ,8.0,inf
+mua_vang,44,"Đếm cục bộ, cửa sổ theo ngày thông báo",8.0,inf
+mua_vang,44,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,44,Quét tại tâm k-means++ (k=n/3),11.0,inf
+mua_vang,44,"Đề xuất, nền kết thúc trước 28 ngày",10.0,inf
+mua_vang,44,"Đề xuất, nền kết thúc trước 42 ngày",10.0,inf
+mua_vang,45,k-means++ (k=20),13.0,inf
+mua_vang,45,k-means++ (k=n/3),17.0,inf
+mua_vang,45,Vi cụm có quên,6.0,inf
+mua_vang,45,Đề xuất (vi cụm + quét),6.0,inf
+mua_vang,45,Quét Kulldorff,6.0,inf
+mua_vang,45,Đếm cục bộ,7.0,inf
+mua_vang,45,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_vang,45,"k-means++ (k=n/3), kỳ vọng cục bộ",6.0,inf
+mua_vang,45,Quét tại tâm k-means++ (k=n/3),6.0,inf
+mua_vang,45,"Đề xuất, nền kết thúc trước 28 ngày",6.0,inf
+mua_vang,45,"Đề xuất, nền kết thúc trước 42 ngày",6.0,inf
+mua_vang,46,k-means++ (k=20),inf,inf
+mua_vang,46,k-means++ (k=n/3),inf,inf
+mua_vang,46,Vi cụm có quên,4.0,inf
+mua_vang,46,Đề xuất (vi cụm + quét),4.0,inf
+mua_vang,46,Quét Kulldorff,4.0,inf
+mua_vang,46,Đếm cục bộ,7.0,inf
+mua_vang,46,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_vang,46,"k-means++ (k=n/3), kỳ vọng cục bộ",4.0,inf
+mua_vang,46,Quét tại tâm k-means++ (k=n/3),4.0,inf
+mua_vang,46,"Đề xuất, nền kết thúc trước 28 ngày",4.0,inf
+mua_vang,46,"Đề xuất, nền kết thúc trước 42 ngày",4.0,inf
+mua_vang,47,k-means++ (k=20),5.0,inf
+mua_vang,47,k-means++ (k=n/3),7.0,inf
+mua_vang,47,Vi cụm có quên,0.0,inf
+mua_vang,47,Đề xuất (vi cụm + quét),0.0,inf
+mua_vang,47,Quét Kulldorff,1.0,inf
+mua_vang,47,Đếm cục bộ,7.0,inf
+mua_vang,47,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_vang,47,"k-means++ (k=n/3), kỳ vọng cục bộ",5.0,inf
+mua_vang,47,Quét tại tâm k-means++ (k=n/3),1.0,inf
+mua_vang,47,"Đề xuất, nền kết thúc trước 28 ngày",0.0,inf
+mua_vang,47,"Đề xuất, nền kết thúc trước 42 ngày",0.0,inf
+mua_vang,48,k-means++ (k=20),9.0,inf
+mua_vang,48,k-means++ (k=n/3),11.0,inf
+mua_vang,48,Vi cụm có quên,1.0,inf
+mua_vang,48,Đề xuất (vi cụm + quét),6.0,inf
+mua_vang,48,Quét Kulldorff,6.0,inf
+mua_vang,48,Đếm cục bộ,9.0,inf
+mua_vang,48,"Đếm cục bộ, cửa sổ theo ngày thông báo",9.0,inf
+mua_vang,48,"k-means++ (k=n/3), kỳ vọng cục bộ",10.0,inf
+mua_vang,48,Quét tại tâm k-means++ (k=n/3),10.0,inf
+mua_vang,48,"Đề xuất, nền kết thúc trước 28 ngày",1.0,inf
+mua_vang,48,"Đề xuất, nền kết thúc trước 42 ngày",1.0,inf
+mua_vang,49,k-means++ (k=20),5.0,inf
+mua_vang,49,k-means++ (k=n/3),17.0,inf
+mua_vang,49,Vi cụm có quên,4.0,inf
+mua_vang,49,Đề xuất (vi cụm + quét),5.0,inf
+mua_vang,49,Quét Kulldorff,5.0,inf
+mua_vang,49,Đếm cục bộ,6.0,inf
+mua_vang,49,"Đếm cục bộ, cửa sổ theo ngày thông báo",6.0,inf
+mua_vang,49,"k-means++ (k=n/3), kỳ vọng cục bộ",5.0,inf
+mua_vang,49,Quét tại tâm k-means++ (k=n/3),5.0,inf
+mua_vang,49,"Đề xuất, nền kết thúc trước 28 ngày",4.0,inf
+mua_vang,49,"Đề xuất, nền kết thúc trước 42 ngày",4.0,inf
+mua_vang,50,k-means++ (k=20),44.0,inf
+mua_vang,50,k-means++ (k=n/3),30.0,inf
+mua_vang,50,Vi cụm có quên,34.0,inf
+mua_vang,50,Đề xuất (vi cụm + quét),13.0,inf
+mua_vang,50,Quét Kulldorff,15.0,inf
+mua_vang,50,Đếm cục bộ,6.0,inf
+mua_vang,50,"Đếm cục bộ, cửa sổ theo ngày thông báo",6.0,inf
+mua_vang,50,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,50,Quét tại tâm k-means++ (k=n/3),15.0,inf
+mua_vang,50,"Đề xuất, nền kết thúc trước 28 ngày",12.0,inf
+mua_vang,50,"Đề xuất, nền kết thúc trước 42 ngày",12.0,inf
+mua_vang,51,k-means++ (k=20),32.0,inf
+mua_vang,51,k-means++ (k=n/3),32.0,inf
+mua_vang,51,Vi cụm có quên,4.0,inf
+mua_vang,51,Đề xuất (vi cụm + quét),4.0,inf
+mua_vang,51,Quét Kulldorff,4.0,inf
+mua_vang,51,Đếm cục bộ,5.0,inf
+mua_vang,51,"Đếm cục bộ, cửa sổ theo ngày thông báo",5.0,inf
+mua_vang,51,"k-means++ (k=n/3), kỳ vọng cục bộ",4.0,inf
+mua_vang,51,Quét tại tâm k-means++ (k=n/3),4.0,inf
+mua_vang,51,"Đề xuất, nền kết thúc trước 28 ngày",4.0,inf
+mua_vang,51,"Đề xuất, nền kết thúc trước 42 ngày",4.0,inf
+mua_vang,52,k-means++ (k=20),13.0,inf
+mua_vang,52,k-means++ (k=n/3),13.0,inf
+mua_vang,52,Vi cụm có quên,0.0,inf
+mua_vang,52,Đề xuất (vi cụm + quét),2.0,inf
+mua_vang,52,Quét Kulldorff,2.0,inf
+mua_vang,52,Đếm cục bộ,9.0,inf
+mua_vang,52,"Đếm cục bộ, cửa sổ theo ngày thông báo",9.0,inf
+mua_vang,52,"k-means++ (k=n/3), kỳ vọng cục bộ",6.0,inf
+mua_vang,52,Quét tại tâm k-means++ (k=n/3),2.0,inf
+mua_vang,52,"Đề xuất, nền kết thúc trước 28 ngày",0.0,inf
+mua_vang,52,"Đề xuất, nền kết thúc trước 42 ngày",0.0,inf
+mua_vang,53,k-means++ (k=20),35.0,inf
+mua_vang,53,k-means++ (k=n/3),29.0,inf
+mua_vang,53,Vi cụm có quên,6.0,inf
+mua_vang,53,Đề xuất (vi cụm + quét),8.0,inf
+mua_vang,53,Quét Kulldorff,10.0,inf
+mua_vang,53,Đếm cục bộ,4.0,inf
+mua_vang,53,"Đếm cục bộ, cửa sổ theo ngày thông báo",4.0,inf
+mua_vang,53,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,53,Quét tại tâm k-means++ (k=n/3),14.0,inf
+mua_vang,53,"Đề xuất, nền kết thúc trước 28 ngày",8.0,inf
+mua_vang,53,"Đề xuất, nền kết thúc trước 42 ngày",8.0,inf
+mua_vang,54,k-means++ (k=20),26.0,inf
+mua_vang,54,k-means++ (k=n/3),32.0,inf
+mua_vang,54,Vi cụm có quên,10.0,inf
+mua_vang,54,Đề xuất (vi cụm + quét),13.0,inf
+mua_vang,54,Quét Kulldorff,15.0,inf
+mua_vang,54,Đếm cục bộ,6.0,inf
+mua_vang,54,"Đếm cục bộ, cửa sổ theo ngày thông báo",6.0,inf
+mua_vang,54,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,54,Quét tại tâm k-means++ (k=n/3),15.0,inf
+mua_vang,54,"Đề xuất, nền kết thúc trước 28 ngày",11.0,inf
+mua_vang,54,"Đề xuất, nền kết thúc trước 42 ngày",11.0,inf
+mua_vang,55,k-means++ (k=20),13.0,inf
+mua_vang,55,k-means++ (k=n/3),14.0,inf
+mua_vang,55,Vi cụm có quên,1.0,inf
+mua_vang,55,Đề xuất (vi cụm + quét),1.0,inf
+mua_vang,55,Quét Kulldorff,1.0,inf
+mua_vang,55,Đếm cục bộ,13.0,inf
+mua_vang,55,"Đếm cục bộ, cửa sổ theo ngày thông báo",13.0,inf
+mua_vang,55,"k-means++ (k=n/3), kỳ vọng cục bộ",1.0,inf
+mua_vang,55,Quét tại tâm k-means++ (k=n/3),1.0,inf
+mua_vang,55,"Đề xuất, nền kết thúc trước 28 ngày",1.0,inf
+mua_vang,55,"Đề xuất, nền kết thúc trước 42 ngày",1.0,inf
+mua_vang,56,k-means++ (k=20),21.0,inf
+mua_vang,56,k-means++ (k=n/3),31.0,inf
+mua_vang,56,Vi cụm có quên,10.0,inf
+mua_vang,56,Đề xuất (vi cụm + quét),15.0,inf
+mua_vang,56,Quét Kulldorff,17.0,inf
+mua_vang,56,Đếm cục bộ,9.0,inf
+mua_vang,56,"Đếm cục bộ, cửa sổ theo ngày thông báo",9.0,inf
+mua_vang,56,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,56,Quét tại tâm k-means++ (k=n/3),17.0,inf
+mua_vang,56,"Đề xuất, nền kết thúc trước 28 ngày",15.0,inf
+mua_vang,56,"Đề xuất, nền kết thúc trước 42 ngày",15.0,inf
+mua_vang,57,k-means++ (k=20),10.0,inf
+mua_vang,57,k-means++ (k=n/3),16.0,inf
+mua_vang,57,Vi cụm có quên,20.0,inf
+mua_vang,57,Đề xuất (vi cụm + quét),14.0,inf
+mua_vang,57,Quét Kulldorff,9.0,inf
+mua_vang,57,Đếm cục bộ,10.0,inf
+mua_vang,57,"Đếm cục bộ, cửa sổ theo ngày thông báo",10.0,inf
+mua_vang,57,"k-means++ (k=n/3), kỳ vọng cục bộ",16.0,inf
+mua_vang,57,Quét tại tâm k-means++ (k=n/3),11.0,inf
+mua_vang,57,"Đề xuất, nền kết thúc trước 28 ngày",14.0,inf
+mua_vang,57,"Đề xuất, nền kết thúc trước 42 ngày",14.0,inf
+mua_vang,58,k-means++ (k=20),10.0,inf
+mua_vang,58,k-means++ (k=n/3),10.0,inf
+mua_vang,58,Vi cụm có quên,2.0,inf
+mua_vang,58,Đề xuất (vi cụm + quét),5.0,inf
+mua_vang,58,Quét Kulldorff,5.0,inf
+mua_vang,58,Đếm cục bộ,7.0,inf
+mua_vang,58,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_vang,58,"k-means++ (k=n/3), kỳ vọng cục bộ",5.0,inf
+mua_vang,58,Quét tại tâm k-means++ (k=n/3),5.0,inf
+mua_vang,58,"Đề xuất, nền kết thúc trước 28 ngày",2.0,inf
+mua_vang,58,"Đề xuất, nền kết thúc trước 42 ngày",2.0,inf
+mua_vang,59,k-means++ (k=20),32.0,inf
+mua_vang,59,k-means++ (k=n/3),31.0,inf
+mua_vang,59,Vi cụm có quên,13.0,inf
+mua_vang,59,Đề xuất (vi cụm + quét),16.0,inf
+mua_vang,59,Quét Kulldorff,18.0,inf
+mua_vang,59,Đếm cục bộ,10.0,inf
+mua_vang,59,"Đếm cục bộ, cửa sổ theo ngày thông báo",10.0,inf
+mua_vang,59,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,59,Quét tại tâm k-means++ (k=n/3),18.0,inf
+mua_vang,59,"Đề xuất, nền kết thúc trước 28 ngày",14.0,inf
+mua_vang,59,"Đề xuất, nền kết thúc trước 42 ngày",14.0,inf
+mua_vang,60,k-means++ (k=20),22.0,inf
+mua_vang,60,k-means++ (k=n/3),18.0,inf
+mua_vang,60,Vi cụm có quên,1.0,inf
+mua_vang,60,Đề xuất (vi cụm + quét),1.0,inf
+mua_vang,60,Quét Kulldorff,3.0,inf
+mua_vang,60,Đếm cục bộ,20.0,inf
+mua_vang,60,"Đếm cục bộ, cửa sổ theo ngày thông báo",18.0,inf
+mua_vang,60,"k-means++ (k=n/3), kỳ vọng cục bộ",11.0,inf
+mua_vang,60,Quét tại tâm k-means++ (k=n/3),3.0,inf
+mua_vang,60,"Đề xuất, nền kết thúc trước 28 ngày",3.0,inf
+mua_vang,60,"Đề xuất, nền kết thúc trước 42 ngày",1.0,inf
+mua_vang,61,k-means++ (k=20),17.0,inf
+mua_vang,61,k-means++ (k=n/3),7.0,inf
+mua_vang,61,Vi cụm có quên,1.0,inf
+mua_vang,61,Đề xuất (vi cụm + quét),7.0,inf
+mua_vang,61,Quét Kulldorff,8.0,inf
+mua_vang,61,Đếm cục bộ,9.0,inf
+mua_vang,61,"Đếm cục bộ, cửa sổ theo ngày thông báo",9.0,inf
+mua_vang,61,"k-means++ (k=n/3), kỳ vọng cục bộ",8.0,inf
+mua_vang,61,Quét tại tâm k-means++ (k=n/3),8.0,inf
+mua_vang,61,"Đề xuất, nền kết thúc trước 28 ngày",1.0,inf
+mua_vang,61,"Đề xuất, nền kết thúc trước 42 ngày",1.0,inf
+mua_vang,62,k-means++ (k=20),inf,inf
+mua_vang,62,k-means++ (k=n/3),31.0,inf
+mua_vang,62,Vi cụm có quên,7.0,inf
+mua_vang,62,Đề xuất (vi cụm + quét),9.0,inf
+mua_vang,62,Quét Kulldorff,9.0,inf
+mua_vang,62,Đếm cục bộ,7.0,inf
+mua_vang,62,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_vang,62,"k-means++ (k=n/3), kỳ vọng cục bộ",9.0,inf
+mua_vang,62,Quét tại tâm k-means++ (k=n/3),9.0,inf
+mua_vang,62,"Đề xuất, nền kết thúc trước 28 ngày",8.0,inf
+mua_vang,62,"Đề xuất, nền kết thúc trước 42 ngày",8.0,inf
+mua_vang,63,k-means++ (k=20),12.0,inf
+mua_vang,63,k-means++ (k=n/3),9.0,inf
+mua_vang,63,Vi cụm có quên,6.0,inf
+mua_vang,63,Đề xuất (vi cụm + quét),9.0,inf
+mua_vang,63,Quét Kulldorff,6.0,inf
+mua_vang,63,Đếm cục bộ,6.0,inf
+mua_vang,63,"Đếm cục bộ, cửa sổ theo ngày thông báo",6.0,inf
+mua_vang,63,"k-means++ (k=n/3), kỳ vọng cục bộ",6.0,inf
+mua_vang,63,Quét tại tâm k-means++ (k=n/3),6.0,inf
+mua_vang,63,"Đề xuất, nền kết thúc trước 28 ngày",6.0,inf
+mua_vang,63,"Đề xuất, nền kết thúc trước 42 ngày",6.0,inf
+mua_vang,64,k-means++ (k=20),inf,inf
+mua_vang,64,k-means++ (k=n/3),inf,inf
+mua_vang,64,Vi cụm có quên,3.0,inf
+mua_vang,64,Đề xuất (vi cụm + quét),4.0,inf
+mua_vang,64,Quét Kulldorff,4.0,inf
+mua_vang,64,Đếm cục bộ,4.0,inf
+mua_vang,64,"Đếm cục bộ, cửa sổ theo ngày thông báo",4.0,inf
+mua_vang,64,"k-means++ (k=n/3), kỳ vọng cục bộ",4.0,inf
+mua_vang,64,Quét tại tâm k-means++ (k=n/3),4.0,inf
+mua_vang,64,"Đề xuất, nền kết thúc trước 28 ngày",3.0,inf
+mua_vang,64,"Đề xuất, nền kết thúc trước 42 ngày",3.0,inf
+mua_vang,65,k-means++ (k=20),inf,inf
+mua_vang,65,k-means++ (k=n/3),37.0,inf
+mua_vang,65,Vi cụm có quên,1.0,inf
+mua_vang,65,Đề xuất (vi cụm + quét),1.0,inf
+mua_vang,65,Quét Kulldorff,7.0,inf
+mua_vang,65,Đếm cục bộ,8.0,inf
+mua_vang,65,"Đếm cục bộ, cửa sổ theo ngày thông báo",8.0,inf
+mua_vang,65,"k-means++ (k=n/3), kỳ vọng cục bộ",7.0,inf
+mua_vang,65,Quét tại tâm k-means++ (k=n/3),7.0,inf
+mua_vang,65,"Đề xuất, nền kết thúc trước 28 ngày",1.0,inf
+mua_vang,65,"Đề xuất, nền kết thúc trước 42 ngày",1.0,inf
+mua_vang,66,k-means++ (k=20),9.0,inf
+mua_vang,66,k-means++ (k=n/3),9.0,inf
+mua_vang,66,Vi cụm có quên,1.0,inf
+mua_vang,66,Đề xuất (vi cụm + quét),1.0,inf
+mua_vang,66,Quét Kulldorff,1.0,inf
+mua_vang,66,Đếm cục bộ,6.0,inf
+mua_vang,66,"Đếm cục bộ, cửa sổ theo ngày thông báo",6.0,inf
+mua_vang,66,"k-means++ (k=n/3), kỳ vọng cục bộ",1.0,inf
+mua_vang,66,Quét tại tâm k-means++ (k=n/3),1.0,inf
+mua_vang,66,"Đề xuất, nền kết thúc trước 28 ngày",1.0,inf
+mua_vang,66,"Đề xuất, nền kết thúc trước 42 ngày",1.0,inf
+mua_vang,67,k-means++ (k=20),27.0,inf
+mua_vang,67,k-means++ (k=n/3),26.0,inf
+mua_vang,67,Vi cụm có quên,11.0,inf
+mua_vang,67,Đề xuất (vi cụm + quét),15.0,inf
+mua_vang,67,Quét Kulldorff,15.0,inf
+mua_vang,67,Đếm cục bộ,11.0,inf
+mua_vang,67,"Đếm cục bộ, cửa sổ theo ngày thông báo",11.0,inf
+mua_vang,67,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,67,Quét tại tâm k-means++ (k=n/3),15.0,inf
+mua_vang,67,"Đề xuất, nền kết thúc trước 28 ngày",14.0,inf
+mua_vang,67,"Đề xuất, nền kết thúc trước 42 ngày",14.0,inf
+mua_vang,68,k-means++ (k=20),27.0,inf
+mua_vang,68,k-means++ (k=n/3),16.0,inf
+mua_vang,68,Vi cụm có quên,10.0,inf
+mua_vang,68,Đề xuất (vi cụm + quét),11.0,inf
+mua_vang,68,Quét Kulldorff,10.0,inf
+mua_vang,68,Đếm cục bộ,11.0,inf
+mua_vang,68,"Đếm cục bộ, cửa sổ theo ngày thông báo",11.0,inf
+mua_vang,68,"k-means++ (k=n/3), kỳ vọng cục bộ",11.0,inf
+mua_vang,68,Quét tại tâm k-means++ (k=n/3),11.0,inf
+mua_vang,68,"Đề xuất, nền kết thúc trước 28 ngày",10.0,inf
+mua_vang,68,"Đề xuất, nền kết thúc trước 42 ngày",10.0,inf
+mua_vang,69,k-means++ (k=20),8.0,inf
+mua_vang,69,k-means++ (k=n/3),16.0,inf
+mua_vang,69,Vi cụm có quên,6.0,inf
+mua_vang,69,Đề xuất (vi cụm + quét),6.0,inf
+mua_vang,69,Quét Kulldorff,6.0,inf
+mua_vang,69,Đếm cục bộ,7.0,inf
+mua_vang,69,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_vang,69,"k-means++ (k=n/3), kỳ vọng cục bộ",6.0,inf
+mua_vang,69,Quét tại tâm k-means++ (k=n/3),6.0,inf
+mua_vang,69,"Đề xuất, nền kết thúc trước 28 ngày",6.0,inf
+mua_vang,69,"Đề xuất, nền kết thúc trước 42 ngày",6.0,inf
+mua_vang,70,k-means++ (k=20),26.0,inf
+mua_vang,70,k-means++ (k=n/3),28.0,inf
+mua_vang,70,Vi cụm có quên,12.0,inf
+mua_vang,70,Đề xuất (vi cụm + quét),13.0,inf
+mua_vang,70,Quét Kulldorff,14.0,inf
+mua_vang,70,Đếm cục bộ,12.0,inf
+mua_vang,70,"Đếm cục bộ, cửa sổ theo ngày thông báo",12.0,inf
+mua_vang,70,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,70,Quét tại tâm k-means++ (k=n/3),14.0,inf
+mua_vang,70,"Đề xuất, nền kết thúc trước 28 ngày",13.0,inf
+mua_vang,70,"Đề xuất, nền kết thúc trước 42 ngày",13.0,inf
+mua_vang,71,k-means++ (k=20),14.0,inf
+mua_vang,71,k-means++ (k=n/3),15.0,inf
+mua_vang,71,Vi cụm có quên,7.0,inf
+mua_vang,71,Đề xuất (vi cụm + quét),7.0,inf
+mua_vang,71,Quét Kulldorff,7.0,inf
+mua_vang,71,Đếm cục bộ,10.0,inf
+mua_vang,71,"Đếm cục bộ, cửa sổ theo ngày thông báo",10.0,inf
+mua_vang,71,"k-means++ (k=n/3), kỳ vọng cục bộ",7.0,inf
+mua_vang,71,Quét tại tâm k-means++ (k=n/3),7.0,inf
+mua_vang,71,"Đề xuất, nền kết thúc trước 28 ngày",7.0,inf
+mua_vang,71,"Đề xuất, nền kết thúc trước 42 ngày",7.0,inf
+mua_vang,72,k-means++ (k=20),15.0,inf
+mua_vang,72,k-means++ (k=n/3),15.0,inf
+mua_vang,72,Vi cụm có quên,1.0,inf
+mua_vang,72,Đề xuất (vi cụm + quét),1.0,inf
+mua_vang,72,Quét Kulldorff,4.0,inf
+mua_vang,72,Đếm cục bộ,12.0,inf
+mua_vang,72,"Đếm cục bộ, cửa sổ theo ngày thông báo",12.0,inf
+mua_vang,72,"k-means++ (k=n/3), kỳ vọng cục bộ",6.0,inf
+mua_vang,72,Quét tại tâm k-means++ (k=n/3),4.0,inf
+mua_vang,72,"Đề xuất, nền kết thúc trước 28 ngày",1.0,inf
+mua_vang,72,"Đề xuất, nền kết thúc trước 42 ngày",1.0,inf
+mua_vang,73,k-means++ (k=20),19.0,inf
+mua_vang,73,k-means++ (k=n/3),12.0,inf
+mua_vang,73,Vi cụm có quên,11.0,inf
+mua_vang,73,Đề xuất (vi cụm + quét),12.0,inf
+mua_vang,73,Quét Kulldorff,9.0,inf
+mua_vang,73,Đếm cục bộ,9.0,inf
+mua_vang,73,"Đếm cục bộ, cửa sổ theo ngày thông báo",9.0,inf
+mua_vang,73,"k-means++ (k=n/3), kỳ vọng cục bộ",9.0,inf
+mua_vang,73,Quét tại tâm k-means++ (k=n/3),9.0,inf
+mua_vang,73,"Đề xuất, nền kết thúc trước 28 ngày",9.0,inf
+mua_vang,73,"Đề xuất, nền kết thúc trước 42 ngày",9.0,inf
+mua_vang,74,k-means++ (k=20),23.0,inf
+mua_vang,74,k-means++ (k=n/3),15.0,inf
+mua_vang,74,Vi cụm có quên,5.0,inf
+mua_vang,74,Đề xuất (vi cụm + quét),8.0,inf
+mua_vang,74,Quét Kulldorff,8.0,inf
+mua_vang,74,Đếm cục bộ,12.0,inf
+mua_vang,74,"Đếm cục bộ, cửa sổ theo ngày thông báo",12.0,inf
+mua_vang,74,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,74,Quét tại tâm k-means++ (k=n/3),8.0,inf
+mua_vang,74,"Đề xuất, nền kết thúc trước 28 ngày",8.0,inf
+mua_vang,74,"Đề xuất, nền kết thúc trước 42 ngày",8.0,inf
+mua_vang,75,k-means++ (k=20),28.0,inf
+mua_vang,75,k-means++ (k=n/3),35.0,inf
+mua_vang,75,Vi cụm có quên,9.0,inf
+mua_vang,75,Đề xuất (vi cụm + quét),13.0,inf
+mua_vang,75,Quét Kulldorff,15.0,inf
+mua_vang,75,Đếm cục bộ,6.0,inf
+mua_vang,75,"Đếm cục bộ, cửa sổ theo ngày thông báo",6.0,inf
+mua_vang,75,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,75,Quét tại tâm k-means++ (k=n/3),15.0,inf
+mua_vang,75,"Đề xuất, nền kết thúc trước 28 ngày",12.0,inf
+mua_vang,75,"Đề xuất, nền kết thúc trước 42 ngày",12.0,inf
+mua_vang,76,k-means++ (k=20),12.0,inf
+mua_vang,76,k-means++ (k=n/3),10.0,inf
+mua_vang,76,Vi cụm có quên,3.0,inf
+mua_vang,76,Đề xuất (vi cụm + quét),3.0,inf
+mua_vang,76,Quét Kulldorff,6.0,inf
+mua_vang,76,Đếm cục bộ,8.0,inf
+mua_vang,76,"Đếm cục bộ, cửa sổ theo ngày thông báo",8.0,inf
+mua_vang,76,"k-means++ (k=n/3), kỳ vọng cục bộ",7.0,inf
+mua_vang,76,Quét tại tâm k-means++ (k=n/3),6.0,inf
+mua_vang,76,"Đề xuất, nền kết thúc trước 28 ngày",3.0,inf
+mua_vang,76,"Đề xuất, nền kết thúc trước 42 ngày",3.0,inf
+mua_vang,77,k-means++ (k=20),26.0,inf
+mua_vang,77,k-means++ (k=n/3),21.0,inf
+mua_vang,77,Vi cụm có quên,9.0,inf
+mua_vang,77,Đề xuất (vi cụm + quét),6.0,inf
+mua_vang,77,Quét Kulldorff,8.0,inf
+mua_vang,77,Đếm cục bộ,9.0,inf
+mua_vang,77,"Đếm cục bộ, cửa sổ theo ngày thông báo",9.0,inf
+mua_vang,77,"k-means++ (k=n/3), kỳ vọng cục bộ",10.0,inf
+mua_vang,77,Quét tại tâm k-means++ (k=n/3),9.0,inf
+mua_vang,77,"Đề xuất, nền kết thúc trước 28 ngày",6.0,inf
+mua_vang,77,"Đề xuất, nền kết thúc trước 42 ngày",6.0,inf
+mua_vang,78,k-means++ (k=20),13.0,inf
+mua_vang,78,k-means++ (k=n/3),18.0,inf
+mua_vang,78,Vi cụm có quên,7.0,inf
+mua_vang,78,Đề xuất (vi cụm + quét),11.0,inf
+mua_vang,78,Quét Kulldorff,12.0,inf
+mua_vang,78,Đếm cục bộ,4.0,inf
+mua_vang,78,"Đếm cục bộ, cửa sổ theo ngày thông báo",4.0,inf
+mua_vang,78,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,78,Quét tại tâm k-means++ (k=n/3),12.0,inf
+mua_vang,78,"Đề xuất, nền kết thúc trước 28 ngày",9.0,inf
+mua_vang,78,"Đề xuất, nền kết thúc trước 42 ngày",9.0,inf
+mua_vang,79,k-means++ (k=20),12.0,inf
+mua_vang,79,k-means++ (k=n/3),11.0,inf
+mua_vang,79,Vi cụm có quên,2.0,inf
+mua_vang,79,Đề xuất (vi cụm + quét),2.0,inf
+mua_vang,79,Quét Kulldorff,8.0,inf
+mua_vang,79,Đếm cục bộ,12.0,inf
+mua_vang,79,"Đếm cục bộ, cửa sổ theo ngày thông báo",12.0,inf
+mua_vang,79,"k-means++ (k=n/3), kỳ vọng cục bộ",10.0,inf
+mua_vang,79,Quét tại tâm k-means++ (k=n/3),8.0,inf
+mua_vang,79,"Đề xuất, nền kết thúc trước 28 ngày",2.0,inf
+mua_vang,79,"Đề xuất, nền kết thúc trước 42 ngày",2.0,inf
+mua_vang,80,k-means++ (k=20),13.0,inf
+mua_vang,80,k-means++ (k=n/3),14.0,inf
+mua_vang,80,Vi cụm có quên,16.0,inf
+mua_vang,80,Đề xuất (vi cụm + quét),14.0,inf
+mua_vang,80,Quét Kulldorff,6.0,inf
+mua_vang,80,Đếm cục bộ,11.0,inf
+mua_vang,80,"Đếm cục bộ, cửa sổ theo ngày thông báo",11.0,inf
+mua_vang,80,"k-means++ (k=n/3), kỳ vọng cục bộ",16.0,inf
+mua_vang,80,Quét tại tâm k-means++ (k=n/3),8.0,inf
+mua_vang,80,"Đề xuất, nền kết thúc trước 28 ngày",13.0,inf
+mua_vang,80,"Đề xuất, nền kết thúc trước 42 ngày",13.0,inf
+mua_vang,81,k-means++ (k=20),15.0,inf
+mua_vang,81,k-means++ (k=n/3),21.0,inf
+mua_vang,81,Vi cụm có quên,9.0,inf
+mua_vang,81,Đề xuất (vi cụm + quét),9.0,inf
+mua_vang,81,Quét Kulldorff,9.0,inf
+mua_vang,81,Đếm cục bộ,9.0,inf
+mua_vang,81,"Đếm cục bộ, cửa sổ theo ngày thông báo",9.0,inf
+mua_vang,81,"k-means++ (k=n/3), kỳ vọng cục bộ",11.0,inf
+mua_vang,81,Quét tại tâm k-means++ (k=n/3),11.0,inf
+mua_vang,81,"Đề xuất, nền kết thúc trước 28 ngày",9.0,inf
+mua_vang,81,"Đề xuất, nền kết thúc trước 42 ngày",9.0,inf
+mua_vang,82,k-means++ (k=20),23.0,inf
+mua_vang,82,k-means++ (k=n/3),17.0,inf
+mua_vang,82,Vi cụm có quên,10.0,inf
+mua_vang,82,Đề xuất (vi cụm + quét),13.0,inf
+mua_vang,82,Quét Kulldorff,17.0,inf
+mua_vang,82,Đếm cục bộ,8.0,inf
+mua_vang,82,"Đếm cục bộ, cửa sổ theo ngày thông báo",8.0,inf
+mua_vang,82,"k-means++ (k=n/3), kỳ vọng cục bộ",38.0,inf
+mua_vang,82,Quét tại tâm k-means++ (k=n/3),17.0,inf
+mua_vang,82,"Đề xuất, nền kết thúc trước 28 ngày",13.0,inf
+mua_vang,82,"Đề xuất, nền kết thúc trước 42 ngày",13.0,inf
+mua_vang,83,k-means++ (k=20),34.0,inf
+mua_vang,83,k-means++ (k=n/3),15.0,inf
+mua_vang,83,Vi cụm có quên,13.0,inf
+mua_vang,83,Đề xuất (vi cụm + quét),14.0,inf
+mua_vang,83,Quét Kulldorff,16.0,inf
+mua_vang,83,Đếm cục bộ,11.0,inf
+mua_vang,83,"Đếm cục bộ, cửa sổ theo ngày thông báo",11.0,inf
+mua_vang,83,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,83,Quét tại tâm k-means++ (k=n/3),16.0,inf
+mua_vang,83,"Đề xuất, nền kết thúc trước 28 ngày",13.0,inf
+mua_vang,83,"Đề xuất, nền kết thúc trước 42 ngày",13.0,inf
+mua_vang,84,k-means++ (k=20),23.0,inf
+mua_vang,84,k-means++ (k=n/3),30.0,inf
+mua_vang,84,Vi cụm có quên,inf,inf
+mua_vang,84,Đề xuất (vi cụm + quét),11.0,inf
+mua_vang,84,Quét Kulldorff,15.0,inf
+mua_vang,84,Đếm cục bộ,8.0,inf
+mua_vang,84,"Đếm cục bộ, cửa sổ theo ngày thông báo",8.0,inf
+mua_vang,84,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,84,Quét tại tâm k-means++ (k=n/3),15.0,inf
+mua_vang,84,"Đề xuất, nền kết thúc trước 28 ngày",10.0,inf
+mua_vang,84,"Đề xuất, nền kết thúc trước 42 ngày",10.0,inf
+mua_vang,85,k-means++ (k=20),17.0,inf
+mua_vang,85,k-means++ (k=n/3),21.0,inf
+mua_vang,85,Vi cụm có quên,18.0,inf
+mua_vang,85,Đề xuất (vi cụm + quét),15.0,inf
+mua_vang,85,Quét Kulldorff,17.0,inf
+mua_vang,85,Đếm cục bộ,13.0,inf
+mua_vang,85,"Đếm cục bộ, cửa sổ theo ngày thông báo",13.0,inf
+mua_vang,85,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,85,Quét tại tâm k-means++ (k=n/3),17.0,inf
+mua_vang,85,"Đề xuất, nền kết thúc trước 28 ngày",15.0,inf
+mua_vang,85,"Đề xuất, nền kết thúc trước 42 ngày",15.0,inf
+mua_vang,86,k-means++ (k=20),5.0,inf
+mua_vang,86,k-means++ (k=n/3),13.0,inf
+mua_vang,86,Vi cụm có quên,2.0,inf
+mua_vang,86,Đề xuất (vi cụm + quét),2.0,inf
+mua_vang,86,Quét Kulldorff,2.0,inf
+mua_vang,86,Đếm cục bộ,5.0,inf
+mua_vang,86,"Đếm cục bộ, cửa sổ theo ngày thông báo",5.0,inf
+mua_vang,86,"k-means++ (k=n/3), kỳ vọng cục bộ",3.0,inf
+mua_vang,86,Quét tại tâm k-means++ (k=n/3),2.0,inf
+mua_vang,86,"Đề xuất, nền kết thúc trước 28 ngày",2.0,inf
+mua_vang,86,"Đề xuất, nền kết thúc trước 42 ngày",2.0,inf
+mua_vang,87,k-means++ (k=20),24.0,inf
+mua_vang,87,k-means++ (k=n/3),39.0,inf
+mua_vang,87,Vi cụm có quên,9.0,inf
+mua_vang,87,Đề xuất (vi cụm + quét),12.0,inf
+mua_vang,87,Quét Kulldorff,18.0,inf
+mua_vang,87,Đếm cục bộ,7.0,inf
+mua_vang,87,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_vang,87,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,87,Quét tại tâm k-means++ (k=n/3),18.0,inf
+mua_vang,87,"Đề xuất, nền kết thúc trước 28 ngày",11.0,inf
+mua_vang,87,"Đề xuất, nền kết thúc trước 42 ngày",11.0,inf
+mua_vang,88,k-means++ (k=20),11.0,inf
+mua_vang,88,k-means++ (k=n/3),8.0,inf
+mua_vang,88,Vi cụm có quên,3.0,inf
+mua_vang,88,Đề xuất (vi cụm + quét),6.0,inf
+mua_vang,88,Quét Kulldorff,6.0,inf
+mua_vang,88,Đếm cục bộ,8.0,inf
+mua_vang,88,"Đếm cục bộ, cửa sổ theo ngày thông báo",8.0,inf
+mua_vang,88,"k-means++ (k=n/3), kỳ vọng cục bộ",8.0,inf
+mua_vang,88,Quét tại tâm k-means++ (k=n/3),6.0,inf
+mua_vang,88,"Đề xuất, nền kết thúc trước 28 ngày",6.0,inf
+mua_vang,88,"Đề xuất, nền kết thúc trước 42 ngày",6.0,inf
+mua_vang,89,k-means++ (k=20),28.0,inf
+mua_vang,89,k-means++ (k=n/3),13.0,inf
+mua_vang,89,Vi cụm có quên,6.0,inf
+mua_vang,89,Đề xuất (vi cụm + quét),1.0,inf
+mua_vang,89,Quét Kulldorff,7.0,inf
+mua_vang,89,Đếm cục bộ,7.0,inf
+mua_vang,89,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_vang,89,"k-means++ (k=n/3), kỳ vọng cục bộ",11.0,inf
+mua_vang,89,Quét tại tâm k-means++ (k=n/3),7.0,inf
+mua_vang,89,"Đề xuất, nền kết thúc trước 28 ngày",1.0,inf
+mua_vang,89,"Đề xuất, nền kết thúc trước 42 ngày",1.0,inf
+mua_vang,90,k-means++ (k=20),25.0,inf
+mua_vang,90,k-means++ (k=n/3),30.0,inf
+mua_vang,90,Vi cụm có quên,20.0,inf
+mua_vang,90,Đề xuất (vi cụm + quét),20.0,inf
+mua_vang,90,Quét Kulldorff,17.0,inf
+mua_vang,90,Đếm cục bộ,12.0,inf
+mua_vang,90,"Đếm cục bộ, cửa sổ theo ngày thông báo",12.0,inf
+mua_vang,90,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,90,Quét tại tâm k-means++ (k=n/3),17.0,inf
+mua_vang,90,"Đề xuất, nền kết thúc trước 28 ngày",14.0,inf
+mua_vang,90,"Đề xuất, nền kết thúc trước 42 ngày",14.0,inf
+mua_vang,91,k-means++ (k=20),25.0,inf
+mua_vang,91,k-means++ (k=n/3),36.0,inf
+mua_vang,91,Vi cụm có quên,6.0,inf
+mua_vang,91,Đề xuất (vi cụm + quét),9.0,inf
+mua_vang,91,Quét Kulldorff,12.0,inf
+mua_vang,91,Đếm cục bộ,3.0,inf
+mua_vang,91,"Đếm cục bộ, cửa sổ theo ngày thông báo",3.0,inf
+mua_vang,91,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,91,Quét tại tâm k-means++ (k=n/3),12.0,inf
+mua_vang,91,"Đề xuất, nền kết thúc trước 28 ngày",8.0,inf
+mua_vang,91,"Đề xuất, nền kết thúc trước 42 ngày",8.0,inf
+mua_vang,92,k-means++ (k=20),17.0,inf
+mua_vang,92,k-means++ (k=n/3),29.0,inf
+mua_vang,92,Vi cụm có quên,8.0,inf
+mua_vang,92,Đề xuất (vi cụm + quét),9.0,inf
+mua_vang,92,Quét Kulldorff,11.0,inf
+mua_vang,92,Đếm cục bộ,11.0,inf
+mua_vang,92,"Đếm cục bộ, cửa sổ theo ngày thông báo",11.0,inf
+mua_vang,92,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,92,Quét tại tâm k-means++ (k=n/3),11.0,inf
+mua_vang,92,"Đề xuất, nền kết thúc trước 28 ngày",9.0,inf
+mua_vang,92,"Đề xuất, nền kết thúc trước 42 ngày",9.0,inf
+mua_vang,93,k-means++ (k=20),5.0,inf
+mua_vang,93,k-means++ (k=n/3),5.0,inf
+mua_vang,93,Vi cụm có quên,4.0,inf
+mua_vang,93,Đề xuất (vi cụm + quét),5.0,inf
+mua_vang,93,Quét Kulldorff,5.0,inf
+mua_vang,93,Đếm cục bộ,5.0,inf
+mua_vang,93,"Đếm cục bộ, cửa sổ theo ngày thông báo",5.0,inf
+mua_vang,93,"k-means++ (k=n/3), kỳ vọng cục bộ",5.0,inf
+mua_vang,93,Quét tại tâm k-means++ (k=n/3),5.0,inf
+mua_vang,93,"Đề xuất, nền kết thúc trước 28 ngày",4.0,inf
+mua_vang,93,"Đề xuất, nền kết thúc trước 42 ngày",5.0,inf
+mua_vang,94,k-means++ (k=20),10.0,inf
+mua_vang,94,k-means++ (k=n/3),12.0,inf
+mua_vang,94,Vi cụm có quên,2.0,inf
+mua_vang,94,Đề xuất (vi cụm + quét),6.0,inf
+mua_vang,94,Quét Kulldorff,6.0,inf
+mua_vang,94,Đếm cục bộ,6.0,inf
+mua_vang,94,"Đếm cục bộ, cửa sổ theo ngày thông báo",6.0,inf
+mua_vang,94,"k-means++ (k=n/3), kỳ vọng cục bộ",6.0,inf
+mua_vang,94,Quét tại tâm k-means++ (k=n/3),6.0,inf
+mua_vang,94,"Đề xuất, nền kết thúc trước 28 ngày",6.0,inf
+mua_vang,94,"Đề xuất, nền kết thúc trước 42 ngày",6.0,inf
+mua_vang,95,k-means++ (k=20),8.0,inf
+mua_vang,95,k-means++ (k=n/3),7.0,inf
+mua_vang,95,Vi cụm có quên,5.0,inf
+mua_vang,95,Đề xuất (vi cụm + quét),6.0,inf
+mua_vang,95,Quét Kulldorff,5.0,inf
+mua_vang,95,Đếm cục bộ,5.0,inf
+mua_vang,95,"Đếm cục bộ, cửa sổ theo ngày thông báo",5.0,inf
+mua_vang,95,"k-means++ (k=n/3), kỳ vọng cục bộ",5.0,inf
+mua_vang,95,Quét tại tâm k-means++ (k=n/3),5.0,inf
+mua_vang,95,"Đề xuất, nền kết thúc trước 28 ngày",5.0,inf
+mua_vang,95,"Đề xuất, nền kết thúc trước 42 ngày",5.0,inf
+mua_vang,96,k-means++ (k=20),25.0,inf
+mua_vang,96,k-means++ (k=n/3),24.0,inf
+mua_vang,96,Vi cụm có quên,11.0,inf
+mua_vang,96,Đề xuất (vi cụm + quét),13.0,inf
+mua_vang,96,Quét Kulldorff,15.0,inf
+mua_vang,96,Đếm cục bộ,11.0,inf
+mua_vang,96,"Đếm cục bộ, cửa sổ theo ngày thông báo",11.0,inf
+mua_vang,96,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,96,Quét tại tâm k-means++ (k=n/3),15.0,inf
+mua_vang,96,"Đề xuất, nền kết thúc trước 28 ngày",13.0,inf
+mua_vang,96,"Đề xuất, nền kết thúc trước 42 ngày",13.0,inf
+mua_vang,97,k-means++ (k=20),6.0,inf
+mua_vang,97,k-means++ (k=n/3),12.0,inf
+mua_vang,97,Vi cụm có quên,2.0,inf
+mua_vang,97,Đề xuất (vi cụm + quét),3.0,inf
+mua_vang,97,Quét Kulldorff,3.0,inf
+mua_vang,97,Đếm cục bộ,6.0,inf
+mua_vang,97,"Đếm cục bộ, cửa sổ theo ngày thông báo",6.0,inf
+mua_vang,97,"k-means++ (k=n/3), kỳ vọng cục bộ",4.0,inf
+mua_vang,97,Quét tại tâm k-means++ (k=n/3),3.0,inf
+mua_vang,97,"Đề xuất, nền kết thúc trước 28 ngày",3.0,inf
+mua_vang,97,"Đề xuất, nền kết thúc trước 42 ngày",3.0,inf
+mua_vang,98,k-means++ (k=20),20.0,inf
+mua_vang,98,k-means++ (k=n/3),30.0,inf
+mua_vang,98,Vi cụm có quên,14.0,inf
+mua_vang,98,Đề xuất (vi cụm + quét),16.0,inf
+mua_vang,98,Quét Kulldorff,17.0,inf
+mua_vang,98,Đếm cục bộ,9.0,inf
+mua_vang,98,"Đếm cục bộ, cửa sổ theo ngày thông báo",9.0,inf
+mua_vang,98,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,98,Quét tại tâm k-means++ (k=n/3),17.0,inf
+mua_vang,98,"Đề xuất, nền kết thúc trước 28 ngày",15.0,inf
+mua_vang,98,"Đề xuất, nền kết thúc trước 42 ngày",15.0,inf
+mua_vang,99,k-means++ (k=20),14.0,inf
+mua_vang,99,k-means++ (k=n/3),17.0,inf
+mua_vang,99,Vi cụm có quên,6.0,inf
+mua_vang,99,Đề xuất (vi cụm + quét),6.0,inf
+mua_vang,99,Quét Kulldorff,6.0,inf
+mua_vang,99,Đếm cục bộ,13.0,inf
+mua_vang,99,"Đếm cục bộ, cửa sổ theo ngày thông báo",13.0,inf
+mua_vang,99,"k-means++ (k=n/3), kỳ vọng cục bộ",6.0,inf
+mua_vang,99,Quét tại tâm k-means++ (k=n/3),6.0,inf
+mua_vang,99,"Đề xuất, nền kết thúc trước 28 ngày",6.0,inf
+mua_vang,99,"Đề xuất, nền kết thúc trước 42 ngày",6.0,inf
+mua_vang,100,k-means++ (k=20),inf,inf
+mua_vang,100,k-means++ (k=n/3),20.0,inf
+mua_vang,100,Vi cụm có quên,7.0,inf
+mua_vang,100,Đề xuất (vi cụm + quét),10.0,inf
+mua_vang,100,Quét Kulldorff,14.0,inf
+mua_vang,100,Đếm cục bộ,6.0,inf
+mua_vang,100,"Đếm cục bộ, cửa sổ theo ngày thông báo",6.0,inf
+mua_vang,100,"k-means++ (k=n/3), kỳ vọng cục bộ",21.0,inf
+mua_vang,100,Quét tại tâm k-means++ (k=n/3),14.0,inf
+mua_vang,100,"Đề xuất, nền kết thúc trước 28 ngày",10.0,inf
+mua_vang,100,"Đề xuất, nền kết thúc trước 42 ngày",10.0,inf
+mua_vang,101,k-means++ (k=20),inf,inf
+mua_vang,101,k-means++ (k=n/3),inf,inf
+mua_vang,101,Vi cụm có quên,3.0,inf
+mua_vang,101,Đề xuất (vi cụm + quét),4.0,inf
+mua_vang,101,Quét Kulldorff,5.0,inf
+mua_vang,101,Đếm cục bộ,4.0,inf
+mua_vang,101,"Đếm cục bộ, cửa sổ theo ngày thông báo",4.0,inf
+mua_vang,101,"k-means++ (k=n/3), kỳ vọng cục bộ",5.0,inf
+mua_vang,101,Quét tại tâm k-means++ (k=n/3),5.0,inf
+mua_vang,101,"Đề xuất, nền kết thúc trước 28 ngày",3.0,inf
+mua_vang,101,"Đề xuất, nền kết thúc trước 42 ngày",3.0,inf
+mua_vang,102,k-means++ (k=20),28.0,inf
+mua_vang,102,k-means++ (k=n/3),29.0,inf
+mua_vang,102,Vi cụm có quên,22.0,inf
+mua_vang,102,Đề xuất (vi cụm + quét),12.0,inf
+mua_vang,102,Quét Kulldorff,14.0,inf
+mua_vang,102,Đếm cục bộ,15.0,inf
+mua_vang,102,"Đếm cục bộ, cửa sổ theo ngày thông báo",14.0,inf
+mua_vang,102,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,102,Quét tại tâm k-means++ (k=n/3),16.0,inf
+mua_vang,102,"Đề xuất, nền kết thúc trước 28 ngày",12.0,inf
+mua_vang,102,"Đề xuất, nền kết thúc trước 42 ngày",12.0,inf
+mua_vang,103,k-means++ (k=20),17.0,inf
+mua_vang,103,k-means++ (k=n/3),17.0,inf
+mua_vang,103,Vi cụm có quên,5.0,inf
+mua_vang,103,Đề xuất (vi cụm + quét),5.0,inf
+mua_vang,103,Quét Kulldorff,5.0,inf
+mua_vang,103,Đếm cục bộ,7.0,inf
+mua_vang,103,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_vang,103,"k-means++ (k=n/3), kỳ vọng cục bộ",7.0,inf
+mua_vang,103,Quét tại tâm k-means++ (k=n/3),5.0,inf
+mua_vang,103,"Đề xuất, nền kết thúc trước 28 ngày",5.0,inf
+mua_vang,103,"Đề xuất, nền kết thúc trước 42 ngày",5.0,inf
+mua_vang,104,k-means++ (k=20),40.0,inf
+mua_vang,104,k-means++ (k=n/3),14.0,inf
+mua_vang,104,Vi cụm có quên,14.0,inf
+mua_vang,104,Đề xuất (vi cụm + quét),17.0,inf
+mua_vang,104,Quét Kulldorff,18.0,inf
+mua_vang,104,Đếm cục bộ,5.0,inf
+mua_vang,104,"Đếm cục bộ, cửa sổ theo ngày thông báo",5.0,inf
+mua_vang,104,"k-means++ (k=n/3), kỳ vọng cục bộ",23.0,inf
+mua_vang,104,Quét tại tâm k-means++ (k=n/3),19.0,inf
+mua_vang,104,"Đề xuất, nền kết thúc trước 28 ngày",17.0,inf
+mua_vang,104,"Đề xuất, nền kết thúc trước 42 ngày",17.0,inf
+mua_vang,105,k-means++ (k=20),34.0,inf
+mua_vang,105,k-means++ (k=n/3),6.0,inf
+mua_vang,105,Vi cụm có quên,3.0,inf
+mua_vang,105,Đề xuất (vi cụm + quét),6.0,inf
+mua_vang,105,Quét Kulldorff,6.0,inf
+mua_vang,105,Đếm cục bộ,7.0,inf
+mua_vang,105,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_vang,105,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,105,Quét tại tâm k-means++ (k=n/3),6.0,inf
+mua_vang,105,"Đề xuất, nền kết thúc trước 28 ngày",3.0,inf
+mua_vang,105,"Đề xuất, nền kết thúc trước 42 ngày",3.0,inf
+mua_vang,106,k-means++ (k=20),inf,inf
+mua_vang,106,k-means++ (k=n/3),inf,inf
+mua_vang,106,Vi cụm có quên,5.0,inf
+mua_vang,106,Đề xuất (vi cụm + quét),5.0,inf
+mua_vang,106,Quét Kulldorff,10.0,inf
+mua_vang,106,Đếm cục bộ,11.0,inf
+mua_vang,106,"Đếm cục bộ, cửa sổ theo ngày thông báo",11.0,inf
+mua_vang,106,"k-means++ (k=n/3), kỳ vọng cục bộ",10.0,inf
+mua_vang,106,Quét tại tâm k-means++ (k=n/3),10.0,inf
+mua_vang,106,"Đề xuất, nền kết thúc trước 28 ngày",5.0,inf
+mua_vang,106,"Đề xuất, nền kết thúc trước 42 ngày",5.0,inf
+mua_vang,107,k-means++ (k=20),17.0,inf
+mua_vang,107,k-means++ (k=n/3),17.0,inf
+mua_vang,107,Vi cụm có quên,3.0,inf
+mua_vang,107,Đề xuất (vi cụm + quét),3.0,inf
+mua_vang,107,Quét Kulldorff,5.0,inf
+mua_vang,107,Đếm cục bộ,10.0,inf
+mua_vang,107,"Đếm cục bộ, cửa sổ theo ngày thông báo",10.0,inf
+mua_vang,107,"k-means++ (k=n/3), kỳ vọng cục bộ",5.0,inf
+mua_vang,107,Quét tại tâm k-means++ (k=n/3),5.0,inf
+mua_vang,107,"Đề xuất, nền kết thúc trước 28 ngày",3.0,inf
+mua_vang,107,"Đề xuất, nền kết thúc trước 42 ngày",3.0,inf
+mua_vang,108,k-means++ (k=20),5.0,inf
+mua_vang,108,k-means++ (k=n/3),6.0,inf
+mua_vang,108,Vi cụm có quên,5.0,inf
+mua_vang,108,Đề xuất (vi cụm + quét),5.0,inf
+mua_vang,108,Quét Kulldorff,5.0,inf
+mua_vang,108,Đếm cục bộ,6.0,inf
+mua_vang,108,"Đếm cục bộ, cửa sổ theo ngày thông báo",6.0,inf
+mua_vang,108,"k-means++ (k=n/3), kỳ vọng cục bộ",5.0,inf
+mua_vang,108,Quét tại tâm k-means++ (k=n/3),5.0,inf
+mua_vang,108,"Đề xuất, nền kết thúc trước 28 ngày",5.0,inf
+mua_vang,108,"Đề xuất, nền kết thúc trước 42 ngày",5.0,inf
+mua_vang,109,k-means++ (k=20),31.0,inf
+mua_vang,109,k-means++ (k=n/3),15.0,inf
+mua_vang,109,Vi cụm có quên,2.0,inf
+mua_vang,109,Đề xuất (vi cụm + quét),2.0,inf
+mua_vang,109,Quét Kulldorff,2.0,inf
+mua_vang,109,Đếm cục bộ,3.0,inf
+mua_vang,109,"Đếm cục bộ, cửa sổ theo ngày thông báo",3.0,inf
+mua_vang,109,"k-means++ (k=n/3), kỳ vọng cục bộ",3.0,inf
+mua_vang,109,Quét tại tâm k-means++ (k=n/3),2.0,inf
+mua_vang,109,"Đề xuất, nền kết thúc trước 28 ngày",2.0,inf
+mua_vang,109,"Đề xuất, nền kết thúc trước 42 ngày",2.0,inf
+mua_vang,110,k-means++ (k=20),inf,inf
+mua_vang,110,k-means++ (k=n/3),inf,inf
+mua_vang,110,Vi cụm có quên,3.0,inf
+mua_vang,110,Đề xuất (vi cụm + quét),4.0,inf
+mua_vang,110,Quét Kulldorff,7.0,inf
+mua_vang,110,Đếm cục bộ,7.0,inf
+mua_vang,110,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_vang,110,"k-means++ (k=n/3), kỳ vọng cục bộ",7.0,inf
+mua_vang,110,Quét tại tâm k-means++ (k=n/3),7.0,inf
+mua_vang,110,"Đề xuất, nền kết thúc trước 28 ngày",4.0,inf
+mua_vang,110,"Đề xuất, nền kết thúc trước 42 ngày",3.0,inf
+mua_vang,111,k-means++ (k=20),9.0,inf
+mua_vang,111,k-means++ (k=n/3),14.0,inf
+mua_vang,111,Vi cụm có quên,4.0,inf
+mua_vang,111,Đề xuất (vi cụm + quét),6.0,inf
+mua_vang,111,Quét Kulldorff,6.0,inf
+mua_vang,111,Đếm cục bộ,7.0,inf
+mua_vang,111,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_vang,111,"k-means++ (k=n/3), kỳ vọng cục bộ",9.0,inf
+mua_vang,111,Quét tại tâm k-means++ (k=n/3),9.0,inf
+mua_vang,111,"Đề xuất, nền kết thúc trước 28 ngày",6.0,inf
+mua_vang,111,"Đề xuất, nền kết thúc trước 42 ngày",6.0,inf
+mua_vang,112,k-means++ (k=20),21.0,inf
+mua_vang,112,k-means++ (k=n/3),15.0,inf
+mua_vang,112,Vi cụm có quên,2.0,inf
+mua_vang,112,Đề xuất (vi cụm + quét),2.0,inf
+mua_vang,112,Quét Kulldorff,2.0,inf
+mua_vang,112,Đếm cục bộ,8.0,inf
+mua_vang,112,"Đếm cục bộ, cửa sổ theo ngày thông báo",8.0,inf
+mua_vang,112,"k-means++ (k=n/3), kỳ vọng cục bộ",36.0,inf
+mua_vang,112,Quét tại tâm k-means++ (k=n/3),4.0,inf
+mua_vang,112,"Đề xuất, nền kết thúc trước 28 ngày",2.0,inf
+mua_vang,112,"Đề xuất, nền kết thúc trước 42 ngày",2.0,inf
+mua_vang,113,k-means++ (k=20),8.0,inf
+mua_vang,113,k-means++ (k=n/3),7.0,inf
+mua_vang,113,Vi cụm có quên,3.0,inf
+mua_vang,113,Đề xuất (vi cụm + quét),4.0,inf
+mua_vang,113,Quét Kulldorff,7.0,inf
+mua_vang,113,Đếm cục bộ,7.0,inf
+mua_vang,113,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_vang,113,"k-means++ (k=n/3), kỳ vọng cục bộ",29.0,inf
+mua_vang,113,Quét tại tâm k-means++ (k=n/3),8.0,inf
+mua_vang,113,"Đề xuất, nền kết thúc trước 28 ngày",3.0,inf
+mua_vang,113,"Đề xuất, nền kết thúc trước 42 ngày",3.0,inf
+mua_vang,114,k-means++ (k=20),13.0,inf
+mua_vang,114,k-means++ (k=n/3),13.0,inf
+mua_vang,114,Vi cụm có quên,7.0,inf
+mua_vang,114,Đề xuất (vi cụm + quét),7.0,inf
+mua_vang,114,Quét Kulldorff,8.0,inf
+mua_vang,114,Đếm cục bộ,13.0,inf
+mua_vang,114,"Đếm cục bộ, cửa sổ theo ngày thông báo",13.0,inf
+mua_vang,114,"k-means++ (k=n/3), kỳ vọng cục bộ",9.0,inf
+mua_vang,114,Quét tại tâm k-means++ (k=n/3),8.0,inf
+mua_vang,114,"Đề xuất, nền kết thúc trước 28 ngày",7.0,inf
+mua_vang,114,"Đề xuất, nền kết thúc trước 42 ngày",7.0,inf
+mua_vang,115,k-means++ (k=20),23.0,inf
+mua_vang,115,k-means++ (k=n/3),34.0,inf
+mua_vang,115,Vi cụm có quên,11.0,inf
+mua_vang,115,Đề xuất (vi cụm + quét),14.0,inf
+mua_vang,115,Quét Kulldorff,15.0,inf
+mua_vang,115,Đếm cục bộ,9.0,inf
+mua_vang,115,"Đếm cục bộ, cửa sổ theo ngày thông báo",9.0,inf
+mua_vang,115,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,115,Quét tại tâm k-means++ (k=n/3),15.0,inf
+mua_vang,115,"Đề xuất, nền kết thúc trước 28 ngày",13.0,inf
+mua_vang,115,"Đề xuất, nền kết thúc trước 42 ngày",13.0,inf
+mua_vang,116,k-means++ (k=20),27.0,inf
+mua_vang,116,k-means++ (k=n/3),21.0,inf
+mua_vang,116,Vi cụm có quên,3.0,inf
+mua_vang,116,Đề xuất (vi cụm + quét),3.0,inf
+mua_vang,116,Quét Kulldorff,5.0,inf
+mua_vang,116,Đếm cục bộ,3.0,inf
+mua_vang,116,"Đếm cục bộ, cửa sổ theo ngày thông báo",3.0,inf
+mua_vang,116,"k-means++ (k=n/3), kỳ vọng cục bộ",26.0,inf
+mua_vang,116,Quét tại tâm k-means++ (k=n/3),5.0,inf
+mua_vang,116,"Đề xuất, nền kết thúc trước 28 ngày",3.0,inf
+mua_vang,116,"Đề xuất, nền kết thúc trước 42 ngày",3.0,inf
+mua_vang,117,k-means++ (k=20),5.0,inf
+mua_vang,117,k-means++ (k=n/3),5.0,inf
+mua_vang,117,Vi cụm có quên,4.0,inf
+mua_vang,117,Đề xuất (vi cụm + quét),4.0,inf
+mua_vang,117,Quét Kulldorff,5.0,inf
+mua_vang,117,Đếm cục bộ,6.0,inf
+mua_vang,117,"Đếm cục bộ, cửa sổ theo ngày thông báo",6.0,inf
+mua_vang,117,"k-means++ (k=n/3), kỳ vọng cục bộ",5.0,inf
+mua_vang,117,Quét tại tâm k-means++ (k=n/3),5.0,inf
+mua_vang,117,"Đề xuất, nền kết thúc trước 28 ngày",4.0,inf
+mua_vang,117,"Đề xuất, nền kết thúc trước 42 ngày",4.0,inf
+mua_vang,118,k-means++ (k=20),inf,inf
+mua_vang,118,k-means++ (k=n/3),13.0,inf
+mua_vang,118,Vi cụm có quên,6.0,inf
+mua_vang,118,Đề xuất (vi cụm + quét),7.0,inf
+mua_vang,118,Quét Kulldorff,8.0,inf
+mua_vang,118,Đếm cục bộ,8.0,inf
+mua_vang,118,"Đếm cục bộ, cửa sổ theo ngày thông báo",8.0,inf
+mua_vang,118,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,118,Quét tại tâm k-means++ (k=n/3),8.0,inf
+mua_vang,118,"Đề xuất, nền kết thúc trước 28 ngày",6.0,inf
+mua_vang,118,"Đề xuất, nền kết thúc trước 42 ngày",6.0,inf
+mua_vang,119,k-means++ (k=20),7.0,inf
+mua_vang,119,k-means++ (k=n/3),7.0,inf
+mua_vang,119,Vi cụm có quên,4.0,inf
+mua_vang,119,Đề xuất (vi cụm + quét),5.0,inf
+mua_vang,119,Quét Kulldorff,5.0,inf
+mua_vang,119,Đếm cục bộ,5.0,inf
+mua_vang,119,"Đếm cục bộ, cửa sổ theo ngày thông báo",5.0,inf
+mua_vang,119,"k-means++ (k=n/3), kỳ vọng cục bộ",5.0,inf
+mua_vang,119,Quét tại tâm k-means++ (k=n/3),5.0,inf
+mua_vang,119,"Đề xuất, nền kết thúc trước 28 ngày",4.0,inf
+mua_vang,119,"Đề xuất, nền kết thúc trước 42 ngày",4.0,inf
+mua_vang,120,k-means++ (k=20),inf,inf
+mua_vang,120,k-means++ (k=n/3),16.0,inf
+mua_vang,120,Vi cụm có quên,12.0,inf
+mua_vang,120,Đề xuất (vi cụm + quét),17.0,inf
+mua_vang,120,Quét Kulldorff,21.0,inf
+mua_vang,120,Đếm cục bộ,7.0,inf
+mua_vang,120,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_vang,120,"k-means++ (k=n/3), kỳ vọng cục bộ",22.0,inf
+mua_vang,120,Quét tại tâm k-means++ (k=n/3),21.0,inf
+mua_vang,120,"Đề xuất, nền kết thúc trước 28 ngày",17.0,inf
+mua_vang,120,"Đề xuất, nền kết thúc trước 42 ngày",17.0,inf
+mua_vang,121,k-means++ (k=20),12.0,inf
+mua_vang,121,k-means++ (k=n/3),11.0,inf
+mua_vang,121,Vi cụm có quên,6.0,inf
+mua_vang,121,Đề xuất (vi cụm + quét),5.0,inf
+mua_vang,121,Quét Kulldorff,6.0,inf
+mua_vang,121,Đếm cục bộ,7.0,inf
+mua_vang,121,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_vang,121,"k-means++ (k=n/3), kỳ vọng cục bộ",13.0,inf
+mua_vang,121,Quét tại tâm k-means++ (k=n/3),6.0,inf
+mua_vang,121,"Đề xuất, nền kết thúc trước 28 ngày",5.0,inf
+mua_vang,121,"Đề xuất, nền kết thúc trước 42 ngày",5.0,inf
+mua_vang,122,k-means++ (k=20),28.0,inf
+mua_vang,122,k-means++ (k=n/3),23.0,inf
+mua_vang,122,Vi cụm có quên,13.0,inf
+mua_vang,122,Đề xuất (vi cụm + quét),15.0,inf
+mua_vang,122,Quét Kulldorff,16.0,inf
+mua_vang,122,Đếm cục bộ,11.0,inf
+mua_vang,122,"Đếm cục bộ, cửa sổ theo ngày thông báo",11.0,inf
+mua_vang,122,"k-means++ (k=n/3), kỳ vọng cục bộ",29.0,inf
+mua_vang,122,Quét tại tâm k-means++ (k=n/3),16.0,inf
+mua_vang,122,"Đề xuất, nền kết thúc trước 28 ngày",14.0,inf
+mua_vang,122,"Đề xuất, nền kết thúc trước 42 ngày",14.0,inf
+mua_vang,123,k-means++ (k=20),1.0,inf
+mua_vang,123,k-means++ (k=n/3),2.0,inf
+mua_vang,123,Vi cụm có quên,0.0,inf
+mua_vang,123,Đề xuất (vi cụm + quét),1.0,inf
+mua_vang,123,Quét Kulldorff,1.0,inf
+mua_vang,123,Đếm cục bộ,4.0,inf
+mua_vang,123,"Đếm cục bộ, cửa sổ theo ngày thông báo",4.0,inf
+mua_vang,123,"k-means++ (k=n/3), kỳ vọng cục bộ",1.0,inf
+mua_vang,123,Quét tại tâm k-means++ (k=n/3),1.0,inf
+mua_vang,123,"Đề xuất, nền kết thúc trước 28 ngày",1.0,inf
+mua_vang,123,"Đề xuất, nền kết thúc trước 42 ngày",0.0,inf
+mua_vang,124,k-means++ (k=20),16.0,inf
+mua_vang,124,k-means++ (k=n/3),23.0,inf
+mua_vang,124,Vi cụm có quên,11.0,inf
+mua_vang,124,Đề xuất (vi cụm + quét),14.0,inf
+mua_vang,124,Quét Kulldorff,16.0,inf
+mua_vang,124,Đếm cục bộ,4.0,inf
+mua_vang,124,"Đếm cục bộ, cửa sổ theo ngày thông báo",4.0,inf
+mua_vang,124,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,124,Quét tại tâm k-means++ (k=n/3),16.0,inf
+mua_vang,124,"Đề xuất, nền kết thúc trước 28 ngày",12.0,inf
+mua_vang,124,"Đề xuất, nền kết thúc trước 42 ngày",12.0,inf
+mua_vang,125,k-means++ (k=20),7.0,inf
+mua_vang,125,k-means++ (k=n/3),8.0,inf
+mua_vang,125,Vi cụm có quên,7.0,inf
+mua_vang,125,Đề xuất (vi cụm + quét),8.0,inf
+mua_vang,125,Quét Kulldorff,7.0,inf
+mua_vang,125,Đếm cục bộ,8.0,inf
+mua_vang,125,"Đếm cục bộ, cửa sổ theo ngày thông báo",8.0,inf
+mua_vang,125,"k-means++ (k=n/3), kỳ vọng cục bộ",8.0,inf
+mua_vang,125,Quét tại tâm k-means++ (k=n/3),7.0,inf
+mua_vang,125,"Đề xuất, nền kết thúc trước 28 ngày",7.0,inf
+mua_vang,125,"Đề xuất, nền kết thúc trước 42 ngày",7.0,inf
+mua_vang,126,k-means++ (k=20),20.0,inf
+mua_vang,126,k-means++ (k=n/3),16.0,inf
+mua_vang,126,Vi cụm có quên,13.0,inf
+mua_vang,126,Đề xuất (vi cụm + quét),16.0,inf
+mua_vang,126,Quét Kulldorff,18.0,inf
+mua_vang,126,Đếm cục bộ,8.0,inf
+mua_vang,126,"Đếm cục bộ, cửa sổ theo ngày thông báo",8.0,inf
+mua_vang,126,"k-means++ (k=n/3), kỳ vọng cục bộ",25.0,inf
+mua_vang,126,Quét tại tâm k-means++ (k=n/3),18.0,inf
+mua_vang,126,"Đề xuất, nền kết thúc trước 28 ngày",15.0,inf
+mua_vang,126,"Đề xuất, nền kết thúc trước 42 ngày",15.0,inf
+mua_vang,127,k-means++ (k=20),13.0,inf
+mua_vang,127,k-means++ (k=n/3),13.0,inf
+mua_vang,127,Vi cụm có quên,2.0,inf
+mua_vang,127,Đề xuất (vi cụm + quét),2.0,inf
+mua_vang,127,Quét Kulldorff,2.0,inf
+mua_vang,127,Đếm cục bộ,7.0,inf
+mua_vang,127,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_vang,127,"k-means++ (k=n/3), kỳ vọng cục bộ",8.0,inf
+mua_vang,127,Quét tại tâm k-means++ (k=n/3),2.0,inf
+mua_vang,127,"Đề xuất, nền kết thúc trước 28 ngày",2.0,inf
+mua_vang,127,"Đề xuất, nền kết thúc trước 42 ngày",2.0,inf
+mua_vang,128,k-means++ (k=20),31.0,inf
+mua_vang,128,k-means++ (k=n/3),29.0,inf
+mua_vang,128,Vi cụm có quên,7.0,inf
+mua_vang,128,Đề xuất (vi cụm + quét),13.0,inf
+mua_vang,128,Quét Kulldorff,15.0,inf
+mua_vang,128,Đếm cục bộ,7.0,inf
+mua_vang,128,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_vang,128,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,128,Quét tại tâm k-means++ (k=n/3),15.0,inf
+mua_vang,128,"Đề xuất, nền kết thúc trước 28 ngày",13.0,inf
+mua_vang,128,"Đề xuất, nền kết thúc trước 42 ngày",13.0,inf
+mua_vang,129,k-means++ (k=20),4.0,inf
+mua_vang,129,k-means++ (k=n/3),11.0,inf
+mua_vang,129,Vi cụm có quên,0.0,inf
+mua_vang,129,Đề xuất (vi cụm + quét),3.0,inf
+mua_vang,129,Quét Kulldorff,3.0,inf
+mua_vang,129,Đếm cục bộ,10.0,inf
+mua_vang,129,"Đếm cục bộ, cửa sổ theo ngày thông báo",10.0,inf
+mua_vang,129,"k-means++ (k=n/3), kỳ vọng cục bộ",4.0,inf
+mua_vang,129,Quét tại tâm k-means++ (k=n/3),3.0,inf
+mua_vang,129,"Đề xuất, nền kết thúc trước 28 ngày",3.0,inf
+mua_vang,129,"Đề xuất, nền kết thúc trước 42 ngày",3.0,inf
+mua_vang,130,k-means++ (k=20),27.0,inf
+mua_vang,130,k-means++ (k=n/3),23.0,inf
+mua_vang,130,Vi cụm có quên,14.0,inf
+mua_vang,130,Đề xuất (vi cụm + quét),16.0,inf
+mua_vang,130,Quét Kulldorff,19.0,inf
+mua_vang,130,Đếm cục bộ,7.0,inf
+mua_vang,130,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_vang,130,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,130,Quét tại tâm k-means++ (k=n/3),19.0,inf
+mua_vang,130,"Đề xuất, nền kết thúc trước 28 ngày",15.0,inf
+mua_vang,130,"Đề xuất, nền kết thúc trước 42 ngày",15.0,inf
+mua_vang,131,k-means++ (k=20),14.0,inf
+mua_vang,131,k-means++ (k=n/3),8.0,inf
+mua_vang,131,Vi cụm có quên,4.0,inf
+mua_vang,131,Đề xuất (vi cụm + quét),4.0,inf
+mua_vang,131,Quét Kulldorff,4.0,inf
+mua_vang,131,Đếm cục bộ,5.0,inf
+mua_vang,131,"Đếm cục bộ, cửa sổ theo ngày thông báo",5.0,inf
+mua_vang,131,"k-means++ (k=n/3), kỳ vọng cục bộ",5.0,inf
+mua_vang,131,Quét tại tâm k-means++ (k=n/3),8.0,inf
+mua_vang,131,"Đề xuất, nền kết thúc trước 28 ngày",4.0,inf
+mua_vang,131,"Đề xuất, nền kết thúc trước 42 ngày",4.0,inf
+mua_vang,132,k-means++ (k=20),10.0,inf
+mua_vang,132,k-means++ (k=n/3),29.0,inf
+mua_vang,132,Vi cụm có quên,8.0,inf
+mua_vang,132,Đề xuất (vi cụm + quét),12.0,inf
+mua_vang,132,Quét Kulldorff,14.0,inf
+mua_vang,132,Đếm cục bộ,4.0,inf
+mua_vang,132,"Đếm cục bộ, cửa sổ theo ngày thông báo",4.0,inf
+mua_vang,132,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,132,Quét tại tâm k-means++ (k=n/3),14.0,inf
+mua_vang,132,"Đề xuất, nền kết thúc trước 28 ngày",10.0,inf
+mua_vang,132,"Đề xuất, nền kết thúc trước 42 ngày",10.0,inf
+mua_vang,133,k-means++ (k=20),inf,inf
+mua_vang,133,k-means++ (k=n/3),inf,inf
+mua_vang,133,Vi cụm có quên,0.0,inf
+mua_vang,133,Đề xuất (vi cụm + quét),4.0,inf
+mua_vang,133,Quét Kulldorff,4.0,inf
+mua_vang,133,Đếm cục bộ,6.0,inf
+mua_vang,133,"Đếm cục bộ, cửa sổ theo ngày thông báo",6.0,inf
+mua_vang,133,"k-means++ (k=n/3), kỳ vọng cục bộ",4.0,inf
+mua_vang,133,Quét tại tâm k-means++ (k=n/3),4.0,inf
+mua_vang,133,"Đề xuất, nền kết thúc trước 28 ngày",4.0,inf
+mua_vang,133,"Đề xuất, nền kết thúc trước 42 ngày",4.0,inf
+mua_vang,134,k-means++ (k=20),inf,inf
+mua_vang,134,k-means++ (k=n/3),inf,inf
+mua_vang,134,Vi cụm có quên,9.0,inf
+mua_vang,134,Đề xuất (vi cụm + quét),13.0,inf
+mua_vang,134,Quét Kulldorff,15.0,inf
+mua_vang,134,Đếm cục bộ,5.0,inf
+mua_vang,134,"Đếm cục bộ, cửa sổ theo ngày thông báo",5.0,inf
+mua_vang,134,"k-means++ (k=n/3), kỳ vọng cục bộ",15.0,inf
+mua_vang,134,Quét tại tâm k-means++ (k=n/3),15.0,inf
+mua_vang,134,"Đề xuất, nền kết thúc trước 28 ngày",13.0,inf
+mua_vang,134,"Đề xuất, nền kết thúc trước 42 ngày",13.0,inf
+mua_vang,135,k-means++ (k=20),8.0,inf
+mua_vang,135,k-means++ (k=n/3),12.0,inf
+mua_vang,135,Vi cụm có quên,6.0,inf
+mua_vang,135,Đề xuất (vi cụm + quét),7.0,inf
+mua_vang,135,Quét Kulldorff,7.0,inf
+mua_vang,135,Đếm cục bộ,10.0,inf
+mua_vang,135,"Đếm cục bộ, cửa sổ theo ngày thông báo",10.0,inf
+mua_vang,135,"k-means++ (k=n/3), kỳ vọng cục bộ",6.0,inf
+mua_vang,135,Quét tại tâm k-means++ (k=n/3),6.0,inf
+mua_vang,135,"Đề xuất, nền kết thúc trước 28 ngày",7.0,inf
+mua_vang,135,"Đề xuất, nền kết thúc trước 42 ngày",7.0,inf
+mua_vang,136,k-means++ (k=20),7.0,inf
+mua_vang,136,k-means++ (k=n/3),7.0,inf
+mua_vang,136,Vi cụm có quên,3.0,inf
+mua_vang,136,Đề xuất (vi cụm + quét),3.0,inf
+mua_vang,136,Quét Kulldorff,4.0,inf
+mua_vang,136,Đếm cục bộ,9.0,inf
+mua_vang,136,"Đếm cục bộ, cửa sổ theo ngày thông báo",9.0,inf
+mua_vang,136,"k-means++ (k=n/3), kỳ vọng cục bộ",4.0,inf
+mua_vang,136,Quét tại tâm k-means++ (k=n/3),4.0,inf
+mua_vang,136,"Đề xuất, nền kết thúc trước 28 ngày",3.0,inf
+mua_vang,136,"Đề xuất, nền kết thúc trước 42 ngày",3.0,inf
+mua_vang,137,k-means++ (k=20),7.0,inf
+mua_vang,137,k-means++ (k=n/3),7.0,inf
+mua_vang,137,Vi cụm có quên,4.0,inf
+mua_vang,137,Đề xuất (vi cụm + quét),4.0,inf
+mua_vang,137,Quét Kulldorff,7.0,inf
+mua_vang,137,Đếm cục bộ,10.0,inf
+mua_vang,137,"Đếm cục bộ, cửa sổ theo ngày thông báo",10.0,inf
+mua_vang,137,"k-means++ (k=n/3), kỳ vọng cục bộ",7.0,inf
+mua_vang,137,Quét tại tâm k-means++ (k=n/3),7.0,inf
+mua_vang,137,"Đề xuất, nền kết thúc trước 28 ngày",4.0,inf
+mua_vang,137,"Đề xuất, nền kết thúc trước 42 ngày",4.0,inf
+mua_vang,138,k-means++ (k=20),inf,inf
+mua_vang,138,k-means++ (k=n/3),inf,inf
+mua_vang,138,Vi cụm có quên,8.0,inf
+mua_vang,138,Đề xuất (vi cụm + quét),10.0,inf
+mua_vang,138,Quét Kulldorff,11.0,inf
+mua_vang,138,Đếm cục bộ,5.0,inf
+mua_vang,138,"Đếm cục bộ, cửa sổ theo ngày thông báo",5.0,inf
+mua_vang,138,"k-means++ (k=n/3), kỳ vọng cục bộ",12.0,inf
+mua_vang,138,Quét tại tâm k-means++ (k=n/3),11.0,inf
+mua_vang,138,"Đề xuất, nền kết thúc trước 28 ngày",9.0,inf
+mua_vang,138,"Đề xuất, nền kết thúc trước 42 ngày",9.0,inf
+mua_vang,139,k-means++ (k=20),14.0,inf
+mua_vang,139,k-means++ (k=n/3),9.0,inf
+mua_vang,139,Vi cụm có quên,11.0,inf
+mua_vang,139,Đề xuất (vi cụm + quét),14.0,inf
+mua_vang,139,Quét Kulldorff,2.0,2.0
+mua_vang,139,Đếm cục bộ,10.0,inf
+mua_vang,139,"Đếm cục bộ, cửa sổ theo ngày thông báo",10.0,inf
+mua_vang,139,"k-means++ (k=n/3), kỳ vọng cục bộ",11.0,inf
+mua_vang,139,Quét tại tâm k-means++ (k=n/3),2.0,2.0
+mua_vang,139,"Đề xuất, nền kết thúc trước 28 ngày",2.0,2.0
+mua_vang,139,"Đề xuất, nền kết thúc trước 42 ngày",13.0,inf
+mua_vang,140,k-means++ (k=20),25.0,inf
+mua_vang,140,k-means++ (k=n/3),29.0,inf
+mua_vang,140,Vi cụm có quên,13.0,inf
+mua_vang,140,Đề xuất (vi cụm + quét),14.0,inf
+mua_vang,140,Quét Kulldorff,15.0,inf
+mua_vang,140,Đếm cục bộ,8.0,inf
+mua_vang,140,"Đếm cục bộ, cửa sổ theo ngày thông báo",8.0,inf
+mua_vang,140,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,140,Quét tại tâm k-means++ (k=n/3),18.0,inf
+mua_vang,140,"Đề xuất, nền kết thúc trước 28 ngày",14.0,inf
+mua_vang,140,"Đề xuất, nền kết thúc trước 42 ngày",14.0,inf
+mua_vang,141,k-means++ (k=20),29.0,inf
+mua_vang,141,k-means++ (k=n/3),29.0,inf
+mua_vang,141,Vi cụm có quên,3.0,inf
+mua_vang,141,Đề xuất (vi cụm + quét),4.0,inf
+mua_vang,141,Quét Kulldorff,4.0,inf
+mua_vang,141,Đếm cục bộ,6.0,inf
+mua_vang,141,"Đếm cục bộ, cửa sổ theo ngày thông báo",6.0,inf
+mua_vang,141,"k-means++ (k=n/3), kỳ vọng cục bộ",4.0,inf
+mua_vang,141,Quét tại tâm k-means++ (k=n/3),4.0,inf
+mua_vang,141,"Đề xuất, nền kết thúc trước 28 ngày",4.0,inf
+mua_vang,141,"Đề xuất, nền kết thúc trước 42 ngày",4.0,inf
+mua_vang,142,k-means++ (k=20),8.0,inf
+mua_vang,142,k-means++ (k=n/3),8.0,inf
+mua_vang,142,Vi cụm có quên,4.0,inf
+mua_vang,142,Đề xuất (vi cụm + quét),5.0,inf
+mua_vang,142,Quét Kulldorff,4.0,inf
+mua_vang,142,Đếm cục bộ,8.0,inf
+mua_vang,142,"Đếm cục bộ, cửa sổ theo ngày thông báo",8.0,inf
+mua_vang,142,"k-means++ (k=n/3), kỳ vọng cục bộ",4.0,inf
+mua_vang,142,Quét tại tâm k-means++ (k=n/3),4.0,inf
+mua_vang,142,"Đề xuất, nền kết thúc trước 28 ngày",4.0,inf
+mua_vang,142,"Đề xuất, nền kết thúc trước 42 ngày",4.0,inf
+mua_vang,143,k-means++ (k=20),7.0,inf
+mua_vang,143,k-means++ (k=n/3),11.0,inf
+mua_vang,143,Vi cụm có quên,7.0,inf
+mua_vang,143,Đề xuất (vi cụm + quét),7.0,inf
+mua_vang,143,Quét Kulldorff,5.0,inf
+mua_vang,143,Đếm cục bộ,7.0,inf
+mua_vang,143,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_vang,143,"k-means++ (k=n/3), kỳ vọng cục bộ",7.0,inf
+mua_vang,143,Quét tại tâm k-means++ (k=n/3),7.0,inf
+mua_vang,143,"Đề xuất, nền kết thúc trước 28 ngày",7.0,inf
+mua_vang,143,"Đề xuất, nền kết thúc trước 42 ngày",7.0,inf
+mua_vang,144,k-means++ (k=20),26.0,inf
+mua_vang,144,k-means++ (k=n/3),24.0,inf
+mua_vang,144,Vi cụm có quên,6.0,inf
+mua_vang,144,Đề xuất (vi cụm + quét),12.0,inf
+mua_vang,144,Quét Kulldorff,14.0,inf
+mua_vang,144,Đếm cục bộ,6.0,inf
+mua_vang,144,"Đếm cục bộ, cửa sổ theo ngày thông báo",6.0,inf
+mua_vang,144,"k-means++ (k=n/3), kỳ vọng cục bộ",15.0,inf
+mua_vang,144,Quét tại tâm k-means++ (k=n/3),14.0,inf
+mua_vang,144,"Đề xuất, nền kết thúc trước 28 ngày",7.0,inf
+mua_vang,144,"Đề xuất, nền kết thúc trước 42 ngày",7.0,inf
+mua_vang,145,k-means++ (k=20),14.0,inf
+mua_vang,145,k-means++ (k=n/3),12.0,inf
+mua_vang,145,Vi cụm có quên,1.0,inf
+mua_vang,145,Đề xuất (vi cụm + quét),4.0,inf
+mua_vang,145,Quét Kulldorff,4.0,inf
+mua_vang,145,Đếm cục bộ,12.0,inf
+mua_vang,145,"Đếm cục bộ, cửa sổ theo ngày thông báo",12.0,inf
+mua_vang,145,"k-means++ (k=n/3), kỳ vọng cục bộ",4.0,inf
+mua_vang,145,Quét tại tâm k-means++ (k=n/3),4.0,inf
+mua_vang,145,"Đề xuất, nền kết thúc trước 28 ngày",4.0,inf
+mua_vang,145,"Đề xuất, nền kết thúc trước 42 ngày",4.0,inf
+mua_vang,146,k-means++ (k=20),31.0,inf
+mua_vang,146,k-means++ (k=n/3),20.0,inf
+mua_vang,146,Vi cụm có quên,12.0,inf
+mua_vang,146,Đề xuất (vi cụm + quét),15.0,inf
+mua_vang,146,Quét Kulldorff,16.0,inf
+mua_vang,146,Đếm cục bộ,11.0,inf
+mua_vang,146,"Đếm cục bộ, cửa sổ theo ngày thông báo",11.0,inf
+mua_vang,146,"k-means++ (k=n/3), kỳ vọng cục bộ",inf,inf
+mua_vang,146,Quét tại tâm k-means++ (k=n/3),16.0,inf
+mua_vang,146,"Đề xuất, nền kết thúc trước 28 ngày",12.0,inf
+mua_vang,146,"Đề xuất, nền kết thúc trước 42 ngày",13.0,inf
+mua_vang,147,k-means++ (k=20),2.0,inf
+mua_vang,147,k-means++ (k=n/3),8.0,inf
+mua_vang,147,Vi cụm có quên,0.0,inf
+mua_vang,147,Đề xuất (vi cụm + quét),2.0,inf
+mua_vang,147,Quét Kulldorff,2.0,inf
+mua_vang,147,Đếm cục bộ,8.0,inf
+mua_vang,147,"Đếm cục bộ, cửa sổ theo ngày thông báo",8.0,inf
+mua_vang,147,"k-means++ (k=n/3), kỳ vọng cục bộ",2.0,inf
+mua_vang,147,Quét tại tâm k-means++ (k=n/3),2.0,inf
+mua_vang,147,"Đề xuất, nền kết thúc trước 28 ngày",0.0,inf
+mua_vang,147,"Đề xuất, nền kết thúc trước 42 ngày",0.0,inf
+mua_vang,148,k-means++ (k=20),10.0,inf
+mua_vang,148,k-means++ (k=n/3),9.0,inf
+mua_vang,148,Vi cụm có quên,7.0,inf
+mua_vang,148,Đề xuất (vi cụm + quét),7.0,inf
+mua_vang,148,Quét Kulldorff,7.0,inf
+mua_vang,148,Đếm cục bộ,12.0,inf
+mua_vang,148,"Đếm cục bộ, cửa sổ theo ngày thông báo",12.0,inf
+mua_vang,148,"k-means++ (k=n/3), kỳ vọng cục bộ",7.0,inf
+mua_vang,148,Quét tại tâm k-means++ (k=n/3),7.0,inf
+mua_vang,148,"Đề xuất, nền kết thúc trước 28 ngày",7.0,inf
+mua_vang,148,"Đề xuất, nền kết thúc trước 42 ngày",7.0,inf
+mua_vang,149,k-means++ (k=20),6.0,inf
+mua_vang,149,k-means++ (k=n/3),6.0,inf
+mua_vang,149,Vi cụm có quên,4.0,inf
+mua_vang,149,Đề xuất (vi cụm + quét),6.0,inf
+mua_vang,149,Quét Kulldorff,6.0,inf
+mua_vang,149,Đếm cục bộ,6.0,inf
+mua_vang,149,"Đếm cục bộ, cửa sổ theo ngày thông báo",6.0,inf
+mua_vang,149,"k-means++ (k=n/3), kỳ vọng cục bộ",10.0,inf
+mua_vang,149,Quét tại tâm k-means++ (k=n/3),6.0,inf
+mua_vang,149,"Đề xuất, nền kết thúc trước 28 ngày",4.0,inf
+mua_vang,149,"Đề xuất, nền kết thúc trước 42 ngày",4.0,inf
+mua_dich,0,"Đếm cục bộ, cửa sổ theo ngày thông báo",0.0,0.0
+mua_dich,0,"Đề xuất, nền kết thúc trước 28 ngày",0.0,0.0
+mua_dich,0,"Đề xuất, nền kết thúc trước 42 ngày",0.0,0.0
+mua_dich,1,"Đếm cục bộ, cửa sổ theo ngày thông báo",9.0,inf
+mua_dich,1,"Đề xuất, nền kết thúc trước 28 ngày",9.0,inf
+mua_dich,1,"Đề xuất, nền kết thúc trước 42 ngày",9.0,inf
+mua_dich,2,"Đếm cục bộ, cửa sổ theo ngày thông báo",11.0,11.0
+mua_dich,2,"Đề xuất, nền kết thúc trước 28 ngày",11.0,16.0
+mua_dich,2,"Đề xuất, nền kết thúc trước 42 ngày",14.0,22.0
+mua_dich,3,"Đếm cục bộ, cửa sổ theo ngày thông báo",0.0,0.0
+mua_dich,3,"Đề xuất, nền kết thúc trước 28 ngày",0.0,0.0
+mua_dich,3,"Đề xuất, nền kết thúc trước 42 ngày",0.0,0.0
+mua_dich,4,"Đếm cục bộ, cửa sổ theo ngày thông báo",6.0,inf
+mua_dich,4,"Đề xuất, nền kết thúc trước 28 ngày",6.0,inf
+mua_dich,4,"Đề xuất, nền kết thúc trước 42 ngày",7.0,inf
+mua_dich,5,"Đếm cục bộ, cửa sổ theo ngày thông báo",0.0,0.0
+mua_dich,5,"Đề xuất, nền kết thúc trước 28 ngày",0.0,0.0
+mua_dich,5,"Đề xuất, nền kết thúc trước 42 ngày",0.0,0.0
+mua_dich,6,"Đếm cục bộ, cửa sổ theo ngày thông báo",16.0,43.0
+mua_dich,6,"Đề xuất, nền kết thúc trước 28 ngày",14.0,43.0
+mua_dich,6,"Đề xuất, nền kết thúc trước 42 ngày",19.0,inf
+mua_dich,7,"Đếm cục bộ, cửa sổ theo ngày thông báo",5.0,inf
+mua_dich,7,"Đề xuất, nền kết thúc trước 28 ngày",8.0,inf
+mua_dich,7,"Đề xuất, nền kết thúc trước 42 ngày",8.0,inf
+mua_dich,8,"Đếm cục bộ, cửa sổ theo ngày thông báo",9.0,inf
+mua_dich,8,"Đề xuất, nền kết thúc trước 28 ngày",15.0,inf
+mua_dich,8,"Đề xuất, nền kết thúc trước 42 ngày",15.0,inf
+mua_dich,9,"Đếm cục bộ, cửa sổ theo ngày thông báo",6.0,inf
+mua_dich,9,"Đề xuất, nền kết thúc trước 28 ngày",11.0,inf
+mua_dich,9,"Đề xuất, nền kết thúc trước 42 ngày",0.0,0.0
+mua_dich,10,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,19.0
+mua_dich,10,"Đề xuất, nền kết thúc trước 28 ngày",6.0,16.0
+mua_dich,10,"Đề xuất, nền kết thúc trước 42 ngày",11.0,19.0
+mua_dich,11,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_dich,11,"Đề xuất, nền kết thúc trước 28 ngày",11.0,inf
+mua_dich,11,"Đề xuất, nền kết thúc trước 42 ngày",11.0,inf
+mua_dich,12,"Đếm cục bộ, cửa sổ theo ngày thông báo",0.0,0.0
+mua_dich,12,"Đề xuất, nền kết thúc trước 28 ngày",23.0,inf
+mua_dich,12,"Đề xuất, nền kết thúc trước 42 ngày",0.0,0.0
+mua_dich,13,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_dich,13,"Đề xuất, nền kết thúc trước 28 ngày",6.0,inf
+mua_dich,13,"Đề xuất, nền kết thúc trước 42 ngày",6.0,inf
+mua_dich,14,"Đếm cục bộ, cửa sổ theo ngày thông báo",5.0,8.0
+mua_dich,14,"Đề xuất, nền kết thúc trước 28 ngày",4.0,4.0
+mua_dich,14,"Đề xuất, nền kết thúc trước 42 ngày",7.0,7.0
+mua_dich,15,"Đếm cục bộ, cửa sổ theo ngày thông báo",8.0,inf
+mua_dich,15,"Đề xuất, nền kết thúc trước 28 ngày",9.0,inf
+mua_dich,15,"Đề xuất, nền kết thúc trước 42 ngày",9.0,inf
+mua_dich,16,"Đếm cục bộ, cửa sổ theo ngày thông báo",5.0,6.0
+mua_dich,16,"Đề xuất, nền kết thúc trước 28 ngày",4.0,5.0
+mua_dich,16,"Đề xuất, nền kết thúc trước 42 ngày",5.0,8.0
+mua_dich,17,"Đếm cục bộ, cửa sổ theo ngày thông báo",9.0,inf
+mua_dich,17,"Đề xuất, nền kết thúc trước 28 ngày",6.0,inf
+mua_dich,17,"Đề xuất, nền kết thúc trước 42 ngày",6.0,inf
+mua_dich,18,"Đếm cục bộ, cửa sổ theo ngày thông báo",0.0,0.0
+mua_dich,18,"Đề xuất, nền kết thúc trước 28 ngày",15.0,inf
+mua_dich,18,"Đề xuất, nền kết thúc trước 42 ngày",6.0,inf
+mua_dich,19,"Đếm cục bộ, cửa sổ theo ngày thông báo",5.0,5.0
+mua_dich,19,"Đề xuất, nền kết thúc trước 28 ngày",0.0,0.0
+mua_dich,19,"Đề xuất, nền kết thúc trước 42 ngày",0.0,0.0
+mua_dich,20,"Đếm cục bộ, cửa sổ theo ngày thông báo",0.0,0.0
+mua_dich,20,"Đề xuất, nền kết thúc trước 28 ngày",6.0,6.0
+mua_dich,20,"Đề xuất, nền kết thúc trước 42 ngày",0.0,0.0
+mua_dich,21,"Đếm cục bộ, cửa sổ theo ngày thông báo",0.0,0.0
+mua_dich,21,"Đề xuất, nền kết thúc trước 28 ngày",3.0,inf
+mua_dich,21,"Đề xuất, nền kết thúc trước 42 ngày",3.0,inf
+mua_dich,22,"Đếm cục bộ, cửa sổ theo ngày thông báo",5.0,inf
+mua_dich,22,"Đề xuất, nền kết thúc trước 28 ngày",5.0,inf
+mua_dich,22,"Đề xuất, nền kết thúc trước 42 ngày",7.0,inf
+mua_dich,23,"Đếm cục bộ, cửa sổ theo ngày thông báo",0.0,0.0
+mua_dich,23,"Đề xuất, nền kết thúc trước 28 ngày",0.0,0.0
+mua_dich,23,"Đề xuất, nền kết thúc trước 42 ngày",0.0,0.0
+mua_dich,24,"Đếm cục bộ, cửa sổ theo ngày thông báo",9.0,15.0
+mua_dich,24,"Đề xuất, nền kết thúc trước 28 ngày",9.0,13.0
+mua_dich,24,"Đề xuất, nền kết thúc trước 42 ngày",12.0,24.0
+mua_dich,25,"Đếm cục bộ, cửa sổ theo ngày thông báo",2.0,inf
+mua_dich,25,"Đề xuất, nền kết thúc trước 28 ngày",2.0,inf
+mua_dich,25,"Đề xuất, nền kết thúc trước 42 ngày",2.0,inf
+mua_dich,26,"Đếm cục bộ, cửa sổ theo ngày thông báo",10.0,20.0
+mua_dich,26,"Đề xuất, nền kết thúc trước 28 ngày",12.0,21.0
+mua_dich,26,"Đề xuất, nền kết thúc trước 42 ngày",16.0,27.0
+mua_dich,27,"Đếm cục bộ, cửa sổ theo ngày thông báo",11.0,inf
+mua_dich,27,"Đề xuất, nền kết thúc trước 28 ngày",10.0,inf
+mua_dich,27,"Đề xuất, nền kết thúc trước 42 ngày",11.0,inf
+mua_dich,28,"Đếm cục bộ, cửa sổ theo ngày thông báo",10.0,inf
+mua_dich,28,"Đề xuất, nền kết thúc trước 28 ngày",10.0,inf
+mua_dich,28,"Đề xuất, nền kết thúc trước 42 ngày",13.0,inf
+mua_dich,29,"Đếm cục bộ, cửa sổ theo ngày thông báo",9.0,inf
+mua_dich,29,"Đề xuất, nền kết thúc trước 28 ngày",5.0,inf
+mua_dich,29,"Đề xuất, nền kết thúc trước 42 ngày",5.0,inf
+mua_dich,30,"Đếm cục bộ, cửa sổ theo ngày thông báo",10.0,inf
+mua_dich,30,"Đề xuất, nền kết thúc trước 28 ngày",18.0,inf
+mua_dich,30,"Đề xuất, nền kết thúc trước 42 ngày",18.0,inf
+mua_dich,31,"Đếm cục bộ, cửa sổ theo ngày thông báo",10.0,inf
+mua_dich,31,"Đề xuất, nền kết thúc trước 28 ngày",7.0,inf
+mua_dich,31,"Đề xuất, nền kết thúc trước 42 ngày",10.0,inf
+mua_dich,32,"Đếm cục bộ, cửa sổ theo ngày thông báo",10.0,inf
+mua_dich,32,"Đề xuất, nền kết thúc trước 28 ngày",10.0,inf
+mua_dich,32,"Đề xuất, nền kết thúc trước 42 ngày",10.0,inf
+mua_dich,33,"Đếm cục bộ, cửa sổ theo ngày thông báo",4.0,inf
+mua_dich,33,"Đề xuất, nền kết thúc trước 28 ngày",10.0,inf
+mua_dich,33,"Đề xuất, nền kết thúc trước 42 ngày",13.0,inf
+mua_dich,34,"Đếm cục bộ, cửa sổ theo ngày thông báo",9.0,inf
+mua_dich,34,"Đề xuất, nền kết thúc trước 28 ngày",13.0,inf
+mua_dich,34,"Đề xuất, nền kết thúc trước 42 ngày",14.0,inf
+mua_dich,35,"Đếm cục bộ, cửa sổ theo ngày thông báo",8.0,inf
+mua_dich,35,"Đề xuất, nền kết thúc trước 28 ngày",4.0,inf
+mua_dich,35,"Đề xuất, nền kết thúc trước 42 ngày",4.0,inf
+mua_dich,36,"Đếm cục bộ, cửa sổ theo ngày thông báo",11.0,inf
+mua_dich,36,"Đề xuất, nền kết thúc trước 28 ngày",13.0,inf
+mua_dich,36,"Đề xuất, nền kết thúc trước 42 ngày",12.0,inf
+mua_dich,37,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_dich,37,"Đề xuất, nền kết thúc trước 28 ngày",13.0,inf
+mua_dich,37,"Đề xuất, nền kết thúc trước 42 ngày",12.0,inf
+mua_dich,38,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_dich,38,"Đề xuất, nền kết thúc trước 28 ngày",16.0,inf
+mua_dich,38,"Đề xuất, nền kết thúc trước 42 ngày",16.0,inf
+mua_dich,39,"Đếm cục bộ, cửa sổ theo ngày thông báo",10.0,inf
+mua_dich,39,"Đề xuất, nền kết thúc trước 28 ngày",8.0,inf
+mua_dich,39,"Đề xuất, nền kết thúc trước 42 ngày",8.0,inf
+mua_dich,40,"Đếm cục bộ, cửa sổ theo ngày thông báo",9.0,inf
+mua_dich,40,"Đề xuất, nền kết thúc trước 28 ngày",10.0,inf
+mua_dich,40,"Đề xuất, nền kết thúc trước 42 ngày",10.0,inf
+mua_dich,41,"Đếm cục bộ, cửa sổ theo ngày thông báo",6.0,inf
+mua_dich,41,"Đề xuất, nền kết thúc trước 28 ngày",7.0,inf
+mua_dich,41,"Đề xuất, nền kết thúc trước 42 ngày",7.0,inf
+mua_dich,42,"Đếm cục bộ, cửa sổ theo ngày thông báo",6.0,inf
+mua_dich,42,"Đề xuất, nền kết thúc trước 28 ngày",10.0,inf
+mua_dich,42,"Đề xuất, nền kết thúc trước 42 ngày",10.0,inf
+mua_dich,43,"Đếm cục bộ, cửa sổ theo ngày thông báo",11.0,inf
+mua_dich,43,"Đề xuất, nền kết thúc trước 28 ngày",12.0,33.0
+mua_dich,43,"Đề xuất, nền kết thúc trước 42 ngày",11.0,40.0
+mua_dich,44,"Đếm cục bộ, cửa sổ theo ngày thông báo",5.0,inf
+mua_dich,44,"Đề xuất, nền kết thúc trước 28 ngày",6.0,inf
+mua_dich,44,"Đề xuất, nền kết thúc trước 42 ngày",6.0,inf
+mua_dich,45,"Đếm cục bộ, cửa sổ theo ngày thông báo",10.0,18.0
+mua_dich,45,"Đề xuất, nền kết thúc trước 28 ngày",11.0,18.0
+mua_dich,45,"Đề xuất, nền kết thúc trước 42 ngày",12.0,24.0
+mua_dich,46,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,27.0
+mua_dich,46,"Đề xuất, nền kết thúc trước 28 ngày",10.0,inf
+mua_dich,46,"Đề xuất, nền kết thúc trước 42 ngày",12.0,inf
+mua_dich,47,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_dich,47,"Đề xuất, nền kết thúc trước 28 ngày",5.0,inf
+mua_dich,47,"Đề xuất, nền kết thúc trước 42 ngày",5.0,inf
+mua_dich,48,"Đếm cục bộ, cửa sổ theo ngày thông báo",0.0,0.0
+mua_dich,48,"Đề xuất, nền kết thúc trước 28 ngày",0.0,0.0
+mua_dich,48,"Đề xuất, nền kết thúc trước 42 ngày",0.0,0.0
+mua_dich,49,"Đếm cục bộ, cửa sổ theo ngày thông báo",8.0,inf
+mua_dich,49,"Đề xuất, nền kết thúc trước 28 ngày",8.0,inf
+mua_dich,49,"Đề xuất, nền kết thúc trước 42 ngày",8.0,inf
+mua_dich,50,"Đếm cục bộ, cửa sổ theo ngày thông báo",16.0,inf
+mua_dich,50,"Đề xuất, nền kết thúc trước 28 ngày",16.0,inf
+mua_dich,50,"Đề xuất, nền kết thúc trước 42 ngày",3.0,3.0
+mua_dich,51,"Đếm cục bộ, cửa sổ theo ngày thông báo",8.0,42.0
+mua_dich,51,"Đề xuất, nền kết thúc trước 28 ngày",4.0,7.0
+mua_dich,51,"Đề xuất, nền kết thúc trước 42 ngày",4.0,7.0
+mua_dich,52,"Đếm cục bộ, cửa sổ theo ngày thông báo",0.0,0.0
+mua_dich,52,"Đề xuất, nền kết thúc trước 28 ngày",0.0,0.0
+mua_dich,52,"Đề xuất, nền kết thúc trước 42 ngày",0.0,0.0
+mua_dich,53,"Đếm cục bộ, cửa sổ theo ngày thông báo",6.0,inf
+mua_dich,53,"Đề xuất, nền kết thúc trước 28 ngày",7.0,inf
+mua_dich,53,"Đề xuất, nền kết thúc trước 42 ngày",7.0,inf
+mua_dich,54,"Đếm cục bộ, cửa sổ theo ngày thông báo",0.0,33.0
+mua_dich,54,"Đề xuất, nền kết thúc trước 28 ngày",0.0,0.0
+mua_dich,54,"Đề xuất, nền kết thúc trước 42 ngày",0.0,0.0
+mua_dich,55,"Đếm cục bộ, cửa sổ theo ngày thông báo",0.0,0.0
+mua_dich,55,"Đề xuất, nền kết thúc trước 28 ngày",14.0,inf
+mua_dich,55,"Đề xuất, nền kết thúc trước 42 ngày",14.0,inf
+mua_dich,56,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_dich,56,"Đề xuất, nền kết thúc trước 28 ngày",15.0,inf
+mua_dich,56,"Đề xuất, nền kết thúc trước 42 ngày",18.0,inf
+mua_dich,57,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_dich,57,"Đề xuất, nền kết thúc trước 28 ngày",12.0,inf
+mua_dich,57,"Đề xuất, nền kết thúc trước 42 ngày",14.0,inf
+mua_dich,58,"Đếm cục bộ, cửa sổ theo ngày thông báo",6.0,inf
+mua_dich,58,"Đề xuất, nền kết thúc trước 28 ngày",12.0,inf
+mua_dich,58,"Đề xuất, nền kết thúc trước 42 ngày",12.0,inf
+mua_dich,59,"Đếm cục bộ, cửa sổ theo ngày thông báo",8.0,inf
+mua_dich,59,"Đề xuất, nền kết thúc trước 28 ngày",8.0,inf
+mua_dich,59,"Đề xuất, nền kết thúc trước 42 ngày",14.0,inf
+mua_dich,60,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_dich,60,"Đề xuất, nền kết thúc trước 28 ngày",17.0,inf
+mua_dich,60,"Đề xuất, nền kết thúc trước 42 ngày",19.0,inf
+mua_dich,61,"Đếm cục bộ, cửa sổ theo ngày thông báo",12.0,inf
+mua_dich,61,"Đề xuất, nền kết thúc trước 28 ngày",14.0,inf
+mua_dich,61,"Đề xuất, nền kết thúc trước 42 ngày",10.0,inf
+mua_dich,62,"Đếm cục bộ, cửa sổ theo ngày thông báo",12.0,inf
+mua_dich,62,"Đề xuất, nền kết thúc trước 28 ngày",9.0,inf
+mua_dich,62,"Đề xuất, nền kết thúc trước 42 ngày",9.0,inf
+mua_dich,63,"Đếm cục bộ, cửa sổ theo ngày thông báo",5.0,inf
+mua_dich,63,"Đề xuất, nền kết thúc trước 28 ngày",5.0,inf
+mua_dich,63,"Đề xuất, nền kết thúc trước 42 ngày",5.0,inf
+mua_dich,64,"Đếm cục bộ, cửa sổ theo ngày thông báo",0.0,0.0
+mua_dich,64,"Đề xuất, nền kết thúc trước 28 ngày",22.0,inf
+mua_dich,64,"Đề xuất, nền kết thúc trước 42 ngày",22.0,inf
+mua_dich,65,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_dich,65,"Đề xuất, nền kết thúc trước 28 ngày",7.0,inf
+mua_dich,65,"Đề xuất, nền kết thúc trước 42 ngày",7.0,inf
+mua_dich,66,"Đếm cục bộ, cửa sổ theo ngày thông báo",8.0,inf
+mua_dich,66,"Đề xuất, nền kết thúc trước 28 ngày",13.0,inf
+mua_dich,66,"Đề xuất, nền kết thúc trước 42 ngày",13.0,inf
+mua_dich,67,"Đếm cục bộ, cửa sổ theo ngày thông báo",4.0,inf
+mua_dich,67,"Đề xuất, nền kết thúc trước 28 ngày",13.0,inf
+mua_dich,67,"Đề xuất, nền kết thúc trước 42 ngày",13.0,inf
+mua_dich,68,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,34.0
+mua_dich,68,"Đề xuất, nền kết thúc trước 28 ngày",9.0,inf
+mua_dich,68,"Đề xuất, nền kết thúc trước 42 ngày",15.0,inf
+mua_dich,69,"Đếm cục bộ, cửa sổ theo ngày thông báo",6.0,inf
+mua_dich,69,"Đề xuất, nền kết thúc trước 28 ngày",5.0,inf
+mua_dich,69,"Đề xuất, nền kết thúc trước 42 ngày",5.0,inf
+mua_dich,70,"Đếm cục bộ, cửa sổ theo ngày thông báo",0.0,0.0
+mua_dich,70,"Đề xuất, nền kết thúc trước 28 ngày",1.0,1.0
+mua_dich,70,"Đề xuất, nền kết thúc trước 42 ngày",0.0,0.0
+mua_dich,71,"Đếm cục bộ, cửa sổ theo ngày thông báo",8.0,inf
+mua_dich,71,"Đề xuất, nền kết thúc trước 28 ngày",8.0,inf
+mua_dich,71,"Đề xuất, nền kết thúc trước 42 ngày",9.0,inf
+mua_dich,72,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_dich,72,"Đề xuất, nền kết thúc trước 28 ngày",1.0,inf
+mua_dich,72,"Đề xuất, nền kết thúc trước 42 ngày",3.0,inf
+mua_dich,73,"Đếm cục bộ, cửa sổ theo ngày thông báo",1.0,1.0
+mua_dich,73,"Đề xuất, nền kết thúc trước 28 ngày",16.0,inf
+mua_dich,73,"Đề xuất, nền kết thúc trước 42 ngày",17.0,inf
+mua_dich,74,"Đếm cục bộ, cửa sổ theo ngày thông báo",9.0,inf
+mua_dich,74,"Đề xuất, nền kết thúc trước 28 ngày",14.0,inf
+mua_dich,74,"Đề xuất, nền kết thúc trước 42 ngày",17.0,inf
+mua_dich,75,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_dich,75,"Đề xuất, nền kết thúc trước 28 ngày",6.0,inf
+mua_dich,75,"Đề xuất, nền kết thúc trước 42 ngày",0.0,0.0
+mua_dich,76,"Đếm cục bộ, cửa sổ theo ngày thông báo",8.0,inf
+mua_dich,76,"Đề xuất, nền kết thúc trước 28 ngày",17.0,inf
+mua_dich,76,"Đề xuất, nền kết thúc trước 42 ngày",28.0,inf
+mua_dich,77,"Đếm cục bộ, cửa sổ theo ngày thông báo",0.0,0.0
+mua_dich,77,"Đề xuất, nền kết thúc trước 28 ngày",0.0,0.0
+mua_dich,77,"Đề xuất, nền kết thúc trước 42 ngày",0.0,0.0
+mua_dich,78,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_dich,78,"Đề xuất, nền kết thúc trước 28 ngày",6.0,inf
+mua_dich,78,"Đề xuất, nền kết thúc trước 42 ngày",7.0,inf
+mua_dich,79,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_dich,79,"Đề xuất, nền kết thúc trước 28 ngày",2.0,inf
+mua_dich,79,"Đề xuất, nền kết thúc trước 42 ngày",2.0,inf
+mua_dich,80,"Đếm cục bộ, cửa sổ theo ngày thông báo",0.0,11.0
+mua_dich,80,"Đề xuất, nền kết thúc trước 28 ngày",12.0,13.0
+mua_dich,80,"Đề xuất, nền kết thúc trước 42 ngày",6.0,20.0
+mua_dich,81,"Đếm cục bộ, cửa sổ theo ngày thông báo",6.0,inf
+mua_dich,81,"Đề xuất, nền kết thúc trước 28 ngày",7.0,inf
+mua_dich,81,"Đề xuất, nền kết thúc trước 42 ngày",7.0,inf
+mua_dich,82,"Đếm cục bộ, cửa sổ theo ngày thông báo",0.0,0.0
+mua_dich,82,"Đề xuất, nền kết thúc trước 28 ngày",0.0,0.0
+mua_dich,82,"Đề xuất, nền kết thúc trước 42 ngày",0.0,0.0
+mua_dich,83,"Đếm cục bộ, cửa sổ theo ngày thông báo",6.0,inf
+mua_dich,83,"Đề xuất, nền kết thúc trước 28 ngày",15.0,inf
+mua_dich,83,"Đề xuất, nền kết thúc trước 42 ngày",17.0,inf
+mua_dich,84,"Đếm cục bộ, cửa sổ theo ngày thông báo",8.0,inf
+mua_dich,84,"Đề xuất, nền kết thúc trước 28 ngày",8.0,inf
+mua_dich,84,"Đề xuất, nền kết thúc trước 42 ngày",13.0,inf
+mua_dich,85,"Đếm cục bộ, cửa sổ theo ngày thông báo",10.0,inf
+mua_dich,85,"Đề xuất, nền kết thúc trước 28 ngày",10.0,inf
+mua_dich,85,"Đề xuất, nền kết thúc trước 42 ngày",10.0,inf
+mua_dich,86,"Đếm cục bộ, cửa sổ theo ngày thông báo",8.0,inf
+mua_dich,86,"Đề xuất, nền kết thúc trước 28 ngày",10.0,inf
+mua_dich,86,"Đề xuất, nền kết thúc trước 42 ngày",12.0,inf
+mua_dich,87,"Đếm cục bộ, cửa sổ theo ngày thông báo",10.0,inf
+mua_dich,87,"Đề xuất, nền kết thúc trước 28 ngày",17.0,inf
+mua_dich,87,"Đề xuất, nền kết thúc trước 42 ngày",19.0,inf
+mua_dich,88,"Đếm cục bộ, cửa sổ theo ngày thông báo",0.0,0.0
+mua_dich,88,"Đề xuất, nền kết thúc trước 28 ngày",0.0,0.0
+mua_dich,88,"Đề xuất, nền kết thúc trước 42 ngày",0.0,0.0
+mua_dich,89,"Đếm cục bộ, cửa sổ theo ngày thông báo",1.0,1.0
+mua_dich,89,"Đề xuất, nền kết thúc trước 28 ngày",11.0,inf
+mua_dich,89,"Đề xuất, nền kết thúc trước 42 ngày",11.0,inf
+mua_dich,90,"Đếm cục bộ, cửa sổ theo ngày thông báo",0.0,0.0
+mua_dich,90,"Đề xuất, nền kết thúc trước 28 ngày",0.0,0.0
+mua_dich,90,"Đề xuất, nền kết thúc trước 42 ngày",0.0,0.0
+mua_dich,91,"Đếm cục bộ, cửa sổ theo ngày thông báo",6.0,19.0
+mua_dich,91,"Đề xuất, nền kết thúc trước 28 ngày",11.0,20.0
+mua_dich,91,"Đề xuất, nền kết thúc trước 42 ngày",13.0,34.0
+mua_dich,92,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_dich,92,"Đề xuất, nền kết thúc trước 28 ngày",5.0,inf
+mua_dich,92,"Đề xuất, nền kết thúc trước 42 ngày",5.0,inf
+mua_dich,93,"Đếm cục bộ, cửa sổ theo ngày thông báo",11.0,inf
+mua_dich,93,"Đề xuất, nền kết thúc trước 28 ngày",7.0,inf
+mua_dich,93,"Đề xuất, nền kết thúc trước 42 ngày",10.0,inf
+mua_dich,94,"Đếm cục bộ, cửa sổ theo ngày thông báo",9.0,28.0
+mua_dich,94,"Đề xuất, nền kết thúc trước 28 ngày",17.0,inf
+mua_dich,94,"Đề xuất, nền kết thúc trước 42 ngày",14.0,inf
+mua_dich,95,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_dich,95,"Đề xuất, nền kết thúc trước 28 ngày",21.0,inf
+mua_dich,95,"Đề xuất, nền kết thúc trước 42 ngày",21.0,inf
+mua_dich,96,"Đếm cục bộ, cửa sổ theo ngày thông báo",6.0,inf
+mua_dich,96,"Đề xuất, nền kết thúc trước 28 ngày",9.0,inf
+mua_dich,96,"Đề xuất, nền kết thúc trước 42 ngày",14.0,inf
+mua_dich,97,"Đếm cục bộ, cửa sổ theo ngày thông báo",10.0,38.0
+mua_dich,97,"Đề xuất, nền kết thúc trước 28 ngày",9.0,20.0
+mua_dich,97,"Đề xuất, nền kết thúc trước 42 ngày",9.0,20.0
+mua_dich,98,"Đếm cục bộ, cửa sổ theo ngày thông báo",8.0,36.0
+mua_dich,98,"Đề xuất, nền kết thúc trước 28 ngày",9.0,32.0
+mua_dich,98,"Đề xuất, nền kết thúc trước 42 ngày",20.0,36.0
+mua_dich,99,"Đếm cục bộ, cửa sổ theo ngày thông báo",9.0,inf
+mua_dich,99,"Đề xuất, nền kết thúc trước 28 ngày",9.0,inf
+mua_dich,99,"Đề xuất, nền kết thúc trước 42 ngày",9.0,inf
+mua_dich,100,"Đếm cục bộ, cửa sổ theo ngày thông báo",15.0,34.0
+mua_dich,100,"Đề xuất, nền kết thúc trước 28 ngày",19.0,34.0
+mua_dich,100,"Đề xuất, nền kết thúc trước 42 ngày",29.0,37.0
+mua_dich,101,"Đếm cục bộ, cửa sổ theo ngày thông báo",9.0,inf
+mua_dich,101,"Đề xuất, nền kết thúc trước 28 ngày",9.0,inf
+mua_dich,101,"Đề xuất, nền kết thúc trước 42 ngày",9.0,inf
+mua_dich,102,"Đếm cục bộ, cửa sổ theo ngày thông báo",5.0,inf
+mua_dich,102,"Đề xuất, nền kết thúc trước 28 ngày",14.0,inf
+mua_dich,102,"Đề xuất, nền kết thúc trước 42 ngày",14.0,inf
+mua_dich,103,"Đếm cục bộ, cửa sổ theo ngày thông báo",11.0,inf
+mua_dich,103,"Đề xuất, nền kết thúc trước 28 ngày",14.0,inf
+mua_dich,103,"Đề xuất, nền kết thúc trước 42 ngày",14.0,inf
+mua_dich,104,"Đếm cục bộ, cửa sổ theo ngày thông báo",3.0,3.0
+mua_dich,104,"Đề xuất, nền kết thúc trước 28 ngày",12.0,inf
+mua_dich,104,"Đề xuất, nền kết thúc trước 42 ngày",3.0,3.0
+mua_dich,105,"Đếm cục bộ, cửa sổ theo ngày thông báo",11.0,inf
+mua_dich,105,"Đề xuất, nền kết thúc trước 28 ngày",11.0,inf
+mua_dich,105,"Đề xuất, nền kết thúc trước 42 ngày",0.0,0.0
+mua_dich,106,"Đếm cục bộ, cửa sổ theo ngày thông báo",3.0,inf
+mua_dich,106,"Đề xuất, nền kết thúc trước 28 ngày",8.0,inf
+mua_dich,106,"Đề xuất, nền kết thúc trước 42 ngày",1.0,inf
+mua_dich,107,"Đếm cục bộ, cửa sổ theo ngày thông báo",10.0,17.0
+mua_dich,107,"Đề xuất, nền kết thúc trước 28 ngày",10.0,17.0
+mua_dich,107,"Đề xuất, nền kết thúc trước 42 ngày",16.0,18.0
+mua_dich,108,"Đếm cục bộ, cửa sổ theo ngày thông báo",0.0,0.0
+mua_dich,108,"Đề xuất, nền kết thúc trước 28 ngày",11.0,inf
+mua_dich,108,"Đề xuất, nền kết thúc trước 42 ngày",0.0,0.0
+mua_dich,109,"Đếm cục bộ, cửa sổ theo ngày thông báo",6.0,inf
+mua_dich,109,"Đề xuất, nền kết thúc trước 28 ngày",9.0,inf
+mua_dich,109,"Đề xuất, nền kết thúc trước 42 ngày",11.0,inf
+mua_dich,110,"Đếm cục bộ, cửa sổ theo ngày thông báo",3.0,inf
+mua_dich,110,"Đề xuất, nền kết thúc trước 28 ngày",3.0,16.0
+mua_dich,110,"Đề xuất, nền kết thúc trước 42 ngày",5.0,22.0
+mua_dich,111,"Đếm cục bộ, cửa sổ theo ngày thông báo",6.0,inf
+mua_dich,111,"Đề xuất, nền kết thúc trước 28 ngày",11.0,inf
+mua_dich,111,"Đề xuất, nền kết thúc trước 42 ngày",6.0,inf
+mua_dich,112,"Đếm cục bộ, cửa sổ theo ngày thông báo",0.0,0.0
+mua_dich,112,"Đề xuất, nền kết thúc trước 28 ngày",0.0,0.0
+mua_dich,112,"Đề xuất, nền kết thúc trước 42 ngày",0.0,0.0
+mua_dich,113,"Đếm cục bộ, cửa sổ theo ngày thông báo",8.0,inf
+mua_dich,113,"Đề xuất, nền kết thúc trước 28 ngày",11.0,inf
+mua_dich,113,"Đề xuất, nền kết thúc trước 42 ngày",10.0,inf
+mua_dich,114,"Đếm cục bộ, cửa sổ theo ngày thông báo",0.0,0.0
+mua_dich,114,"Đề xuất, nền kết thúc trước 28 ngày",0.0,0.0
+mua_dich,114,"Đề xuất, nền kết thúc trước 42 ngày",0.0,0.0
+mua_dich,115,"Đếm cục bộ, cửa sổ theo ngày thông báo",6.0,inf
+mua_dich,115,"Đề xuất, nền kết thúc trước 28 ngày",4.0,inf
+mua_dich,115,"Đề xuất, nền kết thúc trước 42 ngày",4.0,inf
+mua_dich,116,"Đếm cục bộ, cửa sổ theo ngày thông báo",12.0,inf
+mua_dich,116,"Đề xuất, nền kết thúc trước 28 ngày",13.0,inf
+mua_dich,116,"Đề xuất, nền kết thúc trước 42 ngày",14.0,inf
+mua_dich,117,"Đếm cục bộ, cửa sổ theo ngày thông báo",9.0,inf
+mua_dich,117,"Đề xuất, nền kết thúc trước 28 ngày",13.0,inf
+mua_dich,117,"Đề xuất, nền kết thúc trước 42 ngày",14.0,inf
+mua_dich,118,"Đếm cục bộ, cửa sổ theo ngày thông báo",12.0,inf
+mua_dich,118,"Đề xuất, nền kết thúc trước 28 ngày",12.0,inf
+mua_dich,118,"Đề xuất, nền kết thúc trước 42 ngày",12.0,inf
+mua_dich,119,"Đếm cục bộ, cửa sổ theo ngày thông báo",5.0,inf
+mua_dich,119,"Đề xuất, nền kết thúc trước 28 ngày",5.0,inf
+mua_dich,119,"Đề xuất, nền kết thúc trước 42 ngày",5.0,inf
+mua_dich,120,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,12.0
+mua_dich,120,"Đề xuất, nền kết thúc trước 28 ngày",9.0,12.0
+mua_dich,120,"Đề xuất, nền kết thúc trước 42 ngày",11.0,12.0
+mua_dich,121,"Đếm cục bộ, cửa sổ theo ngày thông báo",1.0,1.0
+mua_dich,121,"Đề xuất, nền kết thúc trước 28 ngày",0.0,0.0
+mua_dich,121,"Đề xuất, nền kết thúc trước 42 ngày",0.0,0.0
+mua_dich,122,"Đếm cục bộ, cửa sổ theo ngày thông báo",4.0,inf
+mua_dich,122,"Đề xuất, nền kết thúc trước 28 ngày",5.0,inf
+mua_dich,122,"Đề xuất, nền kết thúc trước 42 ngày",5.0,inf
+mua_dich,123,"Đếm cục bộ, cửa sổ theo ngày thông báo",0.0,0.0
+mua_dich,123,"Đề xuất, nền kết thúc trước 28 ngày",2.0,2.0
+mua_dich,123,"Đề xuất, nền kết thúc trước 42 ngày",2.0,2.0
+mua_dich,124,"Đếm cục bộ, cửa sổ theo ngày thông báo",0.0,0.0
+mua_dich,124,"Đề xuất, nền kết thúc trước 28 ngày",17.0,inf
+mua_dich,124,"Đề xuất, nền kết thúc trước 42 ngày",17.0,inf
+mua_dich,125,"Đếm cục bộ, cửa sổ theo ngày thông báo",6.0,inf
+mua_dich,125,"Đề xuất, nền kết thúc trước 28 ngày",10.0,inf
+mua_dich,125,"Đề xuất, nền kết thúc trước 42 ngày",10.0,inf
+mua_dich,126,"Đếm cục bộ, cửa sổ theo ngày thông báo",0.0,0.0
+mua_dich,126,"Đề xuất, nền kết thúc trước 28 ngày",0.0,0.0
+mua_dich,126,"Đề xuất, nền kết thúc trước 42 ngày",0.0,0.0
+mua_dich,127,"Đếm cục bộ, cửa sổ theo ngày thông báo",8.0,inf
+mua_dich,127,"Đề xuất, nền kết thúc trước 28 ngày",6.0,inf
+mua_dich,127,"Đề xuất, nền kết thúc trước 42 ngày",6.0,inf
+mua_dich,128,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_dich,128,"Đề xuất, nền kết thúc trước 28 ngày",12.0,inf
+mua_dich,128,"Đề xuất, nền kết thúc trước 42 ngày",14.0,inf
+mua_dich,129,"Đếm cục bộ, cửa sổ theo ngày thông báo",0.0,0.0
+mua_dich,129,"Đề xuất, nền kết thúc trước 28 ngày",0.0,0.0
+mua_dich,129,"Đề xuất, nền kết thúc trước 42 ngày",0.0,0.0
+mua_dich,130,"Đếm cục bộ, cửa sổ theo ngày thông báo",0.0,0.0
+mua_dich,130,"Đề xuất, nền kết thúc trước 28 ngày",0.0,0.0
+mua_dich,130,"Đề xuất, nền kết thúc trước 42 ngày",0.0,0.0
+mua_dich,131,"Đếm cục bộ, cửa sổ theo ngày thông báo",0.0,0.0
+mua_dich,131,"Đề xuất, nền kết thúc trước 28 ngày",0.0,0.0
+mua_dich,131,"Đề xuất, nền kết thúc trước 42 ngày",0.0,0.0
+mua_dich,132,"Đếm cục bộ, cửa sổ theo ngày thông báo",0.0,0.0
+mua_dich,132,"Đề xuất, nền kết thúc trước 28 ngày",0.0,0.0
+mua_dich,132,"Đề xuất, nền kết thúc trước 42 ngày",0.0,0.0
+mua_dich,133,"Đếm cục bộ, cửa sổ theo ngày thông báo",5.0,inf
+mua_dich,133,"Đề xuất, nền kết thúc trước 28 ngày",2.0,inf
+mua_dich,133,"Đề xuất, nền kết thúc trước 42 ngày",2.0,inf
+mua_dich,134,"Đếm cục bộ, cửa sổ theo ngày thông báo",0.0,0.0
+mua_dich,134,"Đề xuất, nền kết thúc trước 28 ngày",0.0,0.0
+mua_dich,134,"Đề xuất, nền kết thúc trước 42 ngày",0.0,0.0
+mua_dich,135,"Đếm cục bộ, cửa sổ theo ngày thông báo",3.0,3.0
+mua_dich,135,"Đề xuất, nền kết thúc trước 28 ngày",0.0,0.0
+mua_dich,135,"Đề xuất, nền kết thúc trước 42 ngày",9.0,inf
+mua_dich,136,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_dich,136,"Đề xuất, nền kết thúc trước 28 ngày",16.0,inf
+mua_dich,136,"Đề xuất, nền kết thúc trước 42 ngày",25.0,inf
+mua_dich,137,"Đếm cục bộ, cửa sổ theo ngày thông báo",11.0,inf
+mua_dich,137,"Đề xuất, nền kết thúc trước 28 ngày",13.0,inf
+mua_dich,137,"Đề xuất, nền kết thúc trước 42 ngày",14.0,inf
+mua_dich,138,"Đếm cục bộ, cửa sổ theo ngày thông báo",5.0,inf
+mua_dich,138,"Đề xuất, nền kết thúc trước 28 ngày",13.0,inf
+mua_dich,138,"Đề xuất, nền kết thúc trước 42 ngày",13.0,inf
+mua_dich,139,"Đếm cục bộ, cửa sổ theo ngày thông báo",0.0,0.0
+mua_dich,139,"Đề xuất, nền kết thúc trước 28 ngày",15.0,inf
+mua_dich,139,"Đề xuất, nền kết thúc trước 42 ngày",18.0,inf
+mua_dich,140,"Đếm cục bộ, cửa sổ theo ngày thông báo",6.0,inf
+mua_dich,140,"Đề xuất, nền kết thúc trước 28 ngày",0.0,0.0
+mua_dich,140,"Đề xuất, nền kết thúc trước 42 ngày",1.0,2.0
+mua_dich,141,"Đếm cục bộ, cửa sổ theo ngày thông báo",9.0,inf
+mua_dich,141,"Đề xuất, nền kết thúc trước 28 ngày",11.0,inf
+mua_dich,141,"Đề xuất, nền kết thúc trước 42 ngày",11.0,26.0
+mua_dich,142,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_dich,142,"Đề xuất, nền kết thúc trước 28 ngày",9.0,inf
+mua_dich,142,"Đề xuất, nền kết thúc trước 42 ngày",8.0,inf
+mua_dich,143,"Đếm cục bộ, cửa sổ theo ngày thông báo",11.0,inf
+mua_dich,143,"Đề xuất, nền kết thúc trước 28 ngày",11.0,inf
+mua_dich,143,"Đề xuất, nền kết thúc trước 42 ngày",11.0,inf
+mua_dich,144,"Đếm cục bộ, cửa sổ theo ngày thông báo",5.0,inf
+mua_dich,144,"Đề xuất, nền kết thúc trước 28 ngày",20.0,inf
+mua_dich,144,"Đề xuất, nền kết thúc trước 42 ngày",31.0,inf
+mua_dich,145,"Đếm cục bộ, cửa sổ theo ngày thông báo",9.0,10.0
+mua_dich,145,"Đề xuất, nền kết thúc trước 28 ngày",12.0,12.0
+mua_dich,145,"Đề xuất, nền kết thúc trước 42 ngày",12.0,12.0
+mua_dich,146,"Đếm cục bộ, cửa sổ theo ngày thông báo",0.0,0.0
+mua_dich,146,"Đề xuất, nền kết thúc trước 28 ngày",0.0,0.0
+mua_dich,146,"Đề xuất, nền kết thúc trước 42 ngày",0.0,0.0
+mua_dich,147,"Đếm cục bộ, cửa sổ theo ngày thông báo",0.0,0.0
+mua_dich,147,"Đề xuất, nền kết thúc trước 28 ngày",0.0,0.0
+mua_dich,147,"Đề xuất, nền kết thúc trước 42 ngày",0.0,0.0
+mua_dich,148,"Đếm cục bộ, cửa sổ theo ngày thông báo",7.0,inf
+mua_dich,148,"Đề xuất, nền kết thúc trước 28 ngày",8.0,inf
+mua_dich,148,"Đề xuất, nền kết thúc trước 42 ngày",8.0,inf
+mua_dich,149,"Đếm cục bộ, cửa sổ theo ngày thông báo",5.0,inf
+mua_dich,149,"Đề xuất, nền kết thúc trước 28 ngày",5.0,inf
+mua_dich,149,"Đề xuất, nền kết thúc trước 42 ngày",4.0,inf

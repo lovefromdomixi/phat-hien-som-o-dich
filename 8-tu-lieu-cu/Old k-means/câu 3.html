@@ -1,0 +1,3608 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="ui-ux-pro-max-vitals">
+  <title>So sánh K-Means và K-Means++ — Khoanh vùng Điểm nóng Ổ dịch Sốt xuất huyết</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Surfaces & Canvas (Clinical Spatial Analytics) */
+      --background: #ffffff;
+      --canvas-bg: #f3f7f9;
+      --surface-container-low: #f0f6f8;
+      --surface-container: #e3eff2;
+      --surface-container-high: #d3e5ea;
+
+      /* Typography & Ink */
+      --on-surface: #0f242c;
+      --on-surface-variant: #445b64;
+
+      /* Borders */
+      --outline: #7c959e;
+      --outline-variant: #d9e5e9;
+
+      /* Clinical Accents */
+      --primary: #0b7a8a;
+      --on-primary: #ffffff;
+      --primary-hover: #085f6c;
+      --primary-container: #e2f3f5;
+      --on-primary-container: #074f5a;
+      --secondary: #17663b;
+      --tertiary: #15803d;
+      --error: #c8232c;
+      --on-error: #ffffff;
+      --warning: #c26d00;
+      --focus: #0b7a8a;
+
+      /* Data Series */
+      --data-1: #0b7a8a;
+      --data-2: #15803d;
+      --data-3: #c26d00;
+      --data-4: #5658b5;
+      --data-alert: #c8232c;
+      --data-context: #b8c7ca;
+
+      /* Cluster Palette (up to K=6) */
+      --cluster-0: #0b7a8a;
+      --cluster-1: #c8232c;
+      --cluster-2: #c26d00;
+      --cluster-3: #5658b5;
+      --cluster-4: #15803d;
+      --cluster-5: #933378;
+
+      /* Fonts */
+      --font-headline: 'Be Vietnam Pro', sans-serif;
+      --font-body: 'Noto Sans', sans-serif;
+      --font-label: 'Be Vietnam Pro', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Scale */
+      --display-size: clamp(1.65rem, 1.35rem + 1.15vw, 2.2rem);
+      --headline-size: clamp(1.2rem, 1.05rem + 0.45vw, 1.45rem);
+      --subhead-size: clamp(1.02rem, 0.96rem + 0.22vw, 1.15rem);
+      --body-size: clamp(0.92rem, 0.89rem + 0.14vw, 0.98rem);
+      --label-size: 0.75rem;
+
+      /* Radii & Elevation */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-shadow: 0 1px 2px rgb(15 36 44 / 0.04), 0 8px 24px -4px rgb(15 36 44 / 0.06);
+      --card-shadow-hover: 0 4px 10px rgb(15 36 44 / 0.06), 0 14px 30px -6px rgb(11 122 138 / 0.10);
+
+      /* Spacing */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur-micro: 130ms;
+      --dur-short: 240ms;
+      --dur-med: 380ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--canvas-bg);
+      background-image:
+        radial-gradient(rgb(11 122 138 / 0.08) 1px, transparent 1px),
+        linear-gradient(180deg, #eef6f8 0%, var(--canvas-bg) 360px);
+      background-size: 22px 22px, 100% 100%;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-shell {
+      border-top: 5px solid var(--primary);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Keyframes */
+    @keyframes pulseBeacon {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.55; }
+    }
+    @keyframes rippleRing {
+      0% { transform: scale(0.9); opacity: 0.7; }
+      100% { transform: scale(2.3); opacity: 0; }
+    }
+    @keyframes valueFlash {
+      0% { background-color: color-mix(in srgb, var(--primary) 18%, transparent); }
+      100% { background-color: transparent; }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .flash-update {
+      animation: valueFlash 480ms var(--ease-out);
+      border-radius: 4px;
+    }
+
+    /* Hero Header Card */
+    .hero-card {
+      position: relative;
+      background: linear-gradient(135deg, #ffffff 0%, #f5fbfc 58%, #eaf5f7 100%);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) clamp(1.25rem, 2.5vw, 2rem);
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      animation: fadeSlideUp 420ms var(--ease-out);
+    }
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -90px;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgb(11 122 138 / 0.11) 0%, transparent 68%);
+      pointer-events: none;
+    }
+
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      border: 1px solid color-mix(in srgb, var(--primary) 20%, transparent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.85rem;
+      border-radius: var(--rounded-full);
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: var(--rounded-full);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+    }
+    .beacon-dot {
+      position: relative;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--tertiary);
+      display: inline-block;
+    }
+    .beacon-dot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: var(--tertiary);
+      animation: rippleRing 1.9s infinite cubic-bezier(0.2, 0.8, 0.4, 1);
+    }
+    .live-badge[data-playing="true"] {
+      border-color: color-mix(in srgb, var(--primary) 45%, transparent);
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+    }
+    .live-badge[data-playing="true"] .beacon-dot,
+    .live-badge[data-playing="true"] .beacon-dot::after {
+      background: var(--primary);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 28ch;
+    }
+
+    .hero-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+
+    .lede {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 72ch;
+      margin: 0;
+    }
+
+    .hero-telemetry {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .telemetry-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+    }
+    .telemetry-pill strong {
+      font-family: var(--font-mono);
+      color: var(--on-surface);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .caption {
+      font-size: 0.86rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Elevated Cards */
+    .card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+      transition: box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .card:hover {
+      box-shadow: var(--card-shadow-hover);
+    }
+
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-shadow);
+      transition: border-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .status-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--card-shadow-hover);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+    .status-card[data-status="warn"] { border-left-color: var(--warning); }
+
+    /* Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: 0.28rem 0.75rem;
+      border-radius: var(--rounded-full);
+      background: color-mix(in srgb, var(--tertiary) 13%, var(--background));
+      color: var(--secondary);
+      white-space: nowrap;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="alert"] {
+      background: color-mix(in srgb, var(--error) 12%, var(--background));
+      color: var(--error);
+    }
+    .chip[data-status="warn"] {
+      background: color-mix(in srgb, var(--warning) 15%, var(--background));
+      color: #8f4e00;
+    }
+
+    /* Control Deck */
+    .control-panel {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .preset-btn {
+      min-height: 42px;
+      padding: 0.45rem 0.95rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all var(--dur-micro) var(--ease-out);
+    }
+    .preset-btn:hover {
+      background: var(--background);
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .preset-btn:active { transform: scale(0.98); }
+    .preset-btn[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: 0 3px 10px rgb(11 122 138 / 0.24);
+    }
+
+    .params-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(195px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .field-value {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: 0.1rem 0.45rem;
+      border-radius: 0.35rem;
+      font-size: 0.78rem;
+    }
+
+    .input-control, .select-control {
+      min-height: 42px;
+      width: 100%;
+      padding: 0.4rem 0.75rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      transition: border-color var(--dur-micro), background-color var(--dur-micro), box-shadow var(--dur-micro);
+    }
+    .input-control:hover, .select-control:hover {
+      border-color: var(--outline);
+      background: var(--background);
+    }
+    .input-control:focus, .select-control:focus {
+      border-color: var(--primary);
+      background: var(--background);
+      box-shadow: 0 0 0 3px rgb(11 122 138 / 0.15);
+      outline: none;
+    }
+
+    /* Custom Tactile Range Sliders */
+    .range-control {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      margin: 17px 0;
+      border-radius: var(--rounded-full);
+      background: linear-gradient(90deg, var(--primary) var(--pct, 50%), var(--surface-container) var(--pct, 50%));
+      cursor: pointer;
+      outline: none;
+    }
+    .range-control::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--background);
+      border: 3px solid var(--primary);
+      box-shadow: 0 2px 6px rgb(15 36 44 / 0.2);
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro);
+    }
+    .range-control::-webkit-slider-thumb:hover {
+      transform: scale(1.14);
+      box-shadow: 0 0 0 5px rgb(11 122 138 / 0.15);
+    }
+    .range-control::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--background);
+      border: 3px solid var(--primary);
+      box-shadow: 0 2px 6px rgb(15 36 44 / 0.2);
+    }
+
+    /* Playback Toolbar */
+    .playback-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 42px;
+      padding: 0.45rem 0.95rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all var(--dur-micro) var(--ease-out);
+    }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: 0 2px 8px rgb(11 122 138 / 0.25);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgb(11 122 138 / 0.3);
+    }
+    .btn-outline {
+      background: var(--background);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: var(--primary-container);
+    }
+    .btn-subtle {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-subtle:hover:not(:disabled) {
+      background: var(--background);
+      border-color: var(--primary);
+    }
+    .btn-subtle[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    /* Segmented Speed Switch */
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 3px;
+      gap: 2px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.78rem;
+      padding: 0.42rem 0.65rem;
+      border-radius: calc(var(--rounded) - 3px);
+      cursor: pointer;
+      transition: all var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn:hover { color: var(--on-surface); }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--background);
+      color: var(--on-primary-container);
+      box-shadow: 0 1px 3px rgb(15 36 44 / 0.12);
+    }
+
+    /* Step Narrative Banner */
+    .step-banner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .step-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: var(--surface-container);
+    }
+    .step-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--tertiary));
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .step-scrubber {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .step-scrubber .range-control {
+      flex: 1;
+      margin: 14px 0;
+    }
+
+    /* Side-by-side GPS Map Arena */
+    .maps-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .layer-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .layer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--dur-micro) var(--ease-out);
+    }
+    .layer-pill[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .maps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .map-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      container-type: inline-size;
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .map-card:hover { box-shadow: var(--card-shadow-hover); }
+
+    .map-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .map-mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      padding: 0.55rem 0.75rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+    .mini-stat-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .mini-stat-val {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 410px;
+      aspect-ratio: 1 / 0.88;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      overflow: hidden;
+      transition: border-color var(--dur-micro), box-shadow var(--dur-micro);
+    }
+    .canvas-wrap.add-mode-active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgb(11 122 138 / 0.16);
+    }
+    .canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+    .canvas-wrap.add-mode-active canvas {
+      cursor: cell;
+    }
+
+    .map-tooltip, .chart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: rgba(15, 36, 44, 0.94);
+      backdrop-filter: blur(6px);
+      color: #ffffff;
+      padding: 0.4rem 0.65rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      line-height: 1.45;
+      white-space: nowrap;
+      z-index: 10;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      box-shadow: 0 6px 18px rgb(15 36 44 / 0.22);
+    }
+    .map-tooltip.visible, .chart-tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Legend Strip */
+    .legend-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      align-items: center;
+      padding: 0.65rem 1rem;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .legend-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .legend-diamond {
+      width: 10px;
+      height: 10px;
+      transform: rotate(45deg);
+      display: inline-block;
+      border: 2px solid var(--on-surface);
+      background: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(235px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 1.55rem;
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0.35rem 0;
+    }
+    .kpi-caption {
+      font-size: 0.83rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .kpi-caption.positive { color: var(--secondary); font-weight: 600; }
+    .kpi-caption.alert { color: var(--error); font-weight: 600; }
+
+    /* Tables */
+    .table-scroll {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--background);
+      box-shadow: var(--card-shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    thead th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    tbody td {
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: middle;
+      transition: background-color var(--dur-micro);
+    }
+    tbody tr:hover td {
+      background: color-mix(in srgb, var(--primary-container) 45%, var(--background));
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    td.num, th.num {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Charts */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .chart-box {
+      position: relative;
+      min-height: 245px;
+      width: 100%;
+    }
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    /* Analysis Grid */
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .callout {
+      background: var(--primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary-container);
+    }
+
+    .formula-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      color: var(--on-surface);
+      overflow-x: auto;
+    }
+
+    .inline-msg {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.84rem;
+      color: var(--on-primary-container);
+      font-weight: 600;
+      min-height: 1.4em;
+    }
+
+    /* Floating Toast */
+    .toast-pill {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      border-radius: var(--rounded-full);
+      background: var(--on-surface);
+      color: #ffffff;
+      font-family: var(--font-label);
+      font-size: 0.83rem;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgb(15 36 44 / 0.25);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
+    }
+    .toast-pill.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .footer-note {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+    }
+
+    @container (max-width: 440px) {
+      .map-mini-stats {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .maps-grid, .analysis-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .step-banner {
+        grid-template-columns: 1fr;
+      }
+      .canvas-wrap {
+        min-height: 320px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="page-grid">
+
+      <!-- Hero Header -->
+      <header class="hero-card">
+        <div class="hero-top-row">
+          <div class="kicker">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle><path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path></svg>
+            <span>Dịch tễ học Không gian &amp; Khai phá Dữ liệu GPS</span>
+          </div>
+          <div class="live-badge" id="live-beacon" data-playing="false">
+            <span class="beacon-dot" aria-hidden="true"></span>
+            <span id="live-beacon-text">Mô phỏng Tương tác Thời gian thực</span>
+          </div>
+        </div>
+
+        <h1 class="title">So sánh K-Means và K-Means++ trong Khoanh vùng Điểm nóng Sốt xuất huyết</h1>
+
+        <div class="hero-bottom">
+          <p class="lede">
+            Quan sát trực tiếp quá trình khởi tạo tâm cụm và hội tụ trên tọa độ GPS ca bệnh (Vĩ độ, Kinh độ).
+            Theo dõi cách khởi tạo ngẫu nhiên của K-Means dễ rơi vào cực tiểu cục bộ (Local Minima), trong khi phân bổ xác suất <span class="mono">D(x)²</span> của K-Means++ tách chính xác các ổ dịch.
+          </p>
+          <div class="hero-telemetry">
+            <span class="telemetry-pill">Ca bệnh: <strong id="hero-summary-n">180</strong></span>
+            <span class="telemetry-pill">Số cụm: <strong id="hero-summary-k">K = 3</strong></span>
+            <span class="telemetry-pill">Seed: <strong id="hero-summary-seed">#101</strong></span>
+          </div>
+        </div>
+      </header>
+
+      <!-- 1. Control Deck -->
+      <section class="card control-panel" aria-label="Bảng điều khiển giả lập dữ liệu và thuật toán">
+        <div>
+          <div class="field-label" style="margin-bottom: 0.45rem;">Kịch bản phân bố ca bệnh GPS (Presets)</div>
+          <div class="preset-row" id="preset-row">
+            <button type="button" class="preset-btn" data-preset="trap3" aria-pressed="true" onclick="selectPreset('trap3')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+              <span>Bẫy Local Minima (3 ổ dịch lệch mật độ)</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="urban4" aria-pressed="false" onclick="selectPreset('urban4')">
+              <span>4 Ổ dịch Đô thị mật độ hỗn hợp</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="outliers3" aria-pressed="false" onclick="selectPreset('outliers3')">
+              <span>3 Ổ dịch + Ca ngoại lệ (Outliers)</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="ring5" aria-pressed="false" onclick="selectPreset('ring5')">
+              <span>5 Điểm nóng Vành đai (K = 5)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="params-grid">
+          <div class="field">
+            <label class="field-label" for="slider-k">
+              <span>Số cụm tâm ổ dịch (K)</span>
+              <span class="field-value" id="val-k">3</span>
+            </label>
+            <input type="range" id="slider-k" class="range-control" min="2" max="6" step="1" value="3" oninput="onKChange(this.value)">
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="slider-n">
+              <span>Tổng số ca bệnh giả lập (N)</span>
+              <span class="field-value" id="val-n">180</span>
+            </label>
+            <input type="range" id="slider-n" class="range-control" min="60" max="300" step="20" value="180" oninput="onNChange(this.value)">
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="select-spread">Độ phân tán ổ dịch</label>
+            <select id="select-spread" class="select-control" onchange="onSpreadChange(this.value)">
+              <option value="tight">Tập trung hẹp (ổ dịch rõ)</option>
+              <option value="medium" selected>Trung bình (đô thị)</option>
+              <option value="wide">Phân tán rộng (gần chồng lấn)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="input-seed">
+              <span>Mã gieo ngẫu nhiên (Seed)</span>
+              <span class="field-value mono" id="val-init-seed">Init #1</span>
+            </label>
+            <input type="number" id="input-seed" class="input-control mono" min="1" max="9999" value="101" onchange="onDataSeedChange(this.value)">
+          </div>
+        </div>
+
+        <div class="playback-bar">
+          <div class="btn-group">
+            <button type="button" id="btn-play" class="btn btn-primary" onclick="toggleAutoPlay()">
+              <svg id="icon-play" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+              <span id="btn-play-label">Chạy tự động</span>
+            </button>
+            <button type="button" id="btn-step-next" class="btn btn-outline" onclick="stepForward()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+              <span>Bước tiếp theo</span>
+            </button>
+            <button type="button" id="btn-step-prev" class="btn btn-subtle" onclick="stepBackward()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
+              <span>Lùi bước</span>
+            </button>
+            <button type="button" id="btn-reset" class="btn btn-subtle" onclick="resetSimulation()">
+              <span>Đặt lại (t = 0)</span>
+            </button>
+          </div>
+
+          <div class="btn-group">
+            <button type="button" id="btn-reroll-init" class="btn btn-subtle" onclick="rerollInitSeed()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"></circle><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"></circle><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"></circle><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"></circle></svg>
+              <span>Đổi khởi tạo tâm mới</span>
+            </button>
+            <button type="button" id="btn-find-trap" class="btn btn-subtle" onclick="findLocalMinimaTrap()">
+              <span>Tìm mẫu bẫy Local Minima</span>
+            </button>
+            <button type="button" id="btn-add-mode" class="btn btn-subtle" aria-pressed="false" onclick="toggleAddCaseMode()">
+              <span>+ Click bản đồ thêm ca</span>
+            </button>
+            <button type="button" id="btn-clear-custom" class="btn btn-subtle" onclick="clearCustomCases()" style="display: none;">
+              <span>Xóa ca thêm tay</span>
+            </button>
+
+            <div class="segmented" role="group" aria-label="Tốc độ mô phỏng">
+              <button type="button" class="seg-btn" data-speed="1100" aria-pressed="false" onclick="onSpeedChange(1100)">Chậm</button>
+              <button type="button" class="seg-btn" data-speed="650" aria-pressed="true" onclick="onSpeedChange(650)">Vừa</button>
+              <button type="button" class="seg-btn" data-speed="280" aria-pressed="false" onclick="onSpeedChange(280)">Nhanh</button>
+            </div>
+          </div>
+        </div>
+        <div id="action-status-msg" class="inline-msg" aria-live="polite"></div>
+      </section>
+
+      <!-- Step Narration & Progress Banner -->
+      <section class="status-card step-banner" id="step-banner" data-status="info" aria-live="polite">
+        <div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-xs);">
+            <span class="chip" data-status="info" id="step-phase-chip">Bước 0 / 0</span>
+            <strong class="subhead" id="step-title">Sẵn sàng khởi chạy mô phỏng</strong>
+          </div>
+          <p class="caption" id="step-desc">
+            Nhấn «Bước tiếp theo» để xem quá trình chọn từng tâm ban đầu, hoặc nhấn «Chạy tự động» để quan sát toàn bộ quá trình hội tụ.
+          </p>
+        </div>
+        <div class="step-scrubber" style="min-width: min(270px, 100%);">
+          <span class="mono" style="font-size: 0.8rem; color: var(--on-surface-variant);" id="step-counter-label">0/0</span>
+          <input type="range" id="step-slider" class="range-control" min="0" max="1" value="0" aria-label="Thanh tua từng bước thuật toán" oninput="jumpToStep(this.value)">
+        </div>
+        <div class="step-progress-track" aria-hidden="true">
+          <div class="step-progress-fill" id="step-progress-fill"></div>
+        </div>
+      </section>
+
+      <!-- 2. Side-by-Side GPS 2D Maps -->
+      <section aria-label="Bản đồ tọa độ GPS 2D so sánh hai thuật toán">
+        <div class="maps-toolbar">
+          <h2 class="section-title" style="margin: 0;">Mô phỏng Không gian Tọa độ GPS Ca bệnh</h2>
+          <div class="layer-toggles" role="group" aria-label="Bật tắt lớp hiển thị bản đồ">
+            <button type="button" class="layer-pill" id="layer-voronoi" aria-pressed="true" onclick="toggleLayer('voronoi')">Vùng Voronoi</button>
+            <button type="button" class="layer-pill" id="layer-rings" aria-pressed="true" onclick="toggleLayer('rings')">Vòng bao 90%</button>
+            <button type="button" class="layer-pill" id="layer-trails" aria-pressed="true" onclick="toggleLayer('trails')">Quỹ đạo tâm</button>
+          </div>
+        </div>
+
+        <div class="maps-grid">
+          <!-- K-Means Panel -->
+          <article class="map-card">
+            <div class="map-card-header">
+              <div>
+                <h3 class="subhead">K-Means (Khởi tạo Ngẫu nhiên)</h3>
+                <p class="caption">Chọn K tâm ban đầu đồng đều với xác suất 1/N</p>
+              </div>
+              <span class="chip" id="km-status-chip" data-status="info">Chờ khởi tạo</span>
+            </div>
+
+            <div class="map-mini-stats">
+              <div>
+                <span class="mini-stat-label">Vòng lặp</span>
+                <span class="mini-stat-val" id="km-live-iter">0</span>
+              </div>
+              <div>
+                <span class="mini-stat-label">Inertia / WCSS (km²)</span>
+                <span class="mini-stat-val" id="km-live-wcss">—</span>
+              </div>
+              <div>
+                <span class="mini-stat-label">Silhouette</span>
+                <span class="mini-stat-val" id="km-live-sil">—</span>
+              </div>
+            </div>
+
+            <div class="canvas-wrap" id="wrap-km">
+              <canvas id="canvas-km" aria-label="Bản đồ phân cụm K-Means trên tọa độ GPS"></canvas>
+              <div class="map-tooltip" id="tooltip-km"></div>
+            </div>
+          </article>
+
+          <!-- K-Means++ Panel -->
+          <article class="map-card">
+            <div class="map-card-header">
+              <div>
+                <h3 class="subhead">K-Means++ (Khởi tạo Xác suất D²)</h3>
+                <p class="caption">Ưu tiên tâm mới cách xa tâm cũ theo tỷ lệ D(x)² / ∑D²</p>
+              </div>
+              <span class="chip" id="kmpp-status-chip" data-status="info">Chờ khởi tạo</span>
+            </div>
+
+            <div class="map-mini-stats">
+              <div>
+                <span class="mini-stat-label">Vòng lặp</span>
+                <span class="mini-stat-val" id="kmpp-live-iter">0</span>
+              </div>
+              <div>
+                <span class="mini-stat-label">Inertia / WCSS (km²)</span>
+                <span class="mini-stat-val" id="kmpp-live-wcss">—</span>
+              </div>
+              <div>
+                <span class="mini-stat-label">Silhouette</span>
+                <span class="mini-stat-val" id="kmpp-live-sil">—</span>
+              </div>
+            </div>
+
+            <div class="canvas-wrap" id="wrap-kmpp">
+              <canvas id="canvas-kmpp" aria-label="Bản đồ phân cụm K-Means++ trên tọa độ GPS"></canvas>
+              <div class="map-tooltip" id="tooltip-kmpp"></div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Shared Map Legend -->
+        <div class="legend-strip" style="margin-top: var(--space-sm);" aria-label="Chú giải ký hiệu bản đồ">
+          <span class="legend-item"><span class="legend-swatch" style="background: var(--cluster-0);"></span> Ca bệnh theo cụm màu</span>
+          <span class="legend-item"><span class="legend-diamond"></span> Tâm cụm hiện tại (C₁…Cₖ)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background: transparent; border: 2px dashed var(--primary);"></span> Vòng bao 90% ca bệnh của ổ dịch</span>
+          <span class="legend-item"><span class="legend-swatch" style="background: color-mix(in srgb, var(--warning) 40%, transparent); border: 1.5px solid var(--warning);"></span> Quầng xác suất D(x)² (Pha khởi tạo K-Means++)</span>
+          <span class="legend-item">Đường nét đứt có mũi tên = Quỹ đạo dịch chuyển tâm</span>
+        </div>
+      </section>
+
+      <!-- 3. KPI Summary & Detailed Comparison Table -->
+      <section aria-label="Kết quả định lượng và bảng so sánh">
+        <h2 class="section-title">Bảng So sánh Hiệu năng Hội tụ &amp; Chất lượng Phân cụm</h2>
+        <p class="caption" style="margin-bottom: var(--space-md);">
+          Các chỉ số dưới đây so sánh kết quả cuối cùng khi cả hai thuật toán hội tụ trên cùng tập tọa độ ca bệnh GPS (đo thời gian trung bình qua 50 lượt thực thi thuần toán học).
+        </p>
+
+        <div class="kpi-grid" style="margin-bottom: var(--space-lg);">
+          <div class="status-card" id="kpi-card-wcss" data-status="ok">
+            <span class="kpi-label">Chênh lệch Inertia / WCSS</span>
+            <div class="kpi-value" id="kpi-wcss-diff">—</div>
+            <p class="kpi-caption" id="kpi-wcss-note">Đang tính toán...</p>
+          </div>
+          <div class="status-card" data-status="info">
+            <span class="kpi-label">Số vòng lặp hội tụ</span>
+            <div class="kpi-value" id="kpi-iter-val">—</div>
+            <p class="kpi-caption" id="kpi-iter-note">K-Means vs K-Means++</p>
+          </div>
+          <div class="status-card" id="kpi-card-sil" data-status="ok">
+            <span class="kpi-label">Hệ số Silhouette [-1, +1]</span>
+            <div class="kpi-value" id="kpi-sil-val">—</div>
+            <p class="kpi-caption" id="kpi-sil-note">Càng gần +1 càng tách biệt rõ</p>
+          </div>
+          <div class="status-card" data-status="info">
+            <span class="kpi-label">Thời gian thực thi</span>
+            <div class="kpi-value" id="kpi-time-val">—</div>
+            <p class="kpi-caption" id="kpi-time-note">Khởi tạo + Hội tụ (ms)</p>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Tiêu chí đánh giá</th>
+                <th class="num">K-Means (Ngẫu nhiên)</th>
+                <th class="num">K-Means++ (Xác suất D²)</th>
+                <th>Nhận xét chuyên môn</th>
+              </tr>
+            </thead>
+            <tbody id="comparison-tbody">
+              <tr><td colspan="4">Đang tải dữ liệu...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Charts: WCSS Convergence & Elbow/Silhouette -->
+      <section class="charts-grid" aria-label="Biểu đồ đường hội tụ và kiểm chứng K">
+        <div class="card">
+          <h3 class="subhead">Đường cong Giảm WCSS qua từng Vòng lặp</h3>
+          <p class="caption" style="margin-bottom: var(--space-sm);">Rê chuột vào biểu đồ để đối chiếu WCSS (km²) từng vòng lặp</p>
+          <div class="chart-box" id="box-conv">
+            <svg id="svg-convergence" class="chart-svg" viewBox="0 0 560 245" role="img" aria-label="Biểu đồ so sánh WCSS qua các vòng lặp"></svg>
+            <div class="chart-tooltip" id="tooltip-conv"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="subhead">Kiểm chứng Số cụm Tối ưu (Elbow WCSS &amp; Silhouette)</h3>
+          <p class="caption" style="margin-bottom: var(--space-sm);">Click trực tiếp vào mốc K = 2…6 trên biểu đồ để chuyển đổi số cụm</p>
+          <div class="chart-box" id="box-elbow">
+            <svg id="svg-elbow" class="chart-svg" viewBox="0 0 560 245" role="img" aria-label="Biểu đồ Elbow và Silhouette cho các giá trị K"></svg>
+            <div class="chart-tooltip" id="tooltip-elbow"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Monte Carlo Robustness Test & Detected Hotspots -->
+      <section class="analysis-grid" aria-label="Kiểm chứng độ ổn định và danh sách điểm nóng ổ dịch">
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-sm); flex-wrap: wrap;">
+            <div>
+              <h3 class="subhead">Kiểm chứng Độ ổn định (20 lần chạy ngẫu nhiên)</h3>
+              <p class="caption">Đo tần suất rơi vào bẫy Local Minima khi thay đổi hạt giống khởi tạo</p>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="runMonteCarloTest()">Chạy thử 20 lần</button>
+          </div>
+
+          <div id="mc-summary" style="margin: var(--space-md) 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm);">
+            <div class="status-card" data-status="alert" style="padding: var(--space-sm) var(--space-md);">
+              <span class="mini-stat-label">K-Means kẹt Local Minima</span>
+              <span class="mini-stat-val" id="mc-km-traps">—</span>
+            </div>
+            <div class="status-card" data-status="ok" style="padding: var(--space-sm) var(--space-md);">
+              <span class="mini-stat-label">K-Means++ kẹt Local Minima</span>
+              <span class="mini-stat-val" id="mc-kmpp-traps">—</span>
+            </div>
+          </div>
+
+          <div class="chart-box" id="box-mc" style="min-height: 190px;">
+            <svg id="svg-montecarlo" class="chart-svg" viewBox="0 0 520 190" role="img" aria-label="Biểu đồ phân bố WCSS qua 20 lần chạy ngẫu nhiên"></svg>
+            <div class="chart-tooltip" id="tooltip-mc"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-sm); flex-wrap: wrap; margin-bottom: var(--space-md);">
+            <div>
+              <h3 class="subhead">Danh sách Điểm nóng Ổ dịch (Theo K-Means++)</h3>
+              <p class="caption">Tọa độ tâm khoanh vùng phun hóa chất &amp; giám sát vector truyền bệnh</p>
+            </div>
+            <button type="button" class="btn btn-outline" onclick="exportCsvData()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              <span>Xuất CSV tọa độ</span>
+            </button>
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ổ dịch</th>
+                  <th class="num">Tâm (Vĩ độ, Kinh độ)</th>
+                  <th class="num">Số ca</th>
+                  <th class="num">Bán kính 90%</th>
+                  <th>Mức ưu tiên</th>
+                </tr>
+              </thead>
+              <tbody id="hotspots-tbody">
+                <tr><td colspan="5">Đang phân tích...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Mathematical Basis & Source Grounding -->
+      <section class="card" aria-label="Cơ sở toán học và phương pháp">
+        <h2 class="section-title">Cơ sở Toán học &amp; Cơ chế Tránh bẫy Cực tiểu Cục bộ</h2>
+        <div class="analysis-grid" style="margin-top: var(--space-sm);">
+          <div class="callout">
+            <strong>Vì sao K-Means dễ bị kẹt Local Minima trên dữ liệu dịch tễ?</strong>
+            <p style="margin: var(--space-xs) 0 0 0;">
+              Khi một ổ dịch có mật độ ca bệnh rất cao (ví dụ 55% tổng ca ở một quận trung tâm), lấy mẫu ngẫu nhiên đồng đều (1/N) thường chọn 2 hoặc 3 tâm rơi vào cùng một cụm lớn đó.
+              Trong quá trình lặp, các ranh giới Voronoi chia cắt cụm lớn thành các mảnh nhỏ, khiến tâm cụm không thể vượt qua khoảng trống địa lý để sang các ổ dịch vệ tinh ở xa — dẫn đến hai ổ dịch riêng biệt bị gộp làm một với WCSS cao bất thường.
+            </p>
+          </div>
+
+          <div>
+            <div class="formula-box">
+              <div><strong>1. Hàm mục tiêu Inertia / WCSS:</strong> J = ∑<sub>k=1..K</sub> ∑<sub>x ∈ S<sub>k</sub></sub> ‖x − μ<sub>k</sub>‖² (km²)</div>
+              <div style="margin-top: var(--space-xs);"><strong>2. Xác suất chọn tâm tiếp theo (K-Means++):</strong> P(x<sub>i</sub>) = D(x<sub>i</sub>)² / ∑<sub>j</sub> D(x<sub>j</sub>)²</div>
+              <div style="margin-top: var(--space-xs);"><strong>3. Hệ số Silhouette:</strong> s(i) = (b(i) − a(i)) / max(a(i), b(i)) ∈ [−1, +1]</div>
+            </div>
+            <p class="caption" style="margin-top: var(--space-sm);">
+              Quy đổi tọa độ địa lý WGS84 sang khoảng cách phẳng địa phương tại vĩ độ 10.78°N (1° vĩ ≈ 110.57 km, 1° kinh ≈ 109.35 km) giúp mọi khoảng cách Euclid phản ánh đúng cự ly thực địa bằng km.
+            </p>
+          </div>
+        </div>
+
+        <p class="footer-note">
+          Cơ sở phương pháp luận tổng hợp từ tài liệu môn học Khai phá Dữ liệu Y tế (phân cụm cứng K-Means, K-Means++, phương pháp Elbow WCSS, hệ số Silhouette, chỉ số Davies-Bouldin và chuẩn hóa đơn vị đo trước khi phân cụm) cùng tổng quan ứng dụng khai phá dữ liệu trong y khoa (Maleki Birjandi &amp; Khasteh). Bộ dữ liệu tọa độ ca bệnh GPS trên giao diện là dữ liệu giả lập phục vụ giảng dạy và mô phỏng thuật toán.
+        </p>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="toast-pill" id="toast-pill" role="status" aria-live="polite"></div>
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // 1. GEOGRAPHIC & PRNG UTILITIES
+    // =========================================================================
+    const LAT_MIN = 10.710;
+    const LAT_MAX = 10.850;
+    const LNG_MIN = 106.610;
+    const LNG_MAX = 106.750;
+    const KM_PER_LAT = 110.574;
+    const KM_PER_LNG = 109.350;
+
+    function toKm(lat, lng) {
+      return {
+        x: (lng - LNG_MIN) * KM_PER_LNG,
+        y: (lat - LAT_MIN) * KM_PER_LAT
+      };
+    }
+
+    function fromKm(x, y) {
+      return {
+        lat: LAT_MIN + y / KM_PER_LAT,
+        lng: LNG_MIN + x / KM_PER_LNG
+      };
+    }
+
+    function distKm2(a, b) {
+      const dx = a.x - b.x;
+      const dy = a.y - b.y;
+      return dx * dx + dy * dy;
+    }
+
+    function distKm(a, b) {
+      return Math.sqrt(distKm2(a, b));
+    }
+
+    function mulberry32(seed) {
+      let a = (seed >>> 0) || 1;
+      return function () {
+        a |= 0;
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function gaussianRandom(rng) {
+      let u = 0;
+      let v = 0;
+      while (u === 0) u = rng();
+      while (v === 0) v = rng();
+      return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+    }
+
+    // =========================================================================
+    // 2. THEME TOKEN READER
+    // =========================================================================
+    let cachedTheme = null;
+    function readTheme() {
+      if (cachedTheme) return cachedTheme;
+      const cs = getComputedStyle(document.documentElement);
+      const get = (name, fallback) => {
+        const val = cs.getPropertyValue(name);
+        return val ? val.trim() : fallback;
+      };
+      cachedTheme = {
+        bg: get('--background', '#ffffff'),
+        surfaceLow: get('--surface-container-low', '#f0f6f8'),
+        surface: get('--surface-container', '#e3eff2'),
+        ink: get('--on-surface', '#0f242c'),
+        inkMuted: get('--on-surface-variant', '#445b64'),
+        outline: get('--outline', '#7c959e'),
+        outlineVar: get('--outline-variant', '#d9e5e9'),
+        primary: get('--primary', '#0b7a8a'),
+        onPrimary: get('--on-primary', '#ffffff'),
+        tertiary: get('--tertiary', '#15803d'),
+        error: get('--error', '#c8232c'),
+        warning: get('--warning', '#c26d00'),
+        dataContext: get('--data-context', '#b8c7ca'),
+        clusters: [
+          get('--cluster-0', '#0b7a8a'),
+          get('--cluster-1', '#c8232c'),
+          get('--cluster-2', '#c26d00'),
+          get('--cluster-3', '#5658b5'),
+          get('--cluster-4', '#15803d'),
+          get('--cluster-5', '#933378')
+        ]
+      };
+      return cachedTheme;
+    }
+
+    function hexToRgba(hex, alpha) {
+      const clean = (hex || '#0b7a8a').replace('#', '');
+      if (clean.length !== 6) return `rgba(11, 122, 138, ${alpha})`;
+      const r = parseInt(clean.slice(0, 2), 16);
+      const g = parseInt(clean.slice(2, 4), 16);
+      const b = parseInt(clean.slice(4, 6), 16);
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function hexToRgbTuple(hex) {
+      const clean = (hex || '#0b7a8a').replace('#', '');
+      return [
+        parseInt(clean.slice(0, 2), 16),
+        parseInt(clean.slice(2, 4), 16),
+        parseInt(clean.slice(4, 6), 16)
+      ];
+    }
+
+    // =========================================================================
+    // 3. APPLICATION STATE & PRESETS
+    // =========================================================================
+    const PRESET_CONFIGS = {
+      trap3: {
+        name: `Bẫy Local Minima (3 ổ dịch lệch mật độ)`,
+        defaultK: 3,
+        centers: [
+          { lat: 10.740, lng: 106.637, weight: 0.30, name: `Tây Nam A` },
+          { lat: 10.753, lng: 106.652, weight: 0.28, name: `Tây Nam B` },
+          { lat: 10.824, lng: 106.720, weight: 0.21, name: `Đông Bắc` },
+          { lat: 10.744, lng: 106.726, weight: 0.21, name: `Đông Nam` }
+        ],
+        outliers: 0
+      },
+      urban4: {
+        name: `4 Ổ dịch Đô thị mật độ hỗn hợp`,
+        defaultK: 4,
+        centers: [
+          { lat: 10.742, lng: 106.642, weight: 0.40, name: `Trung tâm` },
+          { lat: 10.818, lng: 106.645, weight: 0.20, name: `Tây Bắc` },
+          { lat: 10.822, lng: 106.722, weight: 0.20, name: `Đông Bắc` },
+          { lat: 10.745, lng: 106.722, weight: 0.20, name: `Đông Nam` }
+        ],
+        outliers: 0
+      },
+      outliers3: {
+        name: `3 Ổ dịch + Ca ngoại lệ (Outliers)`,
+        defaultK: 3,
+        centers: [
+          { lat: 10.748, lng: 106.645, weight: 0.38, name: `Cụm Tây` },
+          { lat: 10.820, lng: 106.680, weight: 0.27, name: `Cụm Bắc` },
+          { lat: 10.750, lng: 106.720, weight: 0.23, name: `Cụm Đông` }
+        ],
+        outliers: 0.12
+      },
+      ring5: {
+        name: `5 Điểm nóng Vành đai (K = 5)`,
+        defaultK: 5,
+        centers: [
+          { lat: 10.780, lng: 106.680, weight: 0.30, name: `Lõi Đô thị` },
+          { lat: 10.825, lng: 106.645, weight: 0.17, name: `Vành đai TB` },
+          { lat: 10.825, lng: 106.718, weight: 0.18, name: `Vành đai ĐB` },
+          { lat: 10.736, lng: 106.642, weight: 0.17, name: `Vành đai TN` },
+          { lat: 10.736, lng: 106.720, weight: 0.18, name: `Vành đai ĐN` }
+        ],
+        outliers: 0
+      }
+    };
+
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const appState = {
+      presetId: 'trap3',
+      k: 3,
+      numCases: 180,
+      spread: 'medium',
+      dataSeed: 101,
+      initSeed: 1,
+      autoSpeed: 650,
+      addCaseMode: false,
+      layers: { voronoi: true, rings: true, trails: true },
+      customPoints: [],
+      points: [],
+      frames: [],
+      currentFrameIdx: 0,
+      isPlaying: false,
+      playTimer: null,
+      benchmark: null,
+      elbowData: null,
+      monteCarlo: null,
+      hoverKm: null,
+      hoverKmpp: null,
+      anim: {
+        startTime: 0,
+        duration: 320,
+        fromKm: [],
+        fromKmpp: [],
+        curKm: [],
+        curKmpp: []
+      }
+    };
+
+    function generateDataset() {
+      const cfg = PRESET_CONFIGS[appState.presetId] || PRESET_CONFIGS.trap3;
+      const rng = mulberry32(appState.dataSeed * 977 + 13);
+      const spreadMap = { tight: 0.0055, medium: 0.0085, wide: 0.0125 };
+      const sigma = spreadMap[appState.spread] || 0.0085;
+
+      const pts = [];
+      const nOut = Math.round(appState.numCases * (cfg.outliers || 0));
+      const nMain = appState.numCases - nOut;
+
+      for (let i = 0; i < nMain; i++) {
+        let r = rng();
+        let acc = 0;
+        let chosen = cfg.centers[0];
+        for (const c of cfg.centers) {
+          acc += c.weight;
+          if (r <= acc) {
+            chosen = c;
+            break;
+          }
+        }
+        const lat = Math.min(LAT_MAX - 0.004, Math.max(LAT_MIN + 0.004, chosen.lat + gaussianRandom(rng) * sigma));
+        const lng = Math.min(LNG_MAX - 0.004, Math.max(LNG_MIN + 0.004, chosen.lng + gaussianRandom(rng) * sigma));
+        const km = toKm(lat, lng);
+        pts.push({ id: i + 1, lat, lng, x: km.x, y: km.y, isCustom: false });
+      }
+
+      for (let j = 0; j < nOut; j++) {
+        const lat = LAT_MIN + 0.006 + rng() * (LAT_MAX - LAT_MIN - 0.012);
+        const lng = LNG_MIN + 0.006 + rng() * (LNG_MAX - LNG_MIN - 0.012);
+        const km = toKm(lat, lng);
+        pts.push({ id: nMain + j + 1, lat, lng, x: km.x, y: km.y, isCustom: false, isOutlier: true });
+      }
+
+      appState.customPoints.forEach((cp) => {
+        const km = toKm(cp.lat, cp.lng);
+        pts.push({ id: pts.length + 1, lat: cp.lat, lng: cp.lng, x: km.x, y: km.y, isCustom: true });
+      });
+
+      appState.points = pts;
+    }
+
+    // =========================================================================
+    // 4. CLUSTERING ALGORITHMS & METRICS (K-MEANS VS K-MEANS++)
+    // =========================================================================
+    function initRandomCentroids(points, k, rng) {
+      const n = points.length;
+      const chosenIndices = [];
+      const used = new Set();
+      while (chosenIndices.length < k && used.size < n) {
+        const idx = Math.floor(rng() * n);
+        if (!used.has(idx)) {
+          used.add(idx);
+          chosenIndices.push(idx);
+        }
+      }
+      return chosenIndices.map((idx, cIdx) => ({
+        x: points[idx].x,
+        y: points[idx].y,
+        lat: points[idx].lat,
+        lng: points[idx].lng,
+        sourceIdx: idx,
+        clusterId: cIdx
+      }));
+    }
+
+    function initKMeansPlusPlusSteps(points, k, rng) {
+      const n = points.length;
+      const chosenIndices = [];
+      const centroids = [];
+      const probSteps = [];
+
+      const firstIdx = Math.floor(rng() * n);
+      chosenIndices.push(firstIdx);
+      centroids.push({
+        x: points[firstIdx].x,
+        y: points[firstIdx].y,
+        lat: points[firstIdx].lat,
+        lng: points[firstIdx].lng,
+        sourceIdx: firstIdx,
+        clusterId: 0
+      });
+      probSteps.push({
+        chosenIdx: firstIdx,
+        probs: new Array(n).fill(1 / n),
+        nearestCenterIdx: new Array(n).fill(-1),
+        d2: new Array(n).fill(0)
+      });
+
+      for (let m = 1; m < k; m++) {
+        const d2 = new Array(n);
+        const nearest = new Array(n);
+        let sumD2 = 0;
+
+        for (let i = 0; i < n; i++) {
+          let bestD2 = Infinity;
+          let bestC = 0;
+          for (let c = 0; c < centroids.length; c++) {
+            const val = distKm2(points[i], centroids[c]);
+            if (val < bestD2) {
+              bestD2 = val;
+              bestC = c;
+            }
+          }
+          d2[i] = bestD2;
+          nearest[i] = bestC;
+          sumD2 += bestD2;
+        }
+
+        const probs = new Array(n);
+        if (sumD2 <= 0) {
+          for (let i = 0; i < n; i++) probs[i] = 1 / n;
+        } else {
+          for (let i = 0; i < n; i++) probs[i] = d2[i] / sumD2;
+        }
+
+        const r = rng();
+        let acc = 0;
+        let nextIdx = n - 1;
+        for (let i = 0; i < n; i++) {
+          acc += probs[i];
+          if (r <= acc) {
+            nextIdx = i;
+            break;
+          }
+        }
+
+        chosenIndices.push(nextIdx);
+        centroids.push({
+          x: points[nextIdx].x,
+          y: points[nextIdx].y,
+          lat: points[nextIdx].lat,
+          lng: points[nextIdx].lng,
+          sourceIdx: nextIdx,
+          clusterId: m
+        });
+        probSteps.push({
+          chosenIdx: nextIdx,
+          probs,
+          nearestCenterIdx: nearest,
+          d2
+        });
+      }
+
+      return { centroids, probSteps };
+    }
+
+    function assignPoints(points, centroids) {
+      const n = points.length;
+      const k = centroids.length;
+      const assignments = new Array(n);
+      let wcss = 0;
+
+      for (let i = 0; i < n; i++) {
+        let bestC = 0;
+        let bestD2 = Infinity;
+        for (let c = 0; c < k; c++) {
+          const d2 = distKm2(points[i], centroids[c]);
+          if (d2 < bestD2) {
+            bestD2 = d2;
+            bestC = c;
+          }
+        }
+        assignments[i] = bestC;
+        wcss += bestD2;
+      }
+      return { assignments, wcss };
+    }
+
+    function computeNewCentroids(points, assignments, oldCentroids) {
+      const k = oldCentroids.length;
+      const sumsX = new Array(k).fill(0);
+      const sumsY = new Array(k).fill(0);
+      const counts = new Array(k).fill(0);
+
+      for (let i = 0; i < points.length; i++) {
+        const c = assignments[i];
+        sumsX[c] += points[i].x;
+        sumsY[c] += points[i].y;
+        counts[c]++;
+      }
+
+      let maxShift = 0;
+      const nextCentroids = oldCentroids.map((old, c) => {
+        if (counts[c] === 0) return { ...old };
+        const nx = sumsX[c] / counts[c];
+        const ny = sumsY[c] / counts[c];
+        const shift = Math.hypot(nx - old.x, ny - old.y);
+        if (shift > maxShift) maxShift = shift;
+        const geo = fromKm(nx, ny);
+        return {
+          x: nx,
+          y: ny,
+          lat: geo.lat,
+          lng: geo.lng,
+          clusterId: c
+        };
+      });
+
+      return { nextCentroids, maxShift, counts };
+    }
+
+    function computeSilhouette(points, assignments, k) {
+      const n = points.length;
+      if (n <= k || k < 2) return 0;
+
+      const clusterSizes = new Array(k).fill(0);
+      for (let i = 0; i < n; i++) clusterSizes[assignments[i]]++;
+
+      let totalSil = 0;
+      for (let i = 0; i < n; i++) {
+        const ci = assignments[i];
+        if (clusterSizes[ci] <= 1) continue;
+
+        const sumDist = new Array(k).fill(0);
+        for (let j = 0; j < n; j++) {
+          if (i === j) continue;
+          sumDist[assignments[j]] += distKm(points[i], points[j]);
+        }
+
+        const a = sumDist[ci] / (clusterSizes[ci] - 1);
+        let b = Infinity;
+        for (let c = 0; c < k; c++) {
+          if (c === ci || clusterSizes[c] === 0) continue;
+          const meanD = sumDist[c] / clusterSizes[c];
+          if (meanD < b) b = meanD;
+        }
+        if (!isFinite(b)) continue;
+        const denom = Math.max(a, b);
+        if (denom > 0) totalSil += (b - a) / denom;
+      }
+
+      return totalSil / n;
+    }
+
+    function computeDaviesBouldin(points, assignments, centroids) {
+      const k = centroids.length;
+      if (k < 2) return 0;
+      const scatters = new Array(k).fill(0);
+      const counts = new Array(k).fill(0);
+
+      for (let i = 0; i < points.length; i++) {
+        const c = assignments[i];
+        scatters[c] += distKm(points[i], centroids[c]);
+        counts[c]++;
+      }
+      for (let c = 0; c < k; c++) {
+        scatters[c] = counts[c] > 0 ? scatters[c] / counts[c] : 0;
+      }
+
+      let dbSum = 0;
+      let active = 0;
+      for (let i = 0; i < k; i++) {
+        if (counts[i] === 0) continue;
+        let maxRatio = 0;
+        for (let j = 0; j < k; j++) {
+          if (i === j || counts[j] === 0) continue;
+          const sep = distKm(centroids[i], centroids[j]);
+          if (sep > 1e-6) {
+            const ratio = (scatters[i] + scatters[j]) / sep;
+            if (ratio > maxRatio) maxRatio = ratio;
+          }
+        }
+        dbSum += maxRatio;
+        active++;
+      }
+      return active > 0 ? dbSum / active : 0;
+    }
+
+    function runFullTrace(points, k, method, seed) {
+      const rng = mulberry32(seed);
+      let initCentroids;
+      let probSteps = null;
+
+      if (method === 'kmeans++') {
+        const res = initKMeansPlusPlusSteps(points, k, rng);
+        initCentroids = res.centroids;
+        probSteps = res.probSteps;
+      } else {
+        initCentroids = initRandomCentroids(points, k, rng);
+      }
+
+      let centroids = initCentroids.map(c => ({ ...c }));
+      const trails = centroids.map(c => [{ x: c.x, y: c.y, lat: c.lat, lng: c.lng }]);
+      const steps = [];
+      const wcssHistory = [];
+      let prevAssignments = null;
+      let iterations = 0;
+      const maxIter = 30;
+
+      for (let iter = 1; iter <= maxIter; iter++) {
+        const { assignments, wcss } = assignPoints(points, centroids);
+        steps.push({
+          type: 'assign',
+          iter,
+          centroids: centroids.map(c => ({ ...c })),
+          trails: trails.map(t => t.map(p => ({ ...p }))),
+          assignments: assignments.slice(),
+          wcss,
+          silhouette: computeSilhouette(points, assignments, k)
+        });
+
+        const { nextCentroids, maxShift } = computeNewCentroids(points, assignments, centroids);
+        nextCentroids.forEach((nc, idx) => {
+          trails[idx].push({ x: nc.x, y: nc.y, lat: nc.lat, lng: nc.lng });
+        });
+
+        const { wcss: postWcss } = assignPoints(points, nextCentroids);
+        wcssHistory.push(postWcss);
+        iterations = iter;
+
+        const sameAssign = prevAssignments && assignments.every((v, idx) => v === prevAssignments[idx]);
+        const converged = maxShift < 1e-4 || (sameAssign && iter > 1);
+
+        steps.push({
+          type: 'update',
+          iter,
+          centroids: nextCentroids.map(c => ({ ...c })),
+          trails: trails.map(t => t.map(p => ({ ...p }))),
+          assignments: assignments.slice(),
+          wcss: postWcss,
+          silhouette: computeSilhouette(points, assignments, k),
+          converged
+        });
+
+        centroids = nextCentroids;
+        prevAssignments = assignments;
+        if (converged) break;
+      }
+
+      const finalStep = steps[steps.length - 1];
+      const dbIndex = computeDaviesBouldin(points, finalStep.assignments, finalStep.centroids);
+
+      return {
+        initCentroids,
+        probSteps,
+        steps,
+        wcssHistory,
+        iterations,
+        finalWcss: finalStep.wcss,
+        finalSilhouette: finalStep.silhouette,
+        finalDb: dbIndex,
+        finalAssignments: finalStep.assignments,
+        finalCentroids: finalStep.centroids
+      };
+    }
+
+    function measurePureTiming(points, k, initSeed) {
+      const runs = 50;
+      let kmInitTotal = 0;
+      let kmConvTotal = 0;
+      for (let r = 0; r < runs; r++) {
+        const rng = mulberry32(initSeed * 131 + 17);
+        const t0 = performance.now();
+        let centroids = initRandomCentroids(points, k, rng);
+        const t1 = performance.now();
+        kmInitTotal += (t1 - t0);
+
+        const t2 = performance.now();
+        let prev = null;
+        for (let iter = 0; iter < 30; iter++) {
+          const { assignments } = assignPoints(points, centroids);
+          const { nextCentroids, maxShift } = computeNewCentroids(points, assignments, centroids);
+          const same = prev && assignments.every((v, idx) => v === prev[idx]);
+          centroids = nextCentroids;
+          prev = assignments;
+          if (maxShift < 1e-4 || (same && iter > 0)) break;
+        }
+        const t3 = performance.now();
+        kmConvTotal += (t3 - t2);
+      }
+
+      let kmppInitTotal = 0;
+      let kmppConvTotal = 0;
+      for (let r = 0; r < runs; r++) {
+        const rng = mulberry32(initSeed * 131 + 911);
+        const t0 = performance.now();
+        const res = initKMeansPlusPlusSteps(points, k, rng);
+        let centroids = res.centroids;
+        const t1 = performance.now();
+        kmppInitTotal += (t1 - t0);
+
+        const t2 = performance.now();
+        let prev = null;
+        for (let iter = 0; iter < 30; iter++) {
+          const { assignments } = assignPoints(points, centroids);
+          const { nextCentroids, maxShift } = computeNewCentroids(points, assignments, centroids);
+          const same = prev && assignments.every((v, idx) => v === prev[idx]);
+          centroids = nextCentroids;
+          prev = assignments;
+          if (maxShift < 1e-4 || (same && iter > 0)) break;
+        }
+        const t3 = performance.now();
+        kmppConvTotal += (t3 - t2);
+      }
+
+      return {
+        kmInitMs: kmInitTotal / runs,
+        kmConvMs: kmConvTotal / runs,
+        kmTotalMs: (kmInitTotal + kmConvTotal) / runs,
+        kmppInitMs: kmppInitTotal / runs,
+        kmppConvMs: kmppConvTotal / runs,
+        kmppTotalMs: (kmppInitTotal + kmppConvTotal) / runs
+      };
+    }
+
+    function buildTimeline() {
+      const pts = appState.points;
+      const k = appState.k;
+
+      const kmTrace = runFullTrace(pts, k, 'kmeans', appState.initSeed * 131 + 17);
+      const kmppTrace = runFullTrace(pts, k, 'kmeans++', appState.initSeed * 131 + 911);
+      const timing = measurePureTiming(pts, k, appState.initSeed);
+
+      const bestKnownWcss = Math.min(kmTrace.finalWcss, kmppTrace.finalWcss);
+      const kmTrapped = kmTrace.finalWcss > bestKnownWcss * 1.15;
+      const kmppTrapped = kmppTrace.finalWcss > bestKnownWcss * 1.15;
+
+      appState.benchmark = { kmTrace, kmppTrace, timing, kmTrapped, kmppTrapped };
+
+      const frames = [];
+
+      frames.push({
+        phase: 'raw',
+        title: `Dữ liệu GPS thô (${pts.length} ca bệnh sốt xuất huyết)`,
+        desc: `Tất cả tọa độ GPS ca bệnh đã được chuẩn hóa sang mặt phẳng km địa phương. Chưa có tâm cụm nào được chọn.`,
+        status: 'info',
+        km: {
+          centroids: [],
+          trails: [],
+          assignments: null,
+          wcss: null,
+          sil: null,
+          iter: 0,
+          chipText: `Chờ khởi tạo`,
+          chipStatus: `info`
+        },
+        kmpp: {
+          centroids: [],
+          trails: [],
+          assignments: null,
+          wcss: null,
+          sil: null,
+          iter: 0,
+          probOverlay: null,
+          chipText: `Chờ khởi tạo`,
+          chipStatus: `info`
+        }
+      });
+
+      for (let m = 0; m < k; m++) {
+        const kmCentroidsSoFar = kmTrace.initCentroids.slice(0, m + 1);
+        const kmppCentroidsSoFar = kmppTrace.initCentroids.slice(0, m + 1);
+        const probInfo = kmppTrace.probSteps[m];
+        const chosenPt = pts[probInfo.chosenIdx];
+        const chosenProbPct = (probInfo.probs[probInfo.chosenIdx] * 100).toFixed(2);
+
+        const descText = m === 0
+          ? `Tâm đầu tiên C₁ được chọn ngẫu nhiên ở cả hai thuật toán. Đây là điểm neo ban đầu trên bản đồ dịch tễ.`
+          : `K-Means chọn ngẫu nhiên đồng đều (1/${pts.length} = ${(100 / pts.length).toFixed(2)}%) nên dễ lặp lại cùng một ổ dịch đông. K-Means++ tính D(x)² tới tâm gần nhất — ca bệnh #${chosenPt.id} ở ổ dịch xa nhận xác suất cao hơn và được chọn làm C${m + 1} (P = ${chosenProbPct}%).`;
+
+        frames.push({
+          phase: 'init',
+          initIndex: m,
+          title: `Pha 1/2 — Khởi tạo tâm cụm thứ ${m + 1}/${k} (C${m + 1})`,
+          desc: descText,
+          status: 'info',
+          km: {
+            centroids: kmCentroidsSoFar,
+            trails: kmCentroidsSoFar.map(c => [c]),
+            assignments: null,
+            wcss: null,
+            sil: null,
+            iter: 0,
+            newHighlightIdx: m,
+            chipText: `Đang khởi tạo (${m + 1}/${k})`,
+            chipStatus: `info`
+          },
+          kmpp: {
+            centroids: kmppCentroidsSoFar,
+            trails: kmppCentroidsSoFar.map(c => [c]),
+            assignments: null,
+            wcss: null,
+            sil: null,
+            iter: 0,
+            newHighlightIdx: m,
+            probOverlay: m > 0 ? probInfo : null,
+            chipText: m === 0 ? `Chọn C₁ ngẫu nhiên` : `Lấy mẫu theo P ∝ D(x)²`,
+            chipStatus: `info`
+          }
+        });
+      }
+
+      const maxSteps = Math.max(kmTrace.steps.length, kmppTrace.steps.length);
+      for (let s = 0; s < maxSteps; s++) {
+        const kmStep = kmTrace.steps[Math.min(s, kmTrace.steps.length - 1)];
+        const kmppStep = kmppTrace.steps[Math.min(s, kmppTrace.steps.length - 1)];
+        const kmDone = s >= kmTrace.steps.length - 1 && kmStep.converged;
+        const kmppDone = s >= kmppTrace.steps.length - 1 && kmppStep.converged;
+        const bothDone = kmDone && kmppDone;
+
+        const iterLabel = Math.max(kmStep.iter, kmppStep.iter);
+        let title = `Pha 2/2 — Vòng lặp #${iterLabel}: ${kmStep.type === 'assign' ? 'Gán ca bệnh vào tâm gần nhất' : 'Cập nhật vị trí tâm cụm'}`;
+        let desc = kmStep.type === 'assign'
+          ? `Mỗi ca bệnh GPS được phân vào vùng Voronoi của tâm cụm có khoảng cách Euclid (km) nhỏ nhất.`
+          : `Mỗi tâm cụm dịch chuyển mượt đến tọa độ trung bình (centroid) của các ca bệnh trong cụm.`;
+
+        let bannerStatus = 'info';
+        if (bothDone) {
+          title = `Hoàn tất hội tụ — Đối chiếu kết quả cuối cùng`;
+          if (kmTrapped && !kmppTrapped) {
+            desc = `K-Means bị kẹt tại cực tiểu cục bộ (Local Minima) với WCSS = ${kmTrace.finalWcss.toFixed(1)} km², trong khi K-Means++ khoanh vùng chính xác ổ dịch ở WCSS = ${kmppTrace.finalWcss.toFixed(1)} km².`;
+            bannerStatus = 'ok';
+          } else {
+            desc = `Cả hai thuật toán đã ổn định hoàn toàn (tâm cụm ngừng dịch chuyển). So sánh WCSS, số vòng lặp và độ tách biệt Silhouette ở bảng bên dưới.`;
+            bannerStatus = 'ok';
+          }
+        }
+
+        frames.push({
+          phase: bothDone ? 'done' : 'iterate',
+          title,
+          desc,
+          status: bannerStatus,
+          km: {
+            centroids: kmStep.centroids,
+            trails: kmStep.trails,
+            assignments: kmStep.assignments,
+            wcss: kmStep.wcss,
+            sil: kmStep.silhouette,
+            iter: kmStep.iter,
+            chipText: kmDone ? (kmTrapped ? `Kẹt Local Minima` : `Đã hội tụ (${kmTrace.iterations} vòng)`) : `Vòng #${kmStep.iter}`,
+            chipStatus: kmDone ? (kmTrapped ? `alert` : `ok`) : `info`
+          },
+          kmpp: {
+            centroids: kmppStep.centroids,
+            trails: kmppStep.trails,
+            assignments: kmppStep.assignments,
+            wcss: kmppStep.wcss,
+            sil: kmppStep.silhouette,
+            iter: kmppStep.iter,
+            probOverlay: null,
+            chipText: kmppDone ? (kmppTrapped ? `Hội tụ (WCSS cao)` : `Khoanh vùng tối ưu (${kmppTrace.iterations} vòng)`) : `Vòng #${kmppStep.iter}`,
+            chipStatus: kmppDone ? (kmppTrapped ? `warn` : `ok`) : `info`
+          }
+        });
+      }
+
+      appState.frames = frames;
+    }
+
+    function computeElbowSeries() {
+      const pts = appState.points;
+      const results = [];
+      for (let testK = 2; testK <= 6; testK++) {
+        let best = null;
+        for (let r = 0; r < 3; r++) {
+          const tr = runFullTrace(pts, testK, 'kmeans++', appState.dataSeed * 53 + r * 37 + testK);
+          if (!best || tr.finalWcss < best.finalWcss) best = tr;
+        }
+        results.push({
+          k: testK,
+          wcss: best.finalWcss,
+          silhouette: best.finalSilhouette
+        });
+      }
+      appState.elbowData = results;
+    }
+
+    function computeMonteCarlo() {
+      const pts = appState.points;
+      const k = appState.k;
+      const kmRuns = [];
+      const kmppRuns = [];
+      let minWcss = Infinity;
+
+      for (let i = 1; i <= 20; i++) {
+        const s = appState.dataSeed * 31 + i * 97;
+        const km = runFullTrace(pts, k, 'kmeans', s + 17);
+        const kmpp = runFullTrace(pts, k, 'kmeans++', s + 911);
+        kmRuns.push(km.finalWcss);
+        kmppRuns.push(kmpp.finalWcss);
+        if (km.finalWcss < minWcss) minWcss = km.finalWcss;
+        if (kmpp.finalWcss < minWcss) minWcss = kmpp.finalWcss;
+      }
+
+      const threshold = minWcss * 1.15;
+      const kmTraps = kmRuns.filter(w => w > threshold).length;
+      const kmppTraps = kmppRuns.filter(w => w > threshold).length;
+
+      appState.monteCarlo = { kmRuns, kmppRuns, minWcss, threshold, kmTraps, kmppTraps };
+    }
+
+    function pickAuthenticTrapInitSeed() {
+      const pts = appState.points;
+      const k = appState.k;
+      let bestGapSeed = 1;
+      let bestRatio = 0;
+
+      for (let s = 1; s <= 40; s++) {
+        const km = runFullTrace(pts, k, 'kmeans', s * 131 + 17);
+        const kmpp = runFullTrace(pts, k, 'kmeans++', s * 131 + 911);
+        const ratio = km.finalWcss / Math.max(0.01, kmpp.finalWcss);
+        if (ratio > 1.35) return s;
+        if (ratio > bestRatio) {
+          bestRatio = ratio;
+          bestGapSeed = s;
+        }
+      }
+      return bestGapSeed;
+    }
+
+    // =========================================================================
+    // 5. 60FPS CANVAS 2D GPS MAP RENDERER WITH SMOOTH GLIDE & PULSE
+    // =========================================================================
+    const offscreenBuffers = {
+      km: document.createElement('canvas'),
+      kmpp: document.createElement('canvas')
+    };
+
+    function easeOutCubic(t) {
+      return 1 - Math.pow(1 - t, 3);
+    }
+
+    function interpolateCentroids(fromList, toList, t) {
+      const ease = easeOutCubic(t);
+      return toList.map((to, idx) => {
+        const from = fromList[idx];
+        if (!from) {
+          return { ...to, popScale: 0.4 + 0.6 * ease };
+        }
+        return {
+          ...to,
+          x: from.x + (to.x - from.x) * ease,
+          y: from.y + (to.y - from.y) * ease,
+          lat: from.lat + (to.lat - from.lat) * ease,
+          lng: from.lng + (to.lng - from.lng) * ease,
+          popScale: 1
+        };
+      });
+    }
+
+    function drawArrowhead(ctx, x1, y1, x2, y2, size, color) {
+      const angle = Math.atan2(y2 - y1, x2 - x1);
+      ctx.save();
+      ctx.translate(x2, y2);
+      ctx.rotate(angle);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(-size, -size * 0.55);
+      ctx.lineTo(-size, size * 0.55);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function renderMapCanvas(canvasId, algoKey, frameAlgo, interpolatedCentroids, hoverPoint, nowMs, animProgress) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const theme = readTheme();
+      const rect = canvas.getBoundingClientRect();
+      const cssW = Math.max(300, Math.round(rect.width || canvas.clientWidth || 520));
+      const cssH = Math.max(340, Math.round(rect.height || canvas.clientHeight || 440));
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+
+      if (canvas.width !== cssW * dpr || canvas.height !== cssH * dpr) {
+        canvas.width = cssW * dpr;
+        canvas.height = cssH * dpr;
+      }
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      const pad = { top: 22, right: 18, bottom: 38, left: 56 };
+      const plotW = Math.max(120, cssW - pad.left - pad.right);
+      const plotH = Math.max(120, cssH - pad.top - pad.bottom);
+
+      const mapX = (lng) => pad.left + ((lng - LNG_MIN) / (LNG_MAX - LNG_MIN)) * plotW;
+      const mapY = (lat) => pad.top + ((LAT_MAX - lat) / (LAT_MAX - LAT_MIN)) * plotH;
+
+      const centroids = interpolatedCentroids || frameAlgo.centroids || [];
+      const pulsePhase = prefersReducedMotion ? 0 : (nowMs % 2200) / 2200;
+
+      // 1. Voronoi Region Shading (smoothly morphs with gliding centroids)
+      if (appState.layers.voronoi && centroids.length >= 2 && frameAlgo.assignments) {
+        const res = 112;
+        const off = offscreenBuffers[algoKey];
+        if (off.width !== res || off.height !== res) {
+          off.width = res;
+          off.height = res;
+        }
+        const octx = off.getContext('2d');
+        if (octx) {
+          const img = octx.createImageData(res, res);
+          const data = img.data;
+          const rgbPalette = theme.clusters.map(hexToRgbTuple);
+
+          const ownerGrid = new Int16Array(res * res);
+          for (let py = 0; py < res; py++) {
+            const lat = LAT_MAX - (py / (res - 1)) * (LAT_MAX - LAT_MIN);
+            for (let px = 0; px < res; px++) {
+              const lng = LNG_MIN + (px / (res - 1)) * (LNG_MAX - LNG_MIN);
+              const km = toKm(lat, lng);
+              let bestC = 0;
+              let bestD = Infinity;
+              for (let c = 0; c < centroids.length; c++) {
+                const dx = km.x - centroids[c].x;
+                const dy = km.y - centroids[c].y;
+                const d = dx * dx + dy * dy;
+                if (d < bestD) {
+                  bestD = d;
+                  bestC = c;
+                }
+              }
+              ownerGrid[py * res + px] = bestC;
+            }
+          }
+
+          for (let py = 0; py < res; py++) {
+            for (let px = 0; px < res; px++) {
+              const idx = py * res + px;
+              const c = ownerGrid[idx];
+              const isEdge =
+                (px + 1 < res && ownerGrid[idx + 1] !== c) ||
+                (py + 1 < res && ownerGrid[idx + res] !== c);
+              const p4 = idx * 4;
+              if (isEdge) {
+                data[p4] = 68;
+                data[p4 + 1] = 91;
+                data[p4 + 2] = 100;
+                data[p4 + 3] = 110;
+              } else {
+                const rgb = rgbPalette[c % rgbPalette.length];
+                data[p4] = rgb[0];
+                data[p4 + 1] = rgb[1];
+                data[p4 + 2] = rgb[2];
+                data[p4 + 3] = 26;
+              }
+            }
+          }
+          octx.putImageData(img, 0, 0);
+          ctx.imageSmoothingEnabled = true;
+          ctx.drawImage(off, pad.left, pad.top, plotW, plotH);
+        }
+      }
+
+      // 2. GPS Graticule Grid & Coordinate Ticks
+      ctx.strokeStyle = theme.outlineVar;
+      ctx.lineWidth = 1;
+      ctx.font = '11px "IBM Plex Mono", monospace';
+      ctx.fillStyle = theme.inkMuted;
+
+      const ticks = 4;
+      for (let t = 0; t <= ticks; t++) {
+        const frac = t / ticks;
+        const lng = LNG_MIN + frac * (LNG_MAX - LNG_MIN);
+        const gx = mapX(lng);
+        ctx.beginPath();
+        ctx.moveTo(gx, pad.top);
+        ctx.lineTo(gx, pad.top + plotH);
+        ctx.stroke();
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillText(`${lng.toFixed(2)}°E`, gx, pad.top + plotH + 6);
+
+        const lat = LAT_MIN + frac * (LAT_MAX - LAT_MIN);
+        const gy = mapY(lat);
+        ctx.beginPath();
+        ctx.moveTo(pad.left, gy);
+        ctx.lineTo(pad.left + plotW, gy);
+        ctx.stroke();
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`${lat.toFixed(2)}°N`, pad.left - 6, gy);
+      }
+
+      ctx.strokeStyle = theme.outline;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(pad.left, pad.top, plotW, plotH);
+
+      ctx.fillStyle = theme.inkMuted;
+      ctx.font = '600 11px "Be Vietnam Pro", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`Kinh độ (Longitude °E)`, pad.left + plotW / 2, cssH - 12);
+
+      // 3. Scale Bar & Compass
+      const twoKmPx = (2 / 15.31) * plotW;
+      const sbX = pad.left + 12;
+      const sbY = pad.top + plotH - 14;
+      ctx.fillStyle = hexToRgba(theme.bg, 0.88);
+      ctx.fillRect(sbX - 4, sbY - 15, twoKmPx + 44, 22);
+      ctx.strokeStyle = theme.ink;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(sbX, sbY - 3);
+      ctx.lineTo(sbX, sbY);
+      ctx.lineTo(sbX + twoKmPx, sbY);
+      ctx.lineTo(sbX + twoKmPx, sbY - 3);
+      ctx.stroke();
+      ctx.fillStyle = theme.ink;
+      ctx.font = '600 10px "IBM Plex Mono", monospace';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'bottom';
+      ctx.fillText(`2 km`, sbX + twoKmPx + 5, sbY + 2);
+
+      ctx.fillStyle = hexToRgba(theme.bg, 0.88);
+      ctx.fillRect(pad.left + plotW - 28, pad.top + 8, 22, 22);
+      ctx.fillStyle = theme.ink;
+      ctx.font = '700 11px "IBM Plex Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.fillText(`N↑`, pad.left + plotW - 17, pad.top + 12);
+
+      const pts = appState.points;
+
+      // 4. K-Means++ Probability Overlay (Breathing D^2 Halos)
+      if (algoKey === 'kmpp' && frameAlgo.probOverlay) {
+        const { probs, nearestCenterIdx, chosenIdx } = frameAlgo.probOverlay;
+        let maxP = 0;
+        const ranked = [];
+        for (let i = 0; i < pts.length; i++) {
+          if (probs[i] > maxP) maxP = probs[i];
+          ranked.push({ idx: i, p: probs[i] });
+        }
+        ranked.sort((a, b) => b.p - a.p);
+
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.lineDashOffset = -(pulsePhase * 16);
+        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = hexToRgba(theme.warning, 0.65);
+        for (let r = 0; r < Math.min(4, ranked.length); r++) {
+          const pIdx = ranked[r].idx;
+          const cIdx = nearestCenterIdx[pIdx];
+          if (cIdx >= 0 && centroids[cIdx]) {
+            ctx.beginPath();
+            ctx.moveTo(mapX(pts[pIdx].lng), mapY(pts[pIdx].lat));
+            ctx.lineTo(mapX(centroids[cIdx].lng), mapY(centroids[cIdx].lat));
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+
+        const breathe = 1 + 0.14 * Math.sin(pulsePhase * Math.PI * 2);
+        for (let i = 0; i < pts.length; i++) {
+          const rel = maxP > 0 ? probs[i] / maxP : 0;
+          if (rel < 0.08) continue;
+          const cx = mapX(pts[i].lng);
+          const cy = mapY(pts[i].lat);
+          const radius = (5 + Math.sqrt(rel) * 14) * breathe;
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+          ctx.fillStyle = hexToRgba(theme.warning, 0.08 + rel * 0.22);
+          ctx.fill();
+          if (rel > 0.65) {
+            ctx.strokeStyle = hexToRgba(theme.warning, 0.72);
+            ctx.lineWidth = 1.1;
+            ctx.stroke();
+          }
+        }
+
+        const chosen = pts[chosenIdx];
+        if (chosen) {
+          const cx = mapX(chosen.lng);
+          const cy = mapY(chosen.lat);
+          ctx.fillStyle = theme.ink;
+          ctx.font = '600 11px "IBM Plex Mono", monospace';
+          ctx.textAlign = cx > pad.left + plotW * 0.65 ? 'right' : 'left';
+          ctx.textBaseline = 'bottom';
+          const offsetX = cx > pad.left + plotW * 0.65 ? -12 : 12;
+          ctx.fillText(`P=${(probs[chosenIdx] * 100).toFixed(2)}%`, cx + offsetX, cy - 12);
+        }
+      }
+
+      // 5. Soft Hotspot Heat Glow & 90% Coverage Rings
+      if (centroids.length > 0 && frameAlgo.assignments) {
+        for (let c = 0; c < centroids.length; c++) {
+          const dists = [];
+          for (let i = 0; i < pts.length; i++) {
+            if (frameAlgo.assignments[i] === c) {
+              dists.push(distKm(pts[i], centroids[c]));
+            }
+          }
+          if (dists.length >= 3) {
+            dists.sort((a, b) => a - b);
+            const r90Km = dists[Math.min(dists.length - 1, Math.floor(dists.length * 0.9))];
+            const rPx = Math.max(14, (r90Km / 15.31) * plotW);
+            const cx = mapX(centroids[c].lng);
+            const cy = mapY(centroids[c].lat);
+            const col = theme.clusters[c % theme.clusters.length];
+
+            // Soft radial hotspot aura
+            const grad = ctx.createRadialGradient(cx, cy, 4, cx, cy, rPx);
+            grad.addColorStop(0, hexToRgba(col, 0.16));
+            grad.addColorStop(1, hexToRgba(col, 0.0));
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(cx, cy, rPx, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (appState.layers.rings) {
+              ctx.save();
+              ctx.setLineDash([5, 4]);
+              ctx.strokeStyle = hexToRgba(col, 0.78);
+              ctx.lineWidth = 1.6;
+              ctx.beginPath();
+              ctx.arc(cx, cy, rPx, 0, Math.PI * 2);
+              ctx.stroke();
+              ctx.restore();
+            }
+          }
+        }
+      }
+
+      // 6. Plot GPS Case Points
+      for (let i = 0; i < pts.length; i++) {
+        const pt = pts[i];
+        const px = mapX(pt.lng);
+        const py = mapY(pt.lat);
+        const cId = frameAlgo.assignments ? frameAlgo.assignments[i] : -1;
+        const fill = cId >= 0 ? theme.clusters[cId % theme.clusters.length] : theme.inkMuted;
+        const isHovered = hoverPoint && hoverPoint.id === pt.id;
+
+        ctx.beginPath();
+        ctx.arc(px, py, isHovered ? 6 : (pt.isCustom ? 5.2 : 3.9), 0, Math.PI * 2);
+        ctx.fillStyle = hexToRgba(fill, cId >= 0 ? 0.88 : 0.68);
+        ctx.fill();
+        ctx.lineWidth = pt.isCustom ? 1.8 : 0.9;
+        ctx.strokeStyle = pt.isCustom ? theme.ink : theme.bg;
+        ctx.stroke();
+      }
+
+      // 7. Centroid Movement Trails with Directional Arrowhead
+      const trails = frameAlgo.trails || [];
+      if (appState.layers.trails) {
+        for (let c = 0; c < trails.length; c++) {
+          const trail = trails[c];
+          if (!trail || trail.length < 2) continue;
+          const col = theme.clusters[c % theme.clusters.length];
+          const liveEnd = centroids[c] || trail[trail.length - 1];
+
+          ctx.save();
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 2;
+          ctx.setLineDash([4, 3]);
+          ctx.beginPath();
+          for (let idx = 0; idx < trail.length - 1; idx++) {
+            const tx = mapX(trail[idx].lng);
+            const ty = mapY(trail[idx].lat);
+            if (idx === 0) ctx.moveTo(tx, ty);
+            else ctx.lineTo(tx, ty);
+          }
+          const endX = mapX(liveEnd.lng);
+          const endY = mapY(liveEnd.lat);
+          ctx.lineTo(endX, endY);
+          ctx.stroke();
+          ctx.restore();
+
+          const prevPt = trail[trail.length - 2];
+          const prevX = mapX(prevPt.lng);
+          const prevY = mapY(prevPt.lat);
+          if (Math.hypot(endX - prevX, endY - prevY) > 10) {
+            drawArrowhead(ctx, prevX, prevY, (prevX + endX * 2) / 3, (prevY + endY * 2) / 3, 7, col);
+          }
+
+          const start = trail[0];
+          ctx.beginPath();
+          ctx.arc(mapX(start.lng), mapY(start.lat), 4.2, 0, Math.PI * 2);
+          ctx.fillStyle = theme.bg;
+          ctx.fill();
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1.7;
+          ctx.stroke();
+        }
+      }
+
+      // 8. Current Centroids (Diamonds + Ambient Pulse Ripple)
+      for (let c = 0; c < centroids.length; c++) {
+        const ctr = centroids[c];
+        const cx = mapX(ctr.lng);
+        const cy = mapY(ctr.lat);
+        const col = theme.clusters[c % theme.clusters.length];
+        const isNewest = frameAlgo.newHighlightIdx === c;
+        const scale = ctr.popScale || 1;
+        const sz = (isNewest ? 10.5 : 8.5) * scale;
+
+        // Ambient expanding pulse ring for newest or converged centroids
+        if (!prefersReducedMotion && (isNewest || frameAlgo.chipStatus === 'ok' || frameAlgo.chipStatus === 'alert')) {
+          const rProg = (pulsePhase + c * 0.25) % 1;
+          const ringR = 11 + rProg * 20;
+          ctx.beginPath();
+          ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
+          ctx.strokeStyle = hexToRgba(col, (1 - rProg) * (isNewest ? 0.72 : 0.42));
+          ctx.lineWidth = isNewest ? 2.2 : 1.5;
+          ctx.stroke();
+        }
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(Math.PI / 4);
+        ctx.fillStyle = theme.bg;
+        ctx.fillRect(-(sz + 2.2), -(sz + 2.2), (sz + 2.2) * 2, (sz + 2.2) * 2);
+        ctx.fillStyle = col;
+        ctx.fillRect(-sz, -sz, sz * 2, sz * 2);
+        ctx.strokeStyle = theme.ink;
+        ctx.lineWidth = 1.8;
+        ctx.strokeRect(-sz, -sz, sz * 2, sz * 2);
+        ctx.restore();
+
+        // Label badge C1..CK
+        ctx.font = '700 11px "IBM Plex Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const tag = `C${c + 1}`;
+        const tagW = 24;
+        const tagY = cy - sz - 14;
+        ctx.fillStyle = theme.ink;
+        ctx.fillRect(cx - tagW / 2, tagY - 8, tagW, 16);
+        ctx.fillStyle = theme.onPrimary;
+        ctx.fillText(tag, cx, tagY);
+      }
+
+      // 9. Hover Ring
+      if (hoverPoint) {
+        const hx = mapX(hoverPoint.lng);
+        const hy = mapY(hoverPoint.lat);
+        ctx.beginPath();
+        ctx.arc(hx, hy, 9.5, 0, Math.PI * 2);
+        ctx.strokeStyle = theme.ink;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    // Continuous 60fps animation loop for smooth centroid interpolation & ambient radar pulse
+    let rafId = null;
+    function animationLoop(now) {
+      const frame = appState.frames[appState.currentFrameIdx];
+      if (frame) {
+        const elapsed = now - appState.anim.startTime;
+        const prog = prefersReducedMotion || appState.anim.duration <= 0
+          ? 1
+          : Math.min(1, Math.max(0, elapsed / appState.anim.duration));
+
+        const curKm = interpolateCentroids(appState.anim.fromKm, frame.km.centroids || [], prog);
+        const curKmpp = interpolateCentroids(appState.anim.fromKmpp, frame.kmpp.centroids || [], prog);
+        appState.anim.curKm = curKm;
+        appState.anim.curKmpp = curKmpp;
+
+        renderMapCanvas('canvas-km', 'km', frame.km, curKm, appState.hoverKm, now, prog);
+        renderMapCanvas('canvas-kmpp', 'kmpp', frame.kmpp, curKmpp, appState.hoverKmpp, now, prog);
+      }
+      rafId = requestAnimationFrame(animationLoop);
+    }
+
+    // =========================================================================
+    // 6. INTERACTIVE SVG CHARTS & TABLES RENDERING
+    // =========================================================================
+    function showChartTooltip(tooltipId, boxId, htmlText, clientX, clientY) {
+      const tip = document.getElementById(tooltipId);
+      const box = document.getElementById(boxId);
+      if (!tip || !box) return;
+      const rect = box.getBoundingClientRect();
+      tip.innerHTML = htmlText;
+      const left = Math.min(rect.width - 190, Math.max(8, clientX - rect.left + 12));
+      const top = Math.max(8, clientY - rect.top - 42);
+      tip.style.left = `${left}px`;
+      tip.style.top = `${top}px`;
+      tip.classList.add('visible');
+    }
+
+    function hideChartTooltip(tooltipId) {
+      const tip = document.getElementById(tooltipId);
+      if (tip) tip.classList.remove('visible');
+    }
+
+    function renderConvergenceChart() {
+      const svg = document.getElementById('svg-convergence');
+      if (!svg || !appState.benchmark) return;
+      const theme = readTheme();
+      const { kmTrace, kmppTrace } = appState.benchmark;
+
+      const kmSeries = kmTrace.wcssHistory;
+      const kmppSeries = kmppTrace.wcssHistory;
+      const maxIter = Math.max(kmSeries.length, kmppSeries.length, 2);
+      const allVals = kmSeries.concat(kmppSeries);
+      const maxVal = Math.max(...allVals, 1) * 1.1;
+      const minVal = Math.min(...allVals, 0) * 0.85;
+
+      const w = 560;
+      const h = 245;
+      const pad = { top: 24, right: 86, bottom: 38, left: 56 };
+      const pw = w - pad.left - pad.right;
+      const ph = h - pad.top - pad.bottom;
+
+      const xScale = (iterIdx) => pad.left + (iterIdx / Math.max(1, maxIter - 1)) * pw;
+      const yScale = (val) => pad.top + ph - ((val - minVal) / Math.max(1e-6, maxVal - minVal)) * ph;
+
+      let out = '';
+      for (let g = 0; g <= 4; g++) {
+        const frac = g / 4;
+        const yv = minVal + frac * (maxVal - minVal);
+        const py = yScale(yv);
+        out += `<line x1="${pad.left}" y1="${py.toFixed(1)}" x2="${pad.left + pw}" y2="${py.toFixed(1)}" stroke="${theme.outlineVar}" stroke-dasharray="3 3" />`;
+        out += `<text x="${pad.left - 8}" y="${py.toFixed(1)}" text-anchor="end" dominant-baseline="middle" fill="${theme.inkMuted}" font-family="IBM Plex Mono, monospace" font-size="11">${yv.toFixed(0)}</text>`;
+      }
+
+      for (let i = 0; i < maxIter; i++) {
+        if (maxIter > 10 && i % 2 !== 0 && i !== maxIter - 1) continue;
+        const px = xScale(i);
+        out += `<text x="${px.toFixed(1)}" y="${pad.top + ph + 16}" text-anchor="middle" fill="${theme.inkMuted}" font-family="IBM Plex Mono, monospace" font-size="11">V${i + 1}</text>`;
+      }
+      out += `<line x1="${pad.left}" y1="${pad.top + ph}" x2="${pad.left + pw}" y2="${pad.top + ph}" stroke="${theme.outline}" />`;
+
+      const buildLine = (series, color, label) => {
+        if (!series.length) return '';
+        const ptsAttr = series.map((v, idx) => `${xScale(idx).toFixed(1)},${yScale(v).toFixed(1)}`).join(' ');
+        const lastX = xScale(series.length - 1);
+        const lastY = yScale(series[series.length - 1]);
+        let seg = `<polyline fill="none" stroke="${color}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" points="${ptsAttr}" />`;
+        series.forEach((v, idx) => {
+          seg += `<circle cx="${xScale(idx).toFixed(1)}" cy="${yScale(v).toFixed(1)}" r="3.8" fill="${color}" stroke="${theme.bg}" stroke-width="1.3" />`;
+        });
+        seg += `<text x="${(lastX + 8).toFixed(1)}" y="${lastY.toFixed(1)}" dominant-baseline="middle" fill="${color}" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="11">${label}: ${series[series.length - 1].toFixed(1)}</text>`;
+        return seg;
+      };
+
+      out += buildLine(kmSeries, theme.error, `KM`);
+      out += buildLine(kmppSeries, theme.primary, `KM++`);
+
+      // Interactive hover overlay columns
+      out += `<line id="conv-guide" x1="0" y1="${pad.top}" x2="0" y2="${pad.top + ph}" stroke="${theme.ink}" stroke-width="1" stroke-dasharray="3 3" opacity="0" />`;
+      const colW = pw / Math.max(1, maxIter);
+      for (let i = 0; i < maxIter; i++) {
+        const cx = xScale(i);
+        out += `<rect x="${(cx - colW / 2).toFixed(1)}" y="${pad.top}" width="${colW.toFixed(1)}" height="${ph}" fill="transparent" style="cursor: crosshair" data-iter="${i}" class="conv-hit" />`;
+      }
+
+      svg.innerHTML = out;
+      const guide = svg.getElementById('conv-guide');
+      svg.querySelectorAll('.conv-hit').forEach(rect => {
+        rect.addEventListener('mousemove', (ev) => {
+          const idx = parseInt(rect.dataset.iter, 10);
+          const kmV = kmSeries[Math.min(idx, kmSeries.length - 1)];
+          const kmppV = kmppSeries[Math.min(idx, kmppSeries.length - 1)];
+          const gx = xScale(idx);
+          if (guide) {
+            guide.setAttribute('x1', gx);
+            guide.setAttribute('x2', gx);
+            guide.setAttribute('opacity', '0.6');
+          }
+          showChartTooltip('tooltip-conv', 'box-conv',
+            `<strong>Vòng V${idx + 1}</strong><br/>K-Means: ${kmV.toFixed(2)} km²<br/>K-Means++: ${kmppV.toFixed(2)} km²`,
+            ev.clientX, ev.clientY);
+        });
+      });
+      svg.onmouseleave = () => {
+        if (guide) guide.setAttribute('opacity', '0');
+        hideChartTooltip('tooltip-conv');
+      };
+    }
+
+    function renderElbowChart() {
+      const svg = document.getElementById('svg-elbow');
+      if (!svg || !appState.elbowData) return;
+      const theme = readTheme();
+      const rows = appState.elbowData;
+
+      const w = 560;
+      const h = 245;
+      const pad = { top: 26, right: 56, bottom: 38, left: 56 };
+      const pw = w - pad.left - pad.right;
+      const ph = h - pad.top - pad.bottom;
+
+      const maxWcss = Math.max(...rows.map(r => r.wcss), 1) * 1.1;
+      const xScale = (idx) => pad.left + (idx / (rows.length - 1)) * pw;
+      const yWcss = (val) => pad.top + ph - (val / maxWcss) * ph;
+      const ySil = (val) => pad.top + ph - Math.max(0, Math.min(1, val)) * ph;
+
+      let out = '';
+      const bandTop = ySil(1.0);
+      const bandBot = ySil(0.5);
+      out += `<rect x="${pad.left}" y="${bandTop.toFixed(1)}" width="${pw}" height="${(bandBot - bandTop).toFixed(1)}" fill="${theme.tertiary}" fill-opacity="0.10" />`;
+      out += `<text x="${pad.left + pw - 4}" y="${(bandTop + 12).toFixed(1)}" text-anchor="end" fill="${theme.tertiary}" font-family="Be Vietnam Pro, sans-serif" font-weight="600" font-size="10">Ngưỡng Silhouette tốt (≥ 0.50)</text>`;
+
+      for (let g = 0; g <= 4; g++) {
+        const frac = g / 4;
+        const py = pad.top + ph - frac * ph;
+        out += `<line x1="${pad.left}" y1="${py.toFixed(1)}" x2="${pad.left + pw}" y2="${py.toFixed(1)}" stroke="${theme.outlineVar}" stroke-dasharray="3 3" />`;
+        out += `<text x="${pad.left - 8}" y="${py.toFixed(1)}" text-anchor="end" dominant-baseline="middle" fill="${theme.primary}" font-family="IBM Plex Mono, monospace" font-size="11">${(frac * maxWcss).toFixed(0)}</text>`;
+        out += `<text x="${pad.left + pw + 8}" y="${py.toFixed(1)}" text-anchor="start" dominant-baseline="middle" fill="${theme.tertiary}" font-family="IBM Plex Mono, monospace" font-size="11">${frac.toFixed(2)}</text>`;
+      }
+
+      const activeIdx = rows.findIndex(r => r.k === appState.k);
+      if (activeIdx >= 0) {
+        const ax = xScale(activeIdx);
+        out += `<line x1="${ax.toFixed(1)}" y1="${pad.top}" x2="${ax.toFixed(1)}" y2="${pad.top + ph}" stroke="${theme.ink}" stroke-width="1.5" stroke-dasharray="4 3" />`;
+      }
+
+      const wcssPts = rows.map((r, i) => `${xScale(i).toFixed(1)},${yWcss(r.wcss).toFixed(1)}`).join(' ');
+      out += `<polyline fill="none" stroke="${theme.primary}" stroke-width="2.6" points="${wcssPts}" />`;
+
+      const silPts = rows.map((r, i) => `${xScale(i).toFixed(1)},${ySil(r.silhouette).toFixed(1)}`).join(' ');
+      out += `<polyline fill="none" stroke="${theme.tertiary}" stroke-width="2.6" stroke-dasharray="5 3" points="${silPts}" />`;
+
+      const colW = pw / rows.length;
+      rows.forEach((r, i) => {
+        const px = xScale(i);
+        const isCur = r.k === appState.k;
+        out += `<circle cx="${px.toFixed(1)}" cy="${yWcss(r.wcss).toFixed(1)}" r="${isCur ? 6 : 4}" fill="${theme.primary}" stroke="${theme.bg}" stroke-width="1.5" />`;
+        out += `<circle cx="${px.toFixed(1)}" cy="${ySil(r.silhouette).toFixed(1)}" r="${isCur ? 6 : 4}" fill="${theme.tertiary}" stroke="${theme.bg}" stroke-width="1.5" />`;
+        out += `<text x="${px.toFixed(1)}" y="${pad.top + ph + 16}" text-anchor="middle" fill="${isCur ? theme.ink : theme.inkMuted}" font-family="IBM Plex Mono, monospace" font-weight="${isCur ? '700' : '400'}" font-size="11">K=${r.k}</text>`;
+        out += `<rect x="${(px - colW / 2).toFixed(1)}" y="${pad.top}" width="${colW.toFixed(1)}" height="${ph + 24}" fill="transparent" style="cursor: pointer" data-k="${r.k}" data-idx="${i}" class="elbow-hit" />`;
+      });
+
+      out += `<text x="${pad.left}" y="14" fill="${theme.primary}" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="11">━ WCSS (km²)</text>`;
+      out += `<text x="${pad.left + 98}" y="14" fill="${theme.tertiary}" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="11">┈ Silhouette</text>`;
+
+      svg.innerHTML = out;
+      svg.querySelectorAll('.elbow-hit').forEach(rect => {
+        rect.addEventListener('mousemove', (ev) => {
+          const row = rows[parseInt(rect.dataset.idx, 10)];
+          showChartTooltip('tooltip-elbow', 'box-elbow',
+            `<strong>K = ${row.k}</strong> (Click để chọn)<br/>WCSS: ${row.wcss.toFixed(1)} km²<br/>Silhouette: ${row.silhouette.toFixed(3)}`,
+            ev.clientX, ev.clientY);
+        });
+        rect.addEventListener('click', () => {
+          const chosenK = parseInt(rect.dataset.k, 10);
+          onKChange(chosenK);
+          showToast(`Đã chọn nhanh K = ${chosenK} từ biểu đồ Elbow.`);
+        });
+      });
+      svg.onmouseleave = () => hideChartTooltip('tooltip-elbow');
+    }
+
+    function renderMonteCarloChart() {
+      const svg = document.getElementById('svg-montecarlo');
+      if (!svg || !appState.monteCarlo) return;
+      const theme = readTheme();
+      const { kmRuns, kmppRuns, threshold, kmTraps, kmppTraps } = appState.monteCarlo;
+
+      const kmEl = document.getElementById('mc-km-traps');
+      const kmppEl = document.getElementById('mc-kmpp-traps');
+      if (kmEl) kmEl.textContent = `${kmTraps} / 20 lần (${Math.round(kmTraps * 5)}%)`;
+      if (kmppEl) kmppEl.textContent = `${kmppTraps} / 20 lần (${Math.round(kmppTraps * 5)}%)`;
+
+      const w = 520;
+      const h = 190;
+      const pad = { top: 22, right: 20, bottom: 32, left: 52 };
+      const pw = w - pad.left - pad.right;
+      const ph = h - pad.top - pad.bottom;
+
+      const maxVal = Math.max(...kmRuns, ...kmppRuns, 1) * 1.1;
+      const minVal = Math.min(...kmRuns, ...kmppRuns, 0) * 0.85;
+      const xScale = (i) => pad.left + (i / 19) * pw;
+      const yScale = (val) => pad.top + ph - ((val - minVal) / Math.max(1e-6, maxVal - minVal)) * ph;
+
+      let out = '';
+      const threshY = yScale(threshold);
+      out += `<rect x="${pad.left}" y="${pad.top}" width="${pw}" height="${Math.max(0, threshY - pad.top).toFixed(1)}" fill="${theme.error}" fill-opacity="0.06" />`;
+      out += `<line x1="${pad.left}" y1="${threshY.toFixed(1)}" x2="${pad.left + pw}" y2="${threshY.toFixed(1)}" stroke="${theme.error}" stroke-dasharray="4 3" />`;
+      out += `<text x="${pad.left + pw - 4}" y="${(threshY - 5).toFixed(1)}" text-anchor="end" fill="${theme.error}" font-family="Be Vietnam Pro, sans-serif" font-weight="600" font-size="10">Ngưỡng kẹt Local Minima</text>`;
+
+      for (let g = 0; g <= 3; g++) {
+        const yv = minVal + (g / 3) * (maxVal - minVal);
+        const py = yScale(yv);
+        out += `<line x1="${pad.left}" y1="${py.toFixed(1)}" x2="${pad.left + pw}" y2="${py.toFixed(1)}" stroke="${theme.outlineVar}" />`;
+        out += `<text x="${pad.left - 6}" y="${py.toFixed(1)}" text-anchor="end" dominant-baseline="middle" fill="${theme.inkMuted}" font-family="IBM Plex Mono, monospace" font-size="10">${yv.toFixed(0)}</text>`;
+      }
+
+      const colW = pw / 20;
+      for (let i = 0; i < 20; i++) {
+        const px = xScale(i);
+        const yKm = yScale(kmRuns[i]);
+        const yKmpp = yScale(kmppRuns[i]);
+        out += `<line x1="${px.toFixed(1)}" y1="${yKm.toFixed(1)}" x2="${px.toFixed(1)}" y2="${yKmpp.toFixed(1)}" stroke="${theme.outlineVar}" stroke-width="1.4" />`;
+        out += `<circle cx="${px.toFixed(1)}" cy="${yKm.toFixed(1)}" r="4.3" fill="${kmRuns[i] > threshold ? theme.error : theme.warning}" stroke="${theme.bg}" stroke-width="1" />`;
+        out += `<circle cx="${px.toFixed(1)}" cy="${yKmpp.toFixed(1)}" r="3.8" fill="${theme.primary}" stroke="${theme.bg}" stroke-width="1" />`;
+        if (i % 4 === 0 || i === 19) {
+          out += `<text x="${px.toFixed(1)}" y="${pad.top + ph + 16}" text-anchor="middle" fill="${theme.inkMuted}" font-family="IBM Plex Mono, monospace" font-size="10">#${i + 1}</text>`;
+        }
+        out += `<rect x="${(px - colW / 2).toFixed(1)}" y="${pad.top}" width="${colW.toFixed(1)}" height="${ph}" fill="transparent" style="cursor: crosshair" data-run="${i}" class="mc-hit" />`;
+      }
+
+      out += `<text x="${pad.left}" y="13" fill="${theme.error}" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="10">● K-Means</text>`;
+      out += `<text x="${pad.left + 72}" y="13" fill="${theme.primary}" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="10">● K-Means++</text>`;
+
+      svg.innerHTML = out;
+      svg.querySelectorAll('.mc-hit').forEach(rect => {
+        rect.addEventListener('mousemove', (ev) => {
+          const i = parseInt(rect.dataset.run, 10);
+          const kmW = kmRuns[i];
+          const kmppW = kmppRuns[i];
+          const trapTag = kmW > threshold ? ' (Kẹt bẫy!)' : '';
+          showChartTooltip('tooltip-mc', 'box-mc',
+            `<strong>Lượt chạy #${i + 1}</strong><br/>KM: ${kmW.toFixed(1)} km²${trapTag}<br/>KM++: ${kmppW.toFixed(1)} km²`,
+            ev.clientX, ev.clientY);
+        });
+      });
+      svg.onmouseleave = () => hideChartTooltip('tooltip-mc');
+    }
+
+    function flashElement(el) {
+      if (!el || prefersReducedMotion) return;
+      el.classList.remove('flash-update');
+      void el.offsetWidth;
+      el.classList.add('flash-update');
+    }
+
+    function renderComparisonMetrics() {
+      if (!appState.benchmark) return;
+      const { kmTrace, kmppTrace, timing, kmTrapped, kmppTrapped } = appState.benchmark;
+
+      const diffPct = ((kmppTrace.finalWcss - kmTrace.finalWcss) / Math.max(0.001, kmTrace.finalWcss)) * 100;
+      const wcssCard = document.getElementById('kpi-card-wcss');
+      const wcssDiffEl = document.getElementById('kpi-wcss-diff');
+      const wcssNoteEl = document.getElementById('kpi-wcss-note');
+
+      if (diffPct < -5) {
+        if (wcssCard) wcssCard.setAttribute('data-status', 'ok');
+        if (wcssDiffEl) wcssDiffEl.textContent = `${diffPct.toFixed(1)}%`;
+        if (wcssNoteEl) {
+          wcssNoteEl.textContent = `K-Means++ giảm ${Math.abs(diffPct).toFixed(1)}% sai số nội cụm so với K-Means`;
+          wcssNoteEl.className = 'kpi-caption positive';
+        }
+      } else if (Math.abs(diffPct) <= 5) {
+        if (wcssCard) wcssCard.setAttribute('data-status', 'info');
+        if (wcssDiffEl) wcssDiffEl.textContent = `~0.0%`;
+        if (wcssNoteEl) {
+          wcssNoteEl.textContent = `Hai thuật toán đạt cùng mức WCSS ở hạt giống khởi tạo này`;
+          wcssNoteEl.className = 'kpi-caption';
+        }
+      } else {
+        if (wcssCard) wcssCard.setAttribute('data-status', 'warn');
+        if (wcssDiffEl) wcssDiffEl.textContent = `+${diffPct.toFixed(1)}%`;
+        if (wcssNoteEl) {
+          wcssNoteEl.textContent = `Seed ngẫu nhiên may mắn giúp K-Means đạt WCSS thấp hơn nhẹ`;
+          wcssNoteEl.className = 'kpi-caption';
+        }
+      }
+      flashElement(wcssDiffEl);
+
+      const iterVal = document.getElementById('kpi-iter-val');
+      const iterNote = document.getElementById('kpi-iter-note');
+      if (iterVal) iterVal.textContent = `${kmTrace.iterations} vs ${kmppTrace.iterations} vòng`;
+      if (iterNote) {
+        iterNote.textContent = kmppTrace.iterations <= kmTrace.iterations
+          ? `K-Means++ hội tụ nhanh hơn hoặc bằng (${kmppTrace.iterations} vòng)`
+          : `K-Means kẹt sớm ở vòng ${kmTrace.iterations}, K-Means++ cần ${kmppTrace.iterations} vòng`;
+      }
+
+      const silVal = document.getElementById('kpi-sil-val');
+      const silNote = document.getElementById('kpi-sil-note');
+      const silCard = document.getElementById('kpi-card-sil');
+      if (silVal) silVal.textContent = `${kmTrace.finalSilhouette.toFixed(2)} vs ${kmppTrace.finalSilhouette.toFixed(2)}`;
+      if (silNote) {
+        silNote.textContent = kmppTrace.finalSilhouette >= 0.5
+          ? `K-Means++ đạt phân tách ổ dịch rõ rệt (≥ 0.50)`
+          : `Độ tách cụm trung bình; thử điều chỉnh số cụm K`;
+        silNote.className = kmppTrace.finalSilhouette >= 0.5 ? 'kpi-caption positive' : 'kpi-caption';
+      }
+      if (silCard) silCard.setAttribute('data-status', kmppTrace.finalSilhouette >= 0.5 ? 'ok' : 'warn');
+
+      const timeVal = document.getElementById('kpi-time-val');
+      const timeNote = document.getElementById('kpi-time-note');
+      if (timeVal) timeVal.textContent = `${timing.kmTotalMs.toFixed(2)} vs ${timing.kmppTotalMs.toFixed(2)} ms`;
+      if (timeNote) {
+        timeNote.textContent = `Khởi tạo KM++ mất ${timing.kmppInitMs.toFixed(2)} ms nhưng bù lại hội tụ gọn hơn`;
+      }
+
+      const tbody = document.getElementById('comparison-tbody');
+      if (!tbody) return;
+
+      const kmDegWcss = kmTrace.finalWcss / (KM_PER_LAT * KM_PER_LNG);
+      const kmppDegWcss = kmppTrace.finalWcss / (KM_PER_LAT * KM_PER_LNG);
+
+      tbody.innerHTML = `
+        <tr>
+          <td><strong>Cơ chế khởi tạo tâm ban đầu</strong></td>
+          <td class="num">Ngẫu nhiên đều (1/N)</td>
+          <td class="num">Xác suất tỷ lệ D(x)²</td>
+          <td>K-Means++ chủ động rải tâm sang các vùng chưa được bao phủ.</td>
+        </tr>
+        <tr>
+          <td><strong>Số vòng lặp hội tụ</strong></td>
+          <td class="num">${kmTrace.iterations} vòng</td>
+          <td class="num">${kmppTrace.iterations} vòng</td>
+          <td>${kmppTrace.iterations <= kmTrace.iterations ? `K-Means++ cần ít hoặc bằng số bước để tâm đứng yên.` : `K-Means dừng sớm vì bị khóa giữa ranh giới cụm sai.`}</td>
+        </tr>
+        <tr>
+          <td><strong>Inertia / WCSS (km²)</strong></td>
+          <td class="num">${kmTrace.finalWcss.toFixed(2)} km²</td>
+          <td class="num">${kmppTrace.finalWcss.toFixed(2)} km²</td>
+          <td>WCSS càng nhỏ, các ca bệnh quanh tâm ổ dịch càng cô đặc (${kmppTrace.finalWcss <= kmTrace.finalWcss ? 'K-Means++ tốt hơn' : 'K-Means tốt hơn'}).</td>
+        </tr>
+        <tr>
+          <td><strong>WCSS quy đổi hệ tọa độ (độ²)</strong></td>
+          <td class="num">${kmDegWcss.toFixed(5)}</td>
+          <td class="num">${kmppDegWcss.toFixed(5)}</td>
+          <td>Giá trị gốc nếu tính trực tiếp trên (Vĩ độ, Kinh độ) chưa quy đổi km.</td>
+        </tr>
+        <tr>
+          <td><strong>Hệ số Silhouette [-1, +1]</strong></td>
+          <td class="num">${kmTrace.finalSilhouette.toFixed(3)}</td>
+          <td class="num">${kmppTrace.finalSilhouette.toFixed(3)}</td>
+          <td>Đánh giá độ giống nội cụm so với cụm lân cận gần nhất.</td>
+        </tr>
+        <tr>
+          <td><strong>Chỉ số Davies-Bouldin</strong></td>
+          <td class="num">${kmTrace.finalDb.toFixed(3)}</td>
+          <td class="num">${kmppTrace.finalDb.toFixed(3)}</td>
+          <td>Tỷ lệ phân tán nội cụm / khoảng cách liên cụm (thấp hơn là tốt hơn).</td>
+        </tr>
+        <tr>
+          <td><strong>Thời gian thực thi (Khởi tạo + Hội tụ)</strong></td>
+          <td class="num">${timing.kmInitMs.toFixed(2)} + ${timing.kmConvMs.toFixed(2)} = <strong>${timing.kmTotalMs.toFixed(2)} ms</strong></td>
+          <td class="num">${timing.kmppInitMs.toFixed(2)} + ${timing.kmppConvMs.toFixed(2)} = <strong>${timing.kmppTotalMs.toFixed(2)} ms</strong></td>
+          <td>Chi phí khởi tạo O(N·K) của K-Means++ rất nhỏ (&lt; 1 ms) so với giá trị tránh kẹt tối ưu cục bộ.</td>
+        </tr>
+        <tr>
+          <td><strong>Trạng thái khoanh vùng ổ dịch</strong></td>
+          <td class="num"><span class="chip" data-status="${kmTrapped ? 'alert' : 'ok'}">${kmTrapped ? 'Kẹt Local Minima' : 'Hội tụ ổn'}</span></td>
+          <td class="num"><span class="chip" data-status="${kmppTrapped ? 'warn' : 'ok'}">${kmppTrapped ? 'Cần tăng K / đổi seed' : 'Tối ưu Toàn cục'}</span></td>
+          <td>${kmTrapped && !kmppTrapped ? 'K-Means gộp nhầm hoặc chia cắt sai ổ dịch; K-Means++ phân khoanh chuẩn.' : 'Cả hai đều định vị đúng các cụm tâm chính.'}</td>
+        </tr>
+      `;
+    }
+
+    function renderHotspotsTable() {
+      const tbody = document.getElementById('hotspots-tbody');
+      if (!tbody || !appState.benchmark) return;
+      const { kmppTrace } = appState.benchmark;
+      const pts = appState.points;
+      const centroids = kmppTrace.finalCentroids;
+      const assignments = kmppTrace.finalAssignments;
+
+      const rows = centroids.map((ctr, c) => {
+        const members = [];
+        for (let i = 0; i < pts.length; i++) {
+          if (assignments[i] === c) members.push(distKm(pts[i], ctr));
+        }
+        members.sort((a, b) => a - b);
+        const r90 = members.length > 0 ? members[Math.min(members.length - 1, Math.floor(members.length * 0.9))] : 0;
+        const share = (members.length / Math.max(1, pts.length)) * 100;
+        let priorityChip = `<span class="chip" data-status="ok">Theo dõi</span>`;
+        if (share >= 35 || members.length >= 60) {
+          priorityChip = `<span class="chip" data-status="alert">Khẩn cấp</span>`;
+        } else if (share >= 22) {
+          priorityChip = `<span class="chip" data-status="warn">Ưu tiên cao</span>`;
+        }
+        return { c, ctr, count: members.length, share, r90, priorityChip };
+      }).sort((a, b) => b.count - a.count);
+
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>Ổ dịch C${r.c + 1}</strong></td>
+          <td class="num">${r.ctr.lat.toFixed(4)}°N, ${r.ctr.lng.toFixed(4)}°E</td>
+          <td class="num">${r.count} (${r.share.toFixed(1)}%)</td>
+          <td class="num">${r.r90.toFixed(2)} km</td>
+          <td>${r.priorityChip}</td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 7. VIEW SYNCHRONIZATION & SLIDER TRACKS
+    // =========================================================================
+    function updateRangeFill(slider) {
+      if (!slider) return;
+      const min = parseFloat(slider.min || '0');
+      const max = parseFloat(slider.max || '100');
+      const val = parseFloat(slider.value || '0');
+      const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+      slider.style.setProperty('--pct', `${pct.toFixed(1)}%`);
+    }
+
+    function renderCurrentFrame(instant) {
+      const frame = appState.frames[appState.currentFrameIdx];
+      if (!frame) return;
+
+      // Capture current interpolated positions as starting anchor for smooth glide
+      if (instant) {
+        appState.anim.fromKm = (frame.km.centroids || []).map(c => ({ ...c }));
+        appState.anim.fromKmpp = (frame.kmpp.centroids || []).map(c => ({ ...c }));
+        appState.anim.startTime = performance.now() - appState.anim.duration;
+      } else {
+        appState.anim.fromKm = (appState.anim.curKm || []).map(c => ({ ...c }));
+        appState.anim.fromKmpp = (appState.anim.curKmpp || []).map(c => ({ ...c }));
+        appState.anim.startTime = performance.now();
+      }
+
+      const totalSteps = Math.max(0, appState.frames.length - 1);
+      const stepChip = document.getElementById('step-phase-chip');
+      const stepTitle = document.getElementById('step-title');
+      const stepDesc = document.getElementById('step-desc');
+      const stepBanner = document.getElementById('step-banner');
+      const stepSlider = document.getElementById('step-slider');
+      const stepCounter = document.getElementById('step-counter-label');
+      const stepFill = document.getElementById('step-progress-fill');
+
+      if (stepChip) stepChip.textContent = `Bước ${appState.currentFrameIdx} / ${totalSteps}`;
+      if (stepTitle) stepTitle.textContent = frame.title;
+      if (stepDesc) stepDesc.textContent = frame.desc;
+      if (stepBanner) stepBanner.setAttribute('data-status', frame.status || 'info');
+      if (stepSlider) {
+        stepSlider.max = String(totalSteps);
+        stepSlider.value = String(appState.currentFrameIdx);
+        updateRangeFill(stepSlider);
+      }
+      if (stepCounter) stepCounter.textContent = `${appState.currentFrameIdx}/${totalSteps}`;
+      if (stepFill) {
+        const pct = totalSteps > 0 ? (appState.currentFrameIdx / totalSteps) * 100 : 0;
+        stepFill.style.width = `${pct.toFixed(1)}%`;
+      }
+
+      const kmChip = document.getElementById('km-status-chip');
+      const kmIter = document.getElementById('km-live-iter');
+      const kmWcss = document.getElementById('km-live-wcss');
+      const kmSil = document.getElementById('km-live-sil');
+      if (kmChip) {
+        kmChip.textContent = frame.km.chipText;
+        kmChip.setAttribute('data-status', frame.km.chipStatus);
+      }
+      if (kmIter) kmIter.textContent = String(frame.km.iter);
+      if (kmWcss) kmWcss.textContent = frame.km.wcss !== null ? frame.km.wcss.toFixed(1) : '—';
+      if (kmSil) kmSil.textContent = frame.km.sil !== null ? frame.km.sil.toFixed(2) : '—';
+
+      const kmppChip = document.getElementById('kmpp-status-chip');
+      const kmppIter = document.getElementById('kmpp-live-iter');
+      const kmppWcss = document.getElementById('kmpp-live-wcss');
+      const kmppSil = document.getElementById('kmpp-live-sil');
+      if (kmppChip) {
+        kmppChip.textContent = frame.kmpp.chipText;
+        kmppChip.setAttribute('data-status', frame.kmpp.chipStatus);
+      }
+      if (kmppIter) kmppIter.textContent = String(frame.kmpp.iter);
+      if (kmppWcss) kmppWcss.textContent = frame.kmpp.wcss !== null ? frame.kmpp.wcss.toFixed(1) : '—';
+      if (kmppSil) kmppSil.textContent = frame.kmpp.sil !== null ? frame.kmpp.sil.toFixed(2) : '—';
+
+      const prevBtn = document.getElementById('btn-step-prev');
+      const nextBtn = document.getElementById('btn-step-next');
+      if (prevBtn) prevBtn.disabled = appState.currentFrameIdx <= 0;
+      if (nextBtn) nextBtn.disabled = appState.currentFrameIdx >= totalSteps;
+    }
+
+    function recomputeAndRender(preserveStepEnd) {
+      stopAutoPlay();
+      generateDataset();
+      buildTimeline();
+      computeElbowSeries();
+      computeMonteCarlo();
+
+      appState.currentFrameIdx = preserveStepEnd ? Math.max(0, appState.frames.length - 1) : 0;
+      renderCurrentFrame(true);
+      renderComparisonMetrics();
+      renderConvergenceChart();
+      renderElbowChart();
+      renderMonteCarloChart();
+      renderHotspotsTable();
+      syncControlsToDom();
+      persistState();
+    }
+
+    function syncControlsToDom() {
+      const valK = document.getElementById('val-k');
+      const sliderK = document.getElementById('slider-k');
+      const valN = document.getElementById('val-n');
+      const sliderN = document.getElementById('slider-n');
+      const selSpread = document.getElementById('select-spread');
+      const inpSeed = document.getElementById('input-seed');
+      const valInit = document.getElementById('val-init-seed');
+      const clearCustomBtn = document.getElementById('btn-clear-custom');
+      const addModeBtn = document.getElementById('btn-add-mode');
+      const wrapKm = document.getElementById('wrap-km');
+      const wrapKmpp = document.getElementById('wrap-kmpp');
+
+      if (valK) valK.textContent = String(appState.k);
+      if (sliderK) { sliderK.value = String(appState.k); updateRangeFill(sliderK); }
+      if (valN) valN.textContent = String(appState.numCases);
+      if (sliderN) { sliderN.value = String(appState.numCases); updateRangeFill(sliderN); }
+      if (selSpread) selSpread.value = appState.spread;
+      if (inpSeed) inpSeed.value = String(appState.dataSeed);
+      if (valInit) valInit.textContent = `Init #${appState.initSeed}`;
+      if (clearCustomBtn) clearCustomBtn.style.display = appState.customPoints.length > 0 ? 'inline-flex' : 'none';
+      if (addModeBtn) addModeBtn.setAttribute('aria-pressed', appState.addCaseMode ? 'true' : 'false');
+      if (wrapKm) wrapKm.classList.toggle('add-mode-active', appState.addCaseMode);
+      if (wrapKmpp) wrapKmpp.classList.toggle('add-mode-active', appState.addCaseMode);
+
+      const hN = document.getElementById('hero-summary-n');
+      const hK = document.getElementById('hero-summary-k');
+      const hS = document.getElementById('hero-summary-seed');
+      if (hN) hN.textContent = String(appState.points.length || appState.numCases);
+      if (hK) hK.textContent = `K = ${appState.k}`;
+      if (hS) hS.textContent = `#${appState.dataSeed}`;
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.setAttribute('aria-pressed', btn.dataset.preset === appState.presetId ? 'true' : 'false');
+      });
+      document.querySelectorAll('.seg-btn').forEach(btn => {
+        btn.setAttribute('aria-pressed', Number(btn.dataset.speed) === appState.autoSpeed ? 'true' : 'false');
+      });
+    }
+
+    let toastTimer = null;
+    function showToast(text) {
+      const el = document.getElementById('toast-pill');
+      if (!el || !text) return;
+      el.textContent = text;
+      el.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    function setInlineMessage(text) {
+      const el = document.getElementById('action-status-msg');
+      if (el) el.textContent = text || '';
+      if (text) showToast(text);
+    }
+
+    // =========================================================================
+    // 8. HOISTED EVENT HANDLERS
+    // =========================================================================
+    function selectPreset(presetId) {
+      const cfg = PRESET_CONFIGS[presetId];
+      if (!cfg) return;
+      appState.presetId = presetId;
+      appState.k = cfg.defaultK;
+      appState.customPoints = [];
+      generateDataset();
+      appState.initSeed = pickAuthenticTrapInitSeed();
+      recomputeAndRender(false);
+      setInlineMessage(`Đã nạp kịch bản: ${cfg.name}.`);
+    }
+
+    function onKChange(val) {
+      appState.k = Math.max(2, Math.min(6, parseInt(val, 10) || 3));
+      recomputeAndRender(false);
+    }
+
+    function onNChange(val) {
+      appState.numCases = Math.max(60, Math.min(300, parseInt(val, 10) || 180));
+      recomputeAndRender(false);
+    }
+
+    function onSpreadChange(val) {
+      appState.spread = val || 'medium';
+      recomputeAndRender(false);
+    }
+
+    function onDataSeedChange(val) {
+      appState.dataSeed = Math.max(1, Math.min(9999, parseInt(val, 10) || 101));
+      generateDataset();
+      appState.initSeed = pickAuthenticTrapInitSeed();
+      recomputeAndRender(false);
+    }
+
+    function onSpeedChange(val) {
+      appState.autoSpeed = Math.max(150, parseInt(val, 10) || 650);
+      syncControlsToDom();
+      if (appState.isPlaying) {
+        stopAutoPlay();
+        startAutoPlay();
+      }
+      persistState();
+    }
+
+    function toggleLayer(layerKey) {
+      appState.layers[layerKey] = !appState.layers[layerKey];
+      const pill = document.getElementById(`layer-${layerKey}`);
+      if (pill) pill.setAttribute('aria-pressed', appState.layers[layerKey] ? 'true' : 'false');
+    }
+
+    function stepForward() {
+      stopAutoPlay();
+      if (appState.currentFrameIdx < appState.frames.length - 1) {
+        appState.currentFrameIdx++;
+        renderCurrentFrame(false);
+      }
+    }
+
+    function stepBackward() {
+      stopAutoPlay();
+      if (appState.currentFrameIdx > 0) {
+        appState.currentFrameIdx--;
+        renderCurrentFrame(false);
+      }
+    }
+
+    function jumpToStep(val) {
+      stopAutoPlay();
+      const idx = Math.max(0, Math.min(appState.frames.length - 1, parseInt(val, 10) || 0));
+      appState.currentFrameIdx = idx;
+      renderCurrentFrame(false);
+    }
+
+    function resetSimulation() {
+      stopAutoPlay();
+      appState.currentFrameIdx = 0;
+      renderCurrentFrame(true);
+      setInlineMessage(`Đã đưa mô phỏng về trạng thái ban đầu (t = 0).`);
+    }
+
+    function updatePlayUi(playing) {
+      const lbl = document.getElementById('btn-play-label');
+      const icon = document.getElementById('icon-play');
+      const beacon = document.getElementById('live-beacon');
+      const beaconText = document.getElementById('live-beacon-text');
+
+      if (lbl) lbl.textContent = playing ? `Tạm dừng` : `Chạy tự động`;
+      if (icon) {
+        icon.innerHTML = playing
+          ? `<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>`
+          : `<polygon points="6 3 20 12 6 21 6 3"></polygon>`;
+      }
+      if (beacon) beacon.setAttribute('data-playing', playing ? 'true' : 'false');
+      if (beaconText) beaconText.textContent = playing ? `Đang mô phỏng Hội tụ...` : `Mô phỏng Tương tác Thời gian thực`;
+    }
+
+    function startAutoPlay() {
+      if (appState.currentFrameIdx >= appState.frames.length - 1) {
+        appState.currentFrameIdx = 0;
+        renderCurrentFrame(true);
+      }
+      appState.isPlaying = true;
+      updatePlayUi(true);
+
+      appState.playTimer = setInterval(() => {
+        if (appState.currentFrameIdx < appState.frames.length - 1) {
+          appState.currentFrameIdx++;
+          renderCurrentFrame(false);
+        } else {
+          stopAutoPlay();
+        }
+      }, appState.autoSpeed);
+    }
+
+    function stopAutoPlay() {
+      if (appState.playTimer) {
+        clearInterval(appState.playTimer);
+        appState.playTimer = null;
+      }
+      appState.isPlaying = false;
+      updatePlayUi(false);
+    }
+
+    function toggleAutoPlay() {
+      if (appState.isPlaying) stopAutoPlay();
+      else startAutoPlay();
+    }
+
+    function rerollInitSeed() {
+      stopAutoPlay();
+      appState.initSeed = (appState.initSeed % 999) + 1;
+      buildTimeline();
+      appState.currentFrameIdx = 0;
+      renderCurrentFrame(true);
+      renderComparisonMetrics();
+      renderConvergenceChart();
+      renderHotspotsTable();
+      syncControlsToDom();
+      persistState();
+      setInlineMessage(`Đã gieo lại tâm khởi tạo mới (Init #${appState.initSeed}).`);
+    }
+
+    function findLocalMinimaTrap() {
+      stopAutoPlay();
+      const pts = appState.points;
+      const k = appState.k;
+      let chosenSeed = appState.initSeed;
+      let found = false;
+
+      for (let offset = 1; offset <= 60; offset++) {
+        const s = ((appState.initSeed + offset) % 999) + 1;
+        const km = runFullTrace(pts, k, 'kmeans', s * 131 + 17);
+        const kmpp = runFullTrace(pts, k, 'kmeans++', s * 131 + 911);
+        if (km.finalWcss > kmpp.finalWcss * 1.25) {
+          chosenSeed = s;
+          found = true;
+          break;
+        }
+      }
+
+      appState.initSeed = chosenSeed;
+      buildTimeline();
+      appState.currentFrameIdx = Math.max(0, appState.frames.length - 1);
+      renderCurrentFrame(false);
+      renderComparisonMetrics();
+      renderConvergenceChart();
+      renderHotspotsTable();
+      syncControlsToDom();
+      persistState();
+      setInlineMessage(found
+        ? `Đã tìm thấy mẫu Init #${chosenSeed} khiến K-Means bị kẹt Local Minima.`
+        : `Trên dữ liệu phân tán hiện tại, K-Means ít bị kẹt. Thử kịch bản «Bẫy Local Minima».`);
+    }
+
+    function toggleAddCaseMode() {
+      appState.addCaseMode = !appState.addCaseMode;
+      syncControlsToDom();
+      setInlineMessage(appState.addCaseMode
+        ? `Chế độ thêm ca BẬT: Click lên bản đồ GPS để thêm ca bệnh mới.`
+        : `Đã tắt chế độ click thêm ca bệnh.`);
+    }
+
+    function clearCustomCases() {
+      appState.customPoints = [];
+      recomputeAndRender(false);
+      setInlineMessage(`Đã xóa toàn bộ các ca bệnh thêm tay.`);
+    }
+
+    function runMonteCarloTest() {
+      computeMonteCarlo();
+      renderMonteCarloChart();
+      if (appState.monteCarlo) {
+        setInlineMessage(`20 lượt chạy: K-Means kẹt ${appState.monteCarlo.kmTraps}/20, K-Means++ kẹt ${appState.monteCarlo.kmppTraps}/20.`);
+      }
+    }
+
+    function exportCsvData() {
+      if (!appState.benchmark) return;
+      const { kmppTrace } = appState.benchmark;
+      const lines = ['case_id,latitude,longitude,x_km,y_km,kmeans_pp_cluster,is_custom'];
+      appState.points.forEach((p, idx) => {
+        const c = kmppTrace.finalAssignments[idx] + 1;
+        lines.push(`${p.id},${p.lat.toFixed(6)},${p.lng.toFixed(6)},${p.x.toFixed(3)},${p.y.toFixed(3)},C${c},${p.isCustom}`);
+      });
+      const csvContent = lines.join('\n');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: `dengue_hotspots_k${appState.k}.csv`
+        });
+        setInlineMessage(`Đã xuất file CSV kết quả phân cụm (${appState.points.length} ca bệnh).`);
+      } else {
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `dengue_hotspots_k${appState.k}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        setInlineMessage(`Đã tải xuống CSV kết quả phân cụm.`);
+      }
+    }
+
+    // =========================================================================
+    // 9. CANVAS MOUSE INTERACTIONS
+    // =========================================================================
+    function attachCanvasInteractions(canvasId, tooltipId, algoKey) {
+      const canvas = document.getElementById(canvasId);
+      const tooltip = document.getElementById(tooltipId);
+      if (!canvas) return;
+
+      function getCoordsFromEvent(ev) {
+        const rect = canvas.getBoundingClientRect();
+        const cssW = Math.max(300, rect.width || 520);
+        const cssH = Math.max(340, rect.height || 440);
+        const pad = { top: 22, right: 18, bottom: 38, left: 56 };
+        const plotW = Math.max(120, cssW - pad.left - pad.right);
+        const plotH = Math.max(120, cssH - pad.top - pad.bottom);
+
+        const mx = ev.clientX - rect.left;
+        const my = ev.clientY - rect.top;
+        const lng = LNG_MIN + ((mx - pad.left) / plotW) * (LNG_MAX - LNG_MIN);
+        const lat = LAT_MAX - ((my - pad.top) / plotH) * (LAT_MAX - LAT_MIN);
+        return { mx, my, lat, lng, pad, plotW, plotH, cssW, cssH };
+      }
+
+      canvas.addEventListener('mousemove', (ev) => {
+        const { mx, my, pad, plotW, plotH, cssW } = getCoordsFromEvent(ev);
+        const frame = appState.frames[appState.currentFrameIdx];
+        if (!frame) return;
+
+        let nearest = null;
+        let minPxDist = 14;
+        for (let i = 0; i < appState.points.length; i++) {
+          const p = appState.points[i];
+          const px = pad.left + ((p.lng - LNG_MIN) / (LNG_MAX - LNG_MIN)) * plotW;
+          const py = pad.top + ((LAT_MAX - p.lat) / (LAT_MAX - LAT_MIN)) * plotH;
+          const d = Math.hypot(mx - px, my - py);
+          if (d < minPxDist) {
+            minPxDist = d;
+            nearest = { point: p, index: i, px, py };
+          }
+        }
+
+        if (algoKey === 'km') appState.hoverKm = nearest ? nearest.point : null;
+        else appState.hoverKmpp = nearest ? nearest.point : null;
+
+        if (tooltip) {
+          if (nearest) {
+            const fAlgo = algoKey === 'km' ? frame.km : frame.kmpp;
+            const cIdx = fAlgo.assignments ? fAlgo.assignments[nearest.index] : -1;
+            const clusterStr = cIdx >= 0 ? `Cụm C${cIdx + 1}` : `Chưa gán cụm`;
+            let extra = '';
+            if (algoKey === 'kmpp' && fAlgo.probOverlay) {
+              const pPct = (fAlgo.probOverlay.probs[nearest.index] * 100).toFixed(2);
+              extra = ` | P(D²): ${pPct}%`;
+            } else if (cIdx >= 0 && fAlgo.centroids[cIdx]) {
+              const dKm = distKm(nearest.point, fAlgo.centroids[cIdx]);
+              extra = ` | Cách tâm: ${dKm.toFixed(2)} km`;
+            }
+            tooltip.textContent = `Ca #${nearest.point.id} (${nearest.point.lat.toFixed(4)}°N, ${nearest.point.lng.toFixed(4)}°E) · ${clusterStr}${extra}`;
+            const tipLeft = Math.min(cssW - 260, Math.max(8, nearest.px + 10));
+            const tipTop = Math.max(8, nearest.py - 34);
+            tooltip.style.left = `${tipLeft}px`;
+            tooltip.style.top = `${tipTop}px`;
+            tooltip.classList.add('visible');
+          } else {
+            tooltip.classList.remove('visible');
+          }
+        }
+      });
+
+      canvas.addEventListener('mouseleave', () => {
+        if (algoKey === 'km') appState.hoverKm = null;
+        else appState.hoverKmpp = null;
+        if (tooltip) tooltip.classList.remove('visible');
+      });
+
+      canvas.addEventListener('click', (ev) => {
+        if (!appState.addCaseMode) return;
+        const { lat, lng } = getCoordsFromEvent(ev);
+        if (lat < LAT_MIN || lat > LAT_MAX || lng < LNG_MIN || lng > LNG_MAX) return;
+        appState.customPoints.push({ lat, lng });
+        recomputeAndRender(true);
+        setInlineMessage(`Đã thêm ca bệnh mới tại (${lat.toFixed(4)}°N, ${lng.toFixed(4)}°E).`);
+      });
+    }
+
+    // =========================================================================
+    // 10. STATE PERSISTENCE & INITIALIZATION
+    // =========================================================================
+    async function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
+      try {
+        await window.notebookAppApi.setAppState({
+          presetId: appState.presetId,
+          k: appState.k,
+          numCases: appState.numCases,
+          spread: appState.spread,
+          dataSeed: appState.dataSeed,
+          initSeed: appState.initSeed,
+          autoSpeed: appState.autoSpeed,
+          customPoints: appState.customPoints.slice(0, 50)
+        });
+      } catch (e) {
+        // Ignore persistence errors silently in offline preview
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.presetId && PRESET_CONFIGS[saved.presetId]) appState.presetId = saved.presetId;
+            if (typeof saved.k === 'number') appState.k = Math.max(2, Math.min(6, saved.k));
+            if (typeof saved.numCases === 'number') appState.numCases = Math.max(60, Math.min(300, saved.numCases));
+            if (saved.spread) appState.spread = saved.spread;
+            if (typeof saved.dataSeed === 'number') appState.dataSeed = saved.dataSeed;
+            if (typeof saved.initSeed === 'number') appState.initSeed = saved.initSeed;
+            if (typeof saved.autoSpeed === 'number') appState.autoSpeed = saved.autoSpeed;
+            if (Array.isArray(saved.customPoints)) appState.customPoints = saved.customPoints;
+          } else {
+            generateDataset();
+            appState.initSeed = pickAuthenticTrapInitSeed();
+          }
+        } else {
+          generateDataset();
+          appState.initSeed = pickAuthenticTrapInitSeed();
+        }
+      } catch (e) {
+        generateDataset();
+        appState.initSeed = pickAuthenticTrapInitSeed();
+      }
+
+      attachCanvasInteractions('canvas-km', 'tooltip-km', 'km');
+      attachCanvasInteractions('canvas-kmpp', 'tooltip-kmpp', 'kmpp');
+
+      recomputeAndRender(false);
+      appState.currentFrameIdx = Math.min(2, appState.frames.length - 1);
+      renderCurrentFrame(false);
+
+      if (!rafId) {
+        rafId = requestAnimationFrame(animationLoop);
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

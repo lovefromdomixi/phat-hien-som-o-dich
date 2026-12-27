@@ -1,0 +1,2 @@
+# Giữ nguyên từng byte, để mã băm của các tệp đã khóa không đổi trên Windows
+* -text

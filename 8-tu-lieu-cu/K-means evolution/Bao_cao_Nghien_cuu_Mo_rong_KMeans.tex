@@ -1,0 +1,256 @@
+\documentclass[11pt,a4paper]{article}
+
+% ============================================================================
+% Cấu hình ngôn ngữ Tiếng Việt tương thích cả pdflatex (T5) & UTF-8 chuẩn
+% ============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T5,T1]{fontenc}
+\usepackage[vietnamese,english]{babel}
+\usepackage[margin=2.2cm]{geometry}
+
+% Toán học, bảng biểu, hình ảnh, định lý
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,multirow,tabularx}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!70!black,urlcolor=blue!70!black]{hyperref}
+
+% Môi trường Định lý & Khuyến cáo kiểm chứng
+\theoremstyle{definition}
+\newtheorem{definition}{Định nghĩa}[section]
+\theoremstyle{plain}
+\newtheorem{theorem}{Định lý}[section]
+\newtheorem{remark}{Nhận xét}[section]
+
+\definecolor{AccentNavy}{RGB}{24, 58, 92}
+\definecolor{AccentTeal}{RGB}{15, 118, 110}
+\definecolor{WarnAmber}{RGB}{180, 83, 9}
+
+\title{\textbf{\color{AccentNavy}Sự Tiến hóa của K-Means và K-Means++:\\
+Tổng hợp Học thuật Chuyên sâu về Gom cụm Dữ liệu Luồng, Học Liên bang Bảo mật và Các Mở rộng Hiện đại}}
+
+\author{Báo cáo Tổng hợp Nghiên cứu Học thuật (Kèm Nhãn Kiểm chứng Nguồn)}
+\date{Tháng 12 năm 2026}
+
+\begin{document}
+\selectlanguage{vietnamese}
+\maketitle
+
+\begin{abstract}
+Thuật toán \textit{K-Means} và phương pháp khởi tạo xác suất \textit{K-Means++} đặt nền móng cho bài toán gom cụm dựa trên tâm cụm nhờ tính đơn giản và bảo chứng xấp xỉ $O(\log k)$ cho dữ liệu tĩnh nằm gọn trong bộ nhớ. Tuy nhiên, trong các hệ thống học máy hiện đại, K-Means++ bộc lộ bảy giới hạn cấu trúc nghiêm trọng trước dữ liệu luồng tốc độ cao có trôi khái niệm (\textit{Concept Drift}), số cụm $K$ biến thiên, dữ liệu phân tán dị biệt (\textit{Non-IID}) kèm ràng buộc riêng tư (\textit{Differential Privacy / LDP}), điểm ngoại lệ (\textit{Outliers}), yêu cầu giải thích (\textit{Explainability}), công bằng thuật toán (\textit{Fairness}) và không gian biểu diễn phi tuyến sâu. Công trình này tổng hợp có hệ thống \textbf{25 công bố khoa học} (gồm 17 tài liệu toàn văn \texttt{[Full-PDF Verified]} và 8 công bố nền tảng/bổ sung \texttt{[Metadata \& Abstract Verified via Web]}), phân tích sâu cơ chế toán học, đối chiếu thực nghiệm đa chiều, kiểm toán và sửa chữa 5 sai lệch số liệu--thuật toán từ bản mô phỏng trực quan trước đó, đồng thời đề xuất khung kiến trúc mới \textit{FedDenStream-DP} tại giao điểm giữa gom cụm luồng biến thiên $K$ và học liên bang bảo mật.
+\end{abstract}
+
+\noindent\textbf{Từ khóa:} K-Means++, Gom cụm dữ liệu luồng, Concept Drift, Số cụm $K$ biến thiên, Gom cụm liên bang, Non-IID, Differential Privacy, k-means--, Khả diễn giải, Công bằng thuật toán, Biểu diễn sâu.
+
+% ============================================================================
+\section{Giới thiệu và Phương pháp Kiểm chứng Nguồn (Provenance)}
+% ============================================================================
+
+Phân cụm dữ liệu ($X = \{x_1, \dots, x_n\} \subset \mathbb{R}^d$) là bài toán học không giám sát kinh điển nhằm cực tiểu hóa tổng bình phương sai số nội cụm (\textit{Within-Cluster Sum of Squares --- WCSS}):
+\begin{equation}
+\phi(X, C) = \sum_{x \in X} \min_{c \in C} \|x - c\|_2^2, \qquad |C| = k.
+\end{equation}
+Mặc dù \textbf{K-Means++} \cite{arthur2007kmeanspp} đã khắc phục phần lớn nhược điểm rơi vào cực tiểu địa phương của khởi tạo ngẫu nhiên Lloyd thông qua phân phối chọn tâm $P(x') = D(x')^2 / \sum_{x \in X} D(x)^2$ để đảm bảo cận kỳ vọng $\mathbb{E}[\phi] \le 8(\ln k + 2)\,\phi_{\text{OPT}}$, thuật toán vẫn thất bại khi áp dụng trực tiếp vào bảy bối cảnh hiện đại: (1) dữ liệu luồng vô hạn vượt RAM, (2) trôi khái niệm (\textit{Concept Drift}) và $K$ chưa biết/biến thiên, (3) phân tán \textit{Non-IID} đòi hỏi bảo mật \textit{DP/LDP}, (4) ngoại lệ toàn cục làm sập tâm (\textit{breakdown point} $= 0$), (5) hộp đen hình học Voronoi, (6) mất cân bằng giữa các nhóm nhạy cảm, và (7) không gian đặc trưng phi tuyến như ảnh số.
+
+Để đảm bảo tính chuẩn mực học thuật có thể công bố, mọi khẳng định trong bài báo đều gắn nhãn truy nguyên nguồn:
+\begin{itemize}[leftmargin=1.5em]
+    \item \texttt{[Full-PDF Verified]}: 17 bài báo toàn văn được kiểm tra trực tiếp phương trình, định lý và bảng số liệu gốc (\textit{CluStream, DenStream, StreamKM++, Temporal Silhouette, River, CapyMOA, k-FED, DP-FedC, Adaptive-Harmony, Fairlets, Fair $(k,p)$-Clustering, Clusterlets, IMM, ExKMC, DEC, IDEC, DECS}).
+    \item \texttt{[Metadata \& Abstract Verified via Web]}: Bài gốc \textit{K-Means++} và 7 tài liệu trong danh mục bổ sung (\textit{SDOstreamclust 2025, ClusTree 2011, Beyond Predefined Clusters TKDE 2026, GAN-FC/PPFC-GAN 2025, Cross-device IoT FL 2026, Federated Clustering Survey TPAMI 2026, k-means-- SDM 2013}). Không ngoại suy số liệu chi tiết khi không có toàn văn PDF.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\linewidth]{figures/fig1_evolution_taxonomy.png}
+    \caption{Bản đồ tiến hóa kiến trúc từ K-Means / K-Means++ sang năm trụ cột mở rộng hiện đại và giao điểm nghiên cứu mới.}
+    \label{fig:taxonomy}
+\end{figure}
+
+% ============================================================================
+\section{Trụ cột 1: Gom cụm Dữ liệu Luồng, Concept Drift và Số cụm $K$ Biến Thiên}
+% ============================================================================
+
+\subsection{Cửa sổ Thời gian và Ba Kiến trúc Nền tảng}
+Ba công trình nền tảng xử lý luồng dữ liệu giải quyết bài toán nén thống kê theo ba triết lý khác nhau:
+
+\begin{enumerate}[leftmargin=1.5em]
+    \item \textbf{CluStream (VLDB 2003 \cite{aggarwal2003clustream}, \texttt{[Full-PDF Verified]}):} Chia làm hai pha \textit{Online--Offline}. Pha Online duy trì $q$ vi cụm qua vector thống kê cộng tính (\textit{Micro-Cluster Feature Tuple --- CFT}) độ dài $2d+3$:
+    \begin{equation}
+        \text{CFT} = \big(\overline{CF2^x},\ \overline{CF1^x},\ CF2^t,\ CF1^t,\ n\big).
+    \end{equation}
+    Các ảnh chụp (snapshots) được lưu theo \textit{Khung Thời gian Kim tự tháp (Pyramidal Time Frame)} với tối đa $(\alpha^l + 1)\log_\alpha(T)$ ảnh chụp, đảm bảo sai số truy vấn khoảng thời gian $[t_c - h, t_c]$ không quá $(1 + 1/\alpha^{l-1})h$ (ví dụ $\alpha=2, l=1$ cho sai số tối đa $2h$ nhưng chỉ tốn $\approx 95$ snapshots cho 100 năm). Một điểm mới bị hấp thụ nếu khoảng cách tới tâm gần nhất $\le t \cdot \text{RMSD}$. Thực nghiệm Bảng 2 gốc ghi nhận tỷ lệ điểm bị đánh dấu ngoại lệ giảm nhanh khi $t$ tăng từ $1 \to 8$: từ $14.85\%$ xuống $0.0085\%$ trên \textit{Network Intrusion} và từ $11.18\%$ xuống $0.0021\%$ trên \textit{Charitable Donation}. Tuy nhiên, pha Offline vẫn chạy \textit{Weighted K-Means}, nên \textbf{bắt buộc biết trước $k$} và dễ bị nhiễu kéo lệch.
+
+    \item \textbf{DenStream (SDM 2006 \cite{cao2006denstream}, \texttt{[Full-PDF Verified]}):} Áp dụng trọng số suy giảm hàm mũ $f(t - T_i) = 2^{-\lambda(t - T_i)}$ (tổng trọng số bão hòa $W = v / (1 - 2^{-\lambda})$) và tách biệt hoàn toàn hai vùng nhớ: \texttt{p-micro-cluster} ($w \ge \beta\mu,\ r \le \epsilon$) và \texttt{o-micro-cluster} trong \texttt{outlier-buffer}. Chu kỳ kiểm tra cắt tỉa được chứng minh chặt chẽ:
+    \begin{equation}
+        T_p = \left\lceil \frac{1}{\lambda} \log_2\left(\frac{\beta\mu}{\beta\mu - 1}\right) \right\rceil, \qquad
+        \xi(t_c, t_o) = \frac{2^{-\lambda(t_c - t_o + T_p)} - 1}{2^{-\lambda T_p} - 1}.
+    \end{equation}
+    Mọi \texttt{o-MC} có $w < \xi(t_c, t_o)$ bị loại bỏ an toàn, chặn trên bộ nhớ buffer ở $O(\frac{v}{\lambda}\log(\frac{\beta\mu}{\beta\mu-1})\log T)$. Pha Offline nối \texttt{p-MC} bằng biến thể DBSCAN ($\text{dist}(c_p,c_q) \le 2\epsilon$), giúp \textbf{tự động phát hiện số cụm $K(t)$ biến thiên} và hình dạng phi lồi. Trên tập EDS có 5\% nhiễu tại $t=20$ (Fig.~13), DenStream giữ độ tinh khiết $\approx 96\%$ so với $\approx 42\%$ của CluStream (và $\approx 95\text{--}100\%$ so với $\approx 45\text{--}55\%$ ở 1\% nhiễu, Fig.~12).
+
+    \item \textbf{StreamKM++ (ACM JEA 2012 \cite{ackermann2012streamkm}, \texttt{[Full-PDF Verified]}):} Dùng \textit{Coreset Tree} nhị phân để rút gọn lấy mẫu $D^2$ kích thước $m=200k$ từ $\Theta(dnm)$ xuống $\Theta(dn\log m)$ khi cây cân bằng, kết hợp lược đồ \textit{Merge-and-Reduce} gồm $L = \lceil \log_2(n/m)+2 \rceil$ giỏ, bảo chứng $(k, 6\epsilon)$-coreset với bộ nhớ $O(dm \log(n/m))$. Thực nghiệm gốc Bảng 3 \& 4 ($k=20$) cho thấy thời gian chạy trung bình vượt trội hơn K-Means++ hàng chục lần trên tập lớn: \textit{Covertype} ($297\text{s}$ so với $5{,}160\text{s}$; và tại $k=50$ là $617\text{s}$ vs $25{,}803\text{s}$), \textit{Tower} ($168\text{s}$ so với $2{,}960\text{s}$).
+\end{enumerate}
+
+\subsection{Phát hiện Trôi Khái niệm, Đánh giá Nội tại và Số cụm $K$ Chưa biết}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.49\linewidth]{figures/fig2_stream_noise_comparison.png}\hfill
+    \includegraphics[width=0.49\linewidth]{figures/fig3_streamkm_runtime_verified.png}
+    \caption{\textit{Trái:} Đối chứng độ tinh khiết dưới nhiễu giữa DenStream và CluStream (trích xuất từ \cite{cao2006denstream} Figs. 12--13). \textit{Phải:} Thời gian chạy trung bình thực ($k=20$) từ Tables 3--4 của StreamKM++ \cite{ackermann2012streamkm}, hiệu đính sai sót lấy nhầm độ lệch chuẩn (Tables 2 \& 7) ở bản mô phỏng cũ.}
+    \label{fig:stream_benchmarks}
+\end{figure}
+
+\begin{remark}[Nghịch lý StreamKM++ dưới Concept Drift]
+Đối chiếu thực nghiệm của \textbf{Temporal Silhouette} \cite{iglesias2024ts} chỉ ra rằng dù StreamKM++ xuất sắc trên luồng khổng lồ tĩnh (\textit{landmark}), nó suy giảm nghiêm trọng dưới \textit{Concept Drift} vì các cụm cũ vẫn tích lũy trong cây Merge-and-Reduce gây hiện tượng quên/cắt lát cụm tùy tiện theo thời gian. Ngược lại, \textbf{DenStream} dẫn đầu toàn bảng về chỉ số AMI và không cần khai báo trước $K$.
+\end{remark}
+
+Để chấm điểm gom cụm luồng mà không cần nhãn thật, Iglesias Vázquez và Zseby \cite{iglesias2024ts} (\texttt{[Full-PDF Verified]}) đề xuất chỉ số \textbf{Temporal Silhouette ($TS$)} kết hợp khoảng cách tâm trượt cửa sổ $\alpha_t$ (SMA $w=100$), khoảng cách liên cụm láng giềng gần thời gian $\beta_t$ ($k=1000$), độ lệch chu kỳ $\gamma_A$ và nhảy vọt tâm $\delta_A$ (qua ngưỡng $3\times \text{MAD}$):
+\begin{equation}
+ts_t = \left(1 + \frac{\beta_t - \alpha_t}{\max(\beta_t, \alpha_t)}\right) \cdot \frac{1 - \delta_A}{1 + \varsigma \gamma_A} - 1.
+\end{equation}
+Trên 200 bộ dữ liệu kiểm thử trôi khái niệm, \textbf{$TS$ khớp Ground Truth 197/200 lần}, vượt xa Silhouette tĩnh (170/200), Calinski--Harabasz (136/200), iXB (125/200) và Davies--Bouldin (84/200). Gần đây hơn, \textbf{ClusTree} \cite{kranen2011clustree} hỗ trợ gom cụm \textit{anytime} cho luồng biến thiên tốc độ, \textbf{SDOstreamclust} \cite{iglesias2025sdostreamclust} thay vi cụm cầu bằng \textit{Sparse Data Observers} kháng trôi tốt hơn, trong khi \textbf{Beyond Predefined Clusters} \cite{pourhaji2026unknownk} tổng kết các hướng ước lượng $K$ động (mật độ, Bayes phi tham số DPMM/DeepDPM, đồ thị eigengap) và \textbf{River} \cite{montiel2021river} cùng \textbf{CapyMOA} \cite{gomes2025capymoa} cung cấp chuẩn hạ tầng thử nghiệm \texttt{DriftStream}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\linewidth]{figures/fig4_temporal_silhouette_benchmark.png}
+    \caption{So sánh tỷ lệ đồng thuận với Ground Truth trên 200 tập luồng trôi khái niệm của Temporal Silhouette ($TS$) so với các CVI tĩnh truyền thống \cite{iglesias2024ts}.}
+    \label{fig:ts_cvi}
+\end{figure}
+
+% ============================================================================
+\section{Trụ cột 2: Gom cụm Liên bang (Non-IID và Bảo mật Vi phân)}
+% ============================================================================
+
+Khi dữ liệu phân tán tại $Z$ thiết bị và bị cấm gom tập trung, phép lấy trung bình tâm kiểu FedAvg ($W = \frac{1}{Z}\sum W_z$) sụp đổ do \textbf{lệch phân phối Non-IID} và \textbf{bất đồng nhất hoán vị chỉ số tâm (centroid permutation ambiguity)}.
+
+\subsection{k-FED: Biến Non-IID thành Lợi thế Một lượt (ICML 2021)}
+Dennis, Li và Smith \cite{dennis2021kfed} (\texttt{[Full-PDF Verified]}) chứng minh một nghịch lý tích cực trong chế độ phân mảnh cụm (\textit{cluster-sparse Non-IID}), nơi mỗi client $z$ chỉ sở hữu $k^{(z)} \le k' \le \sqrt{k}$ cụm cục bộ:
+\begin{enumerate}[leftmargin=1.5em]
+    \item Client tự chạy phân cụm cục bộ (chiếu SVD 10-xấp xỉ + Lloyd) tìm $k^{(z)}$ tâm cục bộ $\Theta^{(z)}$ và gửi gói tin $O(d k^{(z)})$ lên Server \textbf{chỉ trong 1 vòng giao tiếp (One-Shot)}.
+    \item Server hợp nhất mọi $\Theta^{(z)}$, chạy \textit{Farthest-First Traversal} để chọn $k$ tâm khởi đầu $M$, rồi thực hiện 1 lượt Lloyd trên tập tâm cục bộ trong thời gian $O(Z k' k^2)$.
+\end{enumerate}
+\begin{theorem}[Yếu hóa điều kiện tách biệt --- Dennis et al. \cite{dennis2021kfed}]
+Khi $k' \le \sqrt{k}$, điều kiện tách biệt tâm cần thiết cho các cặp cụm \textit{inactive} (không cùng nằm trên 1 client) giảm từ $\Omega(\sqrt{k})$ xuống $\Omega(k^{1/4})$, chỉ các cặp \textit{active} giữ mức $\Omega(\sqrt{m_0 k})$.
+\end{theorem}
+k-FED chịu lỗi rớt mạng tốt, đạt $97.1\%$ trên MNIST xoay ($k'=2$, vượt IFCA $95.6\%$) và giảm $35\%$ phương sai giữa các thiết bị trên FEMNIST, song \textbf{không tích hợp bảo mật Differential Privacy nguyên bản}.
+
+\subsection{DP-FedC: Thư giãn NMF Mềm và Privacy Amplification (2023)}
+Li, Wang, Chi và Quek \cite{li2023dpfedc} (\texttt{[Full-PDF Verified]}) giải quyết triệt để bảo mật vi phân $(\epsilon, \delta)$-DP bằng cách thư giãn ma trận gán cụm nhị phân $H$ của K-Means thành hệ số không âm liên tục $H_i \ge 0$ trên từng client $i$:
+\begin{equation}
+F_i(W, H_i) = \|X_i - W H_i\|_F^2 + \frac{\rho}{2}\Big(\text{Tr}(H_i U H_i^\top) - \|H_i\|_F^2\Big) + \frac{\mu_h}{2}\|H_i\|_F^2 + \frac{\mu_w}{2}\|W\|_F^2,
+\end{equation}
+trong đó $U = \mathbf{1}\mathbf{1}^\top$ và số hạng $\frac{\rho}{2}(\text{Tr}(H_i U H_i^\top) - \|H_i\|_F^2)$ ép mỗi cột của $H_i$ hướng về dạng one-hot nhưng vẫn khả vi trơn. Mỗi vòng $t$, tập con $K$ client được lấy mẫu PCP, cập nhật $Q_1$ bước projected GD cho $H_i$ (lưu nội bộ) và $Q_2^t = \lfloor \hat{Q}/t \rfloor + 1$ bước SGD giảm dần trên $W_i$ (chống trôi Non-IID) kèm nhiễu Gaussian có phương sai:
+\begin{equation}
+\sigma_{i,t}^2 = \frac{32\, G^2\, (Q_2^t)^2\, q_{i,t}^2 \ln(1.25\, q_{i,t}/\delta)}{(\eta^t)^2 \epsilon^2}, \qquad q_{i,t} = \frac{Q_2^t b}{n_i}.
+\end{equation}
+Lấy mẫu ngẫu nhiên mang lại \textit{Privacy Amplification} $(\epsilon' = \min(2q\epsilon,\epsilon),\, \delta' = q\delta)$, tích lũy qua $R$ vòng đạt $O(q\epsilon\sqrt{pR}, \delta)$ và vẫn hội tụ với tốc độ $O(1/\sqrt{R})$ dưới độ lệch $\zeta$-Non-IID. Tại $\bar{\epsilon}=20$ (Bảng I gốc), DP-FedC đạt \textbf{72.2\%} trên TCGA (so với 76.7\% không DP, vượt xa DK++ 50.1\% và FKM 58.4\%) và \textbf{43.1\%} trên MNIST (so với 26.8\% của DK++).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/fig5_federated_dpfedc_kfed.png}
+    \caption{So sánh độ chính xác có và không có $(\epsilon,\delta)$-DP của DP-FedC so với các phương pháp chuẩn trên TCGA và MNIST (Bảng I trong \cite{li2023dpfedc}).}
+    \label{fig:fed_dpfedc}
+\end{figure}
+
+Bên cạnh DP tập trung, \textbf{Adaptive-Harmony} \cite{zhao2022ldp} mở rộng hướng $\epsilon$-LDP chỉ tốn \textbf{1-bit/1-tọa-độ mỗi lớp} và tráo thời gian trễ giúp giảm $>40\%$ thời gian chạy; \textbf{PPFC-GAN / GAN-FC} \cite{zhao2025ganfc} dùng GAN cục bộ sinh mẫu giả lập giải quyết Non-IID sâu; \textbf{Rajpar et al.} \cite{rajpar2026iot} xử lý chuỗi thời gian IoT; và tổng quan \textbf{Ding et al.} \cite{ding2026tpami} định vị bài toán \textit{Gom cụm Liên bang Động} là hướng mở cấp thiết.
+
+% ============================================================================
+\section{Các Trụ cột Bổ trợ và Kiểm toán Mô phỏng Cũ}
+% ============================================================================
+
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Kháng ngoại lệ (`k-means--`, SDM 2013 \cite{chawla2013kmeansminus}, \texttt{[Metadata \& Abstract Verified via Web]}):} Tối ưu đồng thời $\min_{|C|=k,\, |O|\le l} \sum_{x \notin O} \min_{c\in C} \|x-c\|_2^2$ bằng cách sắp xếp và loại bỏ đúng $l$ điểm xa nhất ở mỗi bước cập nhật tâm ($O(nkd + n\log n)$), mở rộng sang Bregman divergences. *(Hiệu đính lỗi gõ tên `k-mean++-` trong danh sách thiếu).*
+    \item \textbf{Khả diễn giải (`IMM` \cite{dasgupta2020imm} \& `ExKMC` \cite{frost2020exkmc}, \texttt{[Full-PDF Verified]}):} Cây quyết định nhị phân cắt trực giao 1 biến. IMM cực tiểu hóa *mistakes* tại mỗi nút đảm bảo cận $O(k)$ cho $k$-medians và $O(k^2)$ cho $k$-means; ExKMC mở rộng lên $k'>k$ lá bằng \textit{Surrogate Cost} giảm đơn điệu, chỉ cần $2k\text{--}4k$ lá để đạt sai số $1\text{--}2\%$ trên 11/12 tập dữ liệu.
+    \item \textbf{Công bằng (`Fairlets` \cite{chierichetti2017fairlets}, `Fair (k,p)` \cite{bera2019fair}, `Clusterlets` \cite{setzu2025clusterlets}, \texttt{[Full-PDF Verified]}):} Tiến hóa từ ghép cặp cân bằng cứng nhị phân $\to$ giải quy hoạch tuyến tính LP + làm tròn lặp hỗ trợ đa nhóm chồng lấn $\Delta$ ở chuẩn $\ell_p$ ($(\rho+2)$-approx, vi phạm $\le 4\Delta + 3$, tăng chi phí $\le 15\%$) $\to$ đảo quy trình tạo \textit{monochrome clusterlets} gắn kết cao rồi ghép bằng \textit{Pinball Matchers} (`G-B` đạt độ lệch $0.000\text{--}0.008$ trên 11 tập dữ liệu).
+    \item \textbf{Biểu diễn Sâu (`DEC` \cite{xie2016dec}, `IDEC` \cite{guo2017idec}, `DECS` \cite{cheng2024decs}, \texttt{[Full-PDF Verified]}):} Tiến từ khớp phân phối $\text{KL}(P\|Q)$ mất đa tạp (DEC: $86.3\%$ MNIST), qua giữ Decoder bảo toàn cấu trúc cục bộ $L = L_r + \gamma L_c$ (IDEC: $88.06\%$ MNIST), tới \textbf{DECS (IJCAI-24)} bỏ hẳn giả nhãn $P$ để tối ưu bất ổn mẫu $L_c = 1 - \frac{1}{n}\mathbf{1}\cdot \mathbf{sq}$ theo ngưỡng Otsu trong chi phí $O(kn)$ có chặn Lipschitz $M = \frac{2(1+2\lambda)(\alpha+1)}{4nkt^2\alpha}\max\|z_i-m_j\|$, nâng độ chính xác lên \textbf{99.0\% MNIST} (NMI $0.973$) và \textbf{99.2\% USPS} (NMI $0.976$).
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/fig6_auxiliary_pillars.png}
+    \caption{Hiệu năng đột phá của các trụ cột bổ trợ: lộ trình Deep Embedding (`DEC` $\to$ `IDEC` $\to$ `DECS`, Bảng 1 trong \cite{cheng2024decs}) và sự cân bằng độ tinh khiết vs chi phí mở rộng của các hướng mở rộng.}
+    \label{fig:aux}
+\end{figure}
+
+\subsection*{Kiểm toán 5 Lỗi từ Bản HTML Phác thảo Cũ (`HTML #1`)}
+Bản nâng cấp HTML tự chứa mới sửa toàn bộ 5 lỗi nghiêm trọng đã kiểm toán trong `HTML #1`:
+(1) thay giá trị độ lệch chuẩn nhầm ở `bench-tab-speed` ($1.09, 3.22, 6.93, 0.58$s) bằng thời gian trung bình thật Tables 3--4 ($7.04, 103.1, 297, 168$s);
+(2) sửa purity CluStream 1\% nhiễu từ $68\%$ về $\approx 45\text{--}55\%$ (Fig.~12) và tách đúng tác giả \textit{Temporal Silhouette (ML 2024)} khỏi \textit{SDOstreamclust (IJCNN 2025)};
+(3) loại bỏ gian lận khởi tạo `k-means--` quanh \texttt{trueCenters} trong \texttt{initOutlierCentroids()};
+(4) nâng cấp mô phỏng \textit{DP-FedC} theo hướng NMF mềm $H_i, W_i$ + khuếch đại bảo mật $q$, bổ sung lab tương tác cho \textit{StreamKM++ Coreset Tree}, \textit{Dynamic $K$}, \textit{IMM/ExKMC}, và \textit{Fairlets/Clusterlets};
+(5) xóa toàn bộ CDN bên ngoài để bảo đảm chạy ngoại tuyến hoàn toàn.
+
+% ============================================================================
+\section{Khoảng trống Nghiên cứu và Đề xuất Khung \textit{FedDenStream-DP}}
+% ============================================================================
+
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Ma trận định vị tổng hợp và các khoảng trống nghiên cứu chưa có lời giải đồng thời.}
+\begin{tabularx}{\textwidth}{@{}lccccccc@{}}
+\toprule
+\textbf{Thuật toán / Nhánh} & \textbf{Phi lồi} & \textbf{$K$ động} & \textbf{Stream Drift} & \textbf{Non-IID FL} & \textbf{DP / LDP} & \textbf{Outlier} & \textbf{XAI / Fair} \\
+\midrule
+K-Means++ \cite{arthur2007kmeanspp} & -- & -- & -- & -- & -- & -- & -- \\
+CluStream \cite{aggarwal2003clustream} & -- & -- & \checkmark & -- & -- & Yếu & -- \\
+DenStream \cite{cao2006denstream} & \checkmark & \checkmark & \checkmark\checkmark & -- & -- & \texttt{o-MC} & -- \\
+StreamKM++ \cite{ackermann2012streamkm} & -- & -- & Yếu (Drift) & -- & -- & -- & -- \\
+k-FED \cite{dennis2021kfed} & -- & -- & -- & \checkmark\checkmark & -- & TB & -- \\
+DP-FedC \cite{li2023dpfedc} & Mềm & -- & -- & \checkmark & \checkmark & TB & -- \\
+k-means-- \cite{chawla2013kmeansminus} & -- & -- & -- & -- & -- & \checkmark\checkmark & -- \\
+IMM / ExKMC \cite{dasgupta2020imm,frost2020exkmc} & Hộp trục & -- & -- & -- & -- & -- & XAI \\
+Fair $(k,p)$ / Clusterlets \cite{bera2019fair,setzu2025clusterlets} & -- & -- & -- & -- & -- & -- & Fair \\
+IDEC / DECS \cite{guo2017idec,cheng2024decs} & \checkmark\checkmark & -- & -- & -- & -- & Mờ & -- \\
+\midrule
+\textbf{Mục tiêu đề xuất: FedDenStream-DP} & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & Tùy chọn \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Bốn bài toán mở giàu tiềm năng công bố gồm:
+\textbf{(G1)} \textit{Gom cụm Luồng Liên bang Bảo mật với $K(t)$ Biến thiên dưới Concept Drift};
+\textbf{(G2)} \textit{Kháng ngoại lệ toàn cục có bảo chứng DP trên Non-IID} (vì các điểm ngoại lệ dễ lộ danh tính nhất);
+\textbf{(G3)} \textit{Cân bằng Noise-to-Signal giữa One-Shot $k' \le \sqrt{k}$ và $(\epsilon,\delta)$-DP}; và
+\textbf{(G4)} \textit{XAI/Fairness đồng bộ trên luồng phân tán}.
+
+Để khai phá trực tiếp \textbf{(G1)+(G2)}, báo cáo đề xuất kiến trúc bốn tầng \textbf{FedDenStream-DP}:
+(i) \textit{Client Local Damped Micro-Clustering}: duy trì `p-MC` và `o-MC` với trọng số $2^{-\lambda t}$ nhằm cách ly nhiễu địa phương trước khi truyền;
+(ii) \textit{Bounded-Sensitivity DP Sketching}: chỉ tải các `p-MC` có trọng số $w \ge w_{\min}$ để khống chế độ nhạy $\Delta_2 \le 2R/(\beta\mu)$ khi bơm nhiễu Gaussian kèm lấy mẫu PCP;
+(iii) \textit{Server Density-Graph Merge}: ghép đồ thị liên thông giữa các `p-MC` liên client với bán kính hiệu chỉnh $\epsilon_{\text{eff}}(\sigma_{\text{DP}})$ để tự động phát hiện $K(t)$ biến thiên mà không cần biết trước $K$;
+(iv) \textit{Temporal Evaluation & Post-Audit}: chấm điểm liên tục bằng \textit{Temporal Silhouette} ($TS$) trên \texttt{CapyMOA DriftStream} + tùy chọn cây \textit{ExKMC} diễn giải cụm toàn cục.
+
+% ============================================================================
+% Tài liệu tham khảo
+% ============================================================================
+\begin{thebibliography}{99}
+\scriptsize
+\bibitem{aggarwal2003clustream} C. C. Aggarwal, J. Han, J. Wang, and P. S. Yu, ``A framework for clustering evolving data streams,'' in \textit{VLDB}, 2003, pp. 81--92.
+\bibitem{cao2006denstream} F. Cao, M. Ester, W. Qian, and A. Zhou, ``Density-based clustering over an evolving data stream with noise,'' in \textit{SIAM SDM}, 2006, pp. 328--339.
+\bibitem{arthur2007kmeanspp} D. Arthur and S. Vassilvitskii, ``k-means++: The advantages of careful seeding,'' in \textit{ACM-SIAM SODA}, 2007, pp. 1027--1035.
+\bibitem{kranen2011clustree} P. Kranen, I. Assent, C. Baldauf, and T. Seidl, ``The ClusTree: indexing micro-clusters for anytime stream mining,'' \textit{KAIS}, vol. 29, no. 2, pp. 249--272, 2011.
+\bibitem{ackermann2012streamkm} M. R. Ackermann, C. Lammersen, M. Märtens, C. Raupach, C. Sohler, and K. Swierkot, ``StreamKM++: A clustering algorithm for data streams,'' \textit{ACM JEA}, vol. 17, pp. 2--4, 2012.
+\bibitem{chawla2013kmeansminus} S. Chawla and A. Gionis, ``k-means--: A unified approach to clustering and outlier detection,'' in \textit{SIAM SDM}, 2013, pp. 189--197.
+\bibitem{xie2016dec} J. Xie, R. Girshick, and A. Farhadi, ``Unsupervised deep embedding for clustering analysis,'' in \textit{ICML}, 2016, pp. 478--487.
+\bibitem{guo2017idec} X. Guo, L. Gao, X. Liu, and J. Yin, ``Improved deep embedded clustering with local structure preservation,'' in \textit{IJCAI}, 2017, pp. 1753--1759.
+\bibitem{chierichetti2017fairlets} F. Chierichetti, R. Kumar, S. Lattanzi, and S. Vassilvitskii, ``Fair clustering through fairlets,'' in \textit{NeurIPS}, vol. 30, 2017.
+\bibitem{bera2019fair} S. Bera, D. Chakrabarty, N. Flores, and M. Negahbani, ``Fair algorithms for clustering,'' in \textit{NeurIPS}, vol. 32, 2019.
+\bibitem{dasgupta2020imm} S. Dasgupta, N. Frost, M. Moshkovitz, and C. Rashtchian, ``Explainable k-means and k-medians clustering,'' in \textit{ICML}, 2020, pp. 7055--7065.
+\bibitem{frost2020exkmc} N. Frost, M. Moshkovitz, and C. Rashtchian, ``ExKMC: Expanding explainable k-means clustering,'' \textit{arXiv:2006.02399v2}, 2020.
+\bibitem{dennis2021kfed} D. K. Dennis, T. Li, and V. Smith, ``Heterogeneity for the win: One-shot federated clustering,'' in \textit{ICML}, PMLR 139, 2021, pp. 2611--2620.
+\bibitem{montiel2021river} J. Montiel et al., ``River: machine learning for streaming data in Python,'' \textit{JMLR}, vol. 22, no. 110, pp. 1--8, 2021.
+\bibitem{zhao2022ldp} J. Zhao, M. Yang, J. Zheng, J. Feng, and S. Matwin, ``Efficiency-optimized data perturbation in local differential privacy for federated learning,'' \textit{Research Square Preprint}, 2022.
+\bibitem{li2023dpfedc} Y. Li, S. Wang, C.-Y. Chi, and T. Q. S. Quek, ``Differentially private federated clustering over Non-IID data,'' \textit{arXiv:2301.00955v3}, 2023.
+\bibitem{iglesias2024ts} F. Iglesias Vázquez and T. Zseby, ``Temporal silhouette: validation of stream clustering robust to concept drift,'' \textit{Machine Learning}, vol. 113, pp. 2067--2091, 2024.
+\bibitem{cheng2024decs} Z. Cheng, F. Li, J. Wang, and Y. Qian, ``Deep embedding clustering driven by sample stability,'' in \textit{IJCAI-24}, 2024, pp. 3854--3862.
+\bibitem{gomes2025capymoa} H. M. Gomes et al., ``CapyMOA: Efficient machine learning for data streams in Python,'' \textit{arXiv:2502.07432v1}, 2025.
+\bibitem{setzu2025clusterlets} M. Setzu and R. Guidotti, ``Fair clustering with clusterlets,'' \textit{arXiv:2505.06259v1}, 2025.
+\bibitem{zhao2025ganfc} J. Zhao, W. Wang, J. Wang, S.-Y. Zhang, Z. Fan, and S. Matwin, ``Privacy-preserved federated clustering with Non-IID data via GANs,'' \textit{J. Supercomputing}, vol. 81, no. 4, 2025.
+\bibitem{iglesias2025sdostreamclust} F. Iglesias, S. Konzett, T. Zseby, and A. Bifet, ``Stream clustering robust to concept drift,'' in \textit{IJCNN}, 2025.
+\bibitem{rajpar2026iot} S. A. Rajpar, H.-S. Chen, and A. Ashiru, ``Cross-device privacy preservation time series clustering in IoT networks space with federated learning algorithm,'' \textit{IJMLC}, 2026.
+\bibitem{ding2026tpami} S. Ding, C. Li, L. Guo, and Q. Yang, ``Federated clustering: An overview of algorithm evolution and research prospects,'' \textit{IEEE TPAMI}, vol. 48, pp. 12816--12835, 2026.
+\bibitem{pourhaji2026unknownk} N. Pourhaji Aghayengejeh, M. A. Balafar, J. Tanha, and M. A. Selver, ``Beyond predefined clusters: A comprehensive review of clustering methods for unknown numbers of clusters,'' \textit{IEEE TKDE}, vol. 38, no. 7, pp. 4121--4138, 2026.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,186 @@
+./sim4 null 40 0.3 0.12 0 250 outm/null_40_0.3_0.12_0.json mech
+./sim4 null 40 0.3 0.12 250 500 outm/null_40_0.3_0.12_250.json mech
+./sim4 null 40 0.3 0.12 500 750 outm/null_40_0.3_0.12_500.json mech
+./sim4 null 40 0.3 0.12 750 1000 outm/null_40_0.3_0.12_750.json mech
+./sim4 null 40 0.3 0.12 1000 1250 outm/null_40_0.3_0.12_1000.json mech
+./sim4 null 40 0.3 0.12 1250 1500 outm/null_40_0.3_0.12_1250.json mech
+./sim4 null 40 0.3 0.12 1500 1750 outm/null_40_0.3_0.12_1500.json mech
+./sim4 null 40 0.3 0.12 1750 2000 outm/null_40_0.3_0.12_1750.json mech
+./sim4 alt 40 0.3 0.12 0 250 outm/alt_40_0.3_0.12_0.json mech
+./sim4 alt 40 0.3 0.12 250 500 outm/alt_40_0.3_0.12_250.json mech
+./sim4 alt 40 0.3 0.12 500 750 outm/alt_40_0.3_0.12_500.json mech
+./sim4 alt 40 0.3 0.12 750 1000 outm/alt_40_0.3_0.12_750.json mech
+./sim4 null 200 0.3 0.12 0 50 outm/null_200_0.3_0.12_0.json mech
+./sim4 null 200 0.3 0.12 50 100 outm/null_200_0.3_0.12_50.json mech
+./sim4 null 200 0.3 0.12 100 150 outm/null_200_0.3_0.12_100.json mech
+./sim4 null 200 0.3 0.12 150 200 outm/null_200_0.3_0.12_150.json mech
+./sim4 null 200 0.3 0.12 200 250 outm/null_200_0.3_0.12_200.json mech
+./sim4 null 200 0.3 0.12 250 300 outm/null_200_0.3_0.12_250.json mech
+./sim4 null 200 0.3 0.12 300 350 outm/null_200_0.3_0.12_300.json mech
+./sim4 null 200 0.3 0.12 350 400 outm/null_200_0.3_0.12_350.json mech
+./sim4 null 200 0.3 0.12 400 450 outm/null_200_0.3_0.12_400.json mech
+./sim4 null 200 0.3 0.12 450 500 outm/null_200_0.3_0.12_450.json mech
+./sim4 null 200 0.3 0.12 500 550 outm/null_200_0.3_0.12_500.json mech
+./sim4 null 200 0.3 0.12 550 600 outm/null_200_0.3_0.12_550.json mech
+./sim4 null 200 0.3 0.12 600 650 outm/null_200_0.3_0.12_600.json mech
+./sim4 null 200 0.3 0.12 650 700 outm/null_200_0.3_0.12_650.json mech
+./sim4 null 200 0.3 0.12 700 750 outm/null_200_0.3_0.12_700.json mech
+./sim4 null 200 0.3 0.12 750 800 outm/null_200_0.3_0.12_750.json mech
+./sim4 null 200 0.3 0.12 800 850 outm/null_200_0.3_0.12_800.json mech
+./sim4 null 200 0.3 0.12 850 900 outm/null_200_0.3_0.12_850.json mech
+./sim4 null 200 0.3 0.12 900 950 outm/null_200_0.3_0.12_900.json mech
+./sim4 null 200 0.3 0.12 950 1000 outm/null_200_0.3_0.12_950.json mech
+./sim4 alt 200 0.3 0.12 0 50 outm/alt_200_0.3_0.12_0.json mech
+./sim4 alt 200 0.3 0.12 50 100 outm/alt_200_0.3_0.12_50.json mech
+./sim4 alt 200 0.3 0.12 100 150 outm/alt_200_0.3_0.12_100.json mech
+./sim4 alt 200 0.3 0.12 150 200 outm/alt_200_0.3_0.12_150.json mech
+./sim4 alt 200 0.3 0.12 200 250 outm/alt_200_0.3_0.12_200.json mech
+./sim4 alt 200 0.3 0.12 250 300 outm/alt_200_0.3_0.12_250.json mech
+./sim4 alt 200 0.3 0.12 300 350 outm/alt_200_0.3_0.12_300.json mech
+./sim4 alt 200 0.3 0.12 350 400 outm/alt_200_0.3_0.12_350.json mech
+./sim4 alt 200 0.3 0.12 400 450 outm/alt_200_0.3_0.12_400.json mech
+./sim4 alt 200 0.3 0.12 450 500 outm/alt_200_0.3_0.12_450.json mech
+./sim4 null 500 0.3 0.12 0 20 outm/null_500_0.3_0.12_0.json mech
+./sim4 null 500 0.3 0.12 20 40 outm/null_500_0.3_0.12_20.json mech
+./sim4 null 500 0.3 0.12 40 60 outm/null_500_0.3_0.12_40.json mech
+./sim4 null 500 0.3 0.12 60 80 outm/null_500_0.3_0.12_60.json mech
+./sim4 null 500 0.3 0.12 80 100 outm/null_500_0.3_0.12_80.json mech
+./sim4 null 500 0.3 0.12 100 120 outm/null_500_0.3_0.12_100.json mech
+./sim4 null 500 0.3 0.12 120 140 outm/null_500_0.3_0.12_120.json mech
+./sim4 null 500 0.3 0.12 140 160 outm/null_500_0.3_0.12_140.json mech
+./sim4 null 500 0.3 0.12 160 180 outm/null_500_0.3_0.12_160.json mech
+./sim4 null 500 0.3 0.12 180 200 outm/null_500_0.3_0.12_180.json mech
+./sim4 null 500 0.3 0.12 200 220 outm/null_500_0.3_0.12_200.json mech
+./sim4 null 500 0.3 0.12 220 240 outm/null_500_0.3_0.12_220.json mech
+./sim4 null 500 0.3 0.12 240 260 outm/null_500_0.3_0.12_240.json mech
+./sim4 null 500 0.3 0.12 260 280 outm/null_500_0.3_0.12_260.json mech
+./sim4 null 500 0.3 0.12 280 300 outm/null_500_0.3_0.12_280.json mech
+./sim4 null 500 0.3 0.12 300 320 outm/null_500_0.3_0.12_300.json mech
+./sim4 null 500 0.3 0.12 320 340 outm/null_500_0.3_0.12_320.json mech
+./sim4 null 500 0.3 0.12 340 360 outm/null_500_0.3_0.12_340.json mech
+./sim4 null 500 0.3 0.12 360 380 outm/null_500_0.3_0.12_360.json mech
+./sim4 null 500 0.3 0.12 380 400 outm/null_500_0.3_0.12_380.json mech
+./sim4 null 500 0.3 0.12 400 420 outm/null_500_0.3_0.12_400.json mech
+./sim4 null 500 0.3 0.12 420 440 outm/null_500_0.3_0.12_420.json mech
+./sim4 null 500 0.3 0.12 440 460 outm/null_500_0.3_0.12_440.json mech
+./sim4 null 500 0.3 0.12 460 480 outm/null_500_0.3_0.12_460.json mech
+./sim4 null 500 0.3 0.12 480 500 outm/null_500_0.3_0.12_480.json mech
+./sim4 alt 500 0.3 0.12 0 20 outm/alt_500_0.3_0.12_0.json mech
+./sim4 alt 500 0.3 0.12 20 40 outm/alt_500_0.3_0.12_20.json mech
+./sim4 alt 500 0.3 0.12 40 60 outm/alt_500_0.3_0.12_40.json mech
+./sim4 alt 500 0.3 0.12 60 80 outm/alt_500_0.3_0.12_60.json mech
+./sim4 alt 500 0.3 0.12 80 100 outm/alt_500_0.3_0.12_80.json mech
+./sim4 alt 500 0.3 0.12 100 120 outm/alt_500_0.3_0.12_100.json mech
+./sim4 alt 500 0.3 0.12 120 140 outm/alt_500_0.3_0.12_120.json mech
+./sim4 alt 500 0.3 0.12 140 160 outm/alt_500_0.3_0.12_140.json mech
+./sim4 alt 500 0.3 0.12 160 180 outm/alt_500_0.3_0.12_160.json mech
+./sim4 alt 500 0.3 0.12 180 200 outm/alt_500_0.3_0.12_180.json mech
+./sim4 alt 500 0.3 0.12 200 220 outm/alt_500_0.3_0.12_200.json mech
+./sim4 alt 500 0.3 0.12 220 240 outm/alt_500_0.3_0.12_220.json mech
+./sim4 alt 500 0.3 0.12 240 260 outm/alt_500_0.3_0.12_240.json mech
+./sim4 alt 500 0.3 0.12 260 280 outm/alt_500_0.3_0.12_260.json mech
+./sim4 alt 500 0.3 0.12 280 300 outm/alt_500_0.3_0.12_280.json mech
+./sim null 200 0.3 0.12 1000 1050 oute/null_200_0.3_0.12_1000.json 
+./sim null 200 0.3 0.12 1050 1100 oute/null_200_0.3_0.12_1050.json 
+./sim null 200 0.3 0.12 1100 1150 oute/null_200_0.3_0.12_1100.json 
+./sim null 200 0.3 0.12 1150 1200 oute/null_200_0.3_0.12_1150.json 
+./sim null 200 0.3 0.12 1200 1250 oute/null_200_0.3_0.12_1200.json 
+./sim null 200 0.3 0.12 1250 1300 oute/null_200_0.3_0.12_1250.json 
+./sim null 200 0.3 0.12 1300 1350 oute/null_200_0.3_0.12_1300.json 
+./sim null 200 0.3 0.12 1350 1400 oute/null_200_0.3_0.12_1350.json 
+./sim null 200 0.3 0.12 1400 1450 oute/null_200_0.3_0.12_1400.json 
+./sim null 200 0.3 0.12 1450 1500 oute/null_200_0.3_0.12_1450.json 
+./sim null 200 0.3 0.12 1500 1550 oute/null_200_0.3_0.12_1500.json 
+./sim null 200 0.3 0.12 1550 1600 oute/null_200_0.3_0.12_1550.json 
+./sim null 200 0.3 0.12 1600 1650 oute/null_200_0.3_0.12_1600.json 
+./sim null 200 0.3 0.12 1650 1700 oute/null_200_0.3_0.12_1650.json 
+./sim null 200 0.3 0.12 1700 1750 oute/null_200_0.3_0.12_1700.json 
+./sim null 200 0.3 0.12 1750 1800 oute/null_200_0.3_0.12_1750.json 
+./sim null 200 0.3 0.12 1800 1850 oute/null_200_0.3_0.12_1800.json 
+./sim null 200 0.3 0.12 1850 1900 oute/null_200_0.3_0.12_1850.json 
+./sim null 200 0.3 0.12 1900 1950 oute/null_200_0.3_0.12_1900.json 
+./sim null 200 0.3 0.12 1950 2000 oute/null_200_0.3_0.12_1950.json 
+./sim test 200 0.3 0.12 1000 1050 oute/test_200_0.3_0.12_1000.json 
+./sim test 200 0.3 0.12 1050 1100 oute/test_200_0.3_0.12_1050.json 
+./sim test 200 0.3 0.12 1100 1150 oute/test_200_0.3_0.12_1100.json 
+./sim test 200 0.3 0.12 1150 1200 oute/test_200_0.3_0.12_1150.json 
+./sim test 200 0.3 0.12 1200 1250 oute/test_200_0.3_0.12_1200.json 
+./sim test 200 0.3 0.12 1250 1300 oute/test_200_0.3_0.12_1250.json 
+./sim test 200 0.3 0.12 1300 1350 oute/test_200_0.3_0.12_1300.json 
+./sim test 200 0.3 0.12 1350 1400 oute/test_200_0.3_0.12_1350.json 
+./sim test 200 0.3 0.12 1400 1450 oute/test_200_0.3_0.12_1400.json 
+./sim test 200 0.3 0.12 1450 1500 oute/test_200_0.3_0.12_1450.json 
+./sim test 200 0.3 0.12 1500 1550 oute/test_200_0.3_0.12_1500.json 
+./sim test 200 0.3 0.12 1550 1600 oute/test_200_0.3_0.12_1550.json 
+./sim test 200 0.3 0.12 1600 1650 oute/test_200_0.3_0.12_1600.json 
+./sim test 200 0.3 0.12 1650 1700 oute/test_200_0.3_0.12_1650.json 
+./sim test 200 0.3 0.12 1700 1750 oute/test_200_0.3_0.12_1700.json 
+./sim test 200 0.3 0.12 1750 1800 oute/test_200_0.3_0.12_1750.json 
+./sim test 200 0.3 0.12 1800 1850 oute/test_200_0.3_0.12_1800.json 
+./sim test 200 0.3 0.12 1850 1900 oute/test_200_0.3_0.12_1850.json 
+./sim test 200 0.3 0.12 1900 1950 oute/test_200_0.3_0.12_1900.json 
+./sim test 200 0.3 0.12 1950 2000 oute/test_200_0.3_0.12_1950.json 
+./sim4 null 20 0.1 0.12 0 125 outk/null_20_0.1_0.12_0.json base
+./sim4 null 20 0.1 0.12 125 250 outk/null_20_0.1_0.12_125.json base
+./sim4 null 20 0.1 0.12 250 375 outk/null_20_0.1_0.12_250.json base
+./sim4 null 20 0.1 0.12 375 500 outk/null_20_0.1_0.12_375.json base
+./sim4 null 20 0.1 0.12 500 625 outk/null_20_0.1_0.12_500.json base
+./sim4 null 20 0.1 0.12 625 750 outk/null_20_0.1_0.12_625.json base
+./sim4 null 20 0.1 0.12 750 875 outk/null_20_0.1_0.12_750.json base
+./sim4 null 20 0.1 0.12 875 1000 outk/null_20_0.1_0.12_875.json base
+./sim4 null 40 0.1 0.12 0 125 outk/null_40_0.1_0.12_0.json base
+./sim4 null 40 0.1 0.12 125 250 outk/null_40_0.1_0.12_125.json base
+./sim4 null 40 0.1 0.12 250 375 outk/null_40_0.1_0.12_250.json base
+./sim4 null 40 0.1 0.12 375 500 outk/null_40_0.1_0.12_375.json base
+./sim4 null 40 0.1 0.12 500 625 outk/null_40_0.1_0.12_500.json base
+./sim4 null 40 0.1 0.12 625 750 outk/null_40_0.1_0.12_625.json base
+./sim4 null 40 0.1 0.12 750 875 outk/null_40_0.1_0.12_750.json base
+./sim4 null 40 0.1 0.12 875 1000 outk/null_40_0.1_0.12_875.json base
+./sim4 null 80 0.1 0.12 0 125 outk/null_80_0.1_0.12_0.json base
+./sim4 null 80 0.1 0.12 125 250 outk/null_80_0.1_0.12_125.json base
+./sim4 null 80 0.1 0.12 250 375 outk/null_80_0.1_0.12_250.json base
+./sim4 null 80 0.1 0.12 375 500 outk/null_80_0.1_0.12_375.json base
+./sim4 null 80 0.1 0.12 500 625 outk/null_80_0.1_0.12_500.json base
+./sim4 null 80 0.1 0.12 625 750 outk/null_80_0.1_0.12_625.json base
+./sim4 null 80 0.1 0.12 750 875 outk/null_80_0.1_0.12_750.json base
+./sim4 null 80 0.1 0.12 875 1000 outk/null_80_0.1_0.12_875.json base
+./sim4 null 200 0.3 0.12 0 50 outk/null_200_0.3_0.12_0.json base
+./sim4 null 200 0.3 0.12 50 100 outk/null_200_0.3_0.12_50.json base
+./sim4 null 200 0.3 0.12 100 150 outk/null_200_0.3_0.12_100.json base
+./sim4 null 200 0.3 0.12 150 200 outk/null_200_0.3_0.12_150.json base
+./sim4 null 200 0.3 0.12 200 250 outk/null_200_0.3_0.12_200.json base
+./sim4 null 200 0.3 0.12 250 300 outk/null_200_0.3_0.12_250.json base
+./sim4 null 200 0.3 0.12 300 350 outk/null_200_0.3_0.12_300.json base
+./sim4 null 200 0.3 0.12 350 400 outk/null_200_0.3_0.12_350.json base
+./sim4 null 200 0.3 0.12 400 450 outk/null_200_0.3_0.12_400.json base
+./sim4 null 200 0.3 0.12 450 500 outk/null_200_0.3_0.12_450.json base
+./sim4 null 200 0.3 0.12 500 550 outk/null_200_0.3_0.12_500.json base
+./sim4 null 200 0.3 0.12 550 600 outk/null_200_0.3_0.12_550.json base
+./sim4 null 200 0.3 0.12 600 650 outk/null_200_0.3_0.12_600.json base
+./sim4 null 200 0.3 0.12 650 700 outk/null_200_0.3_0.12_650.json base
+./sim4 null 200 0.3 0.12 700 750 outk/null_200_0.3_0.12_700.json base
+./sim4 null 200 0.3 0.12 750 800 outk/null_200_0.3_0.12_750.json base
+./sim4 null 200 0.3 0.12 800 850 outk/null_200_0.3_0.12_800.json base
+./sim4 null 200 0.3 0.12 850 900 outk/null_200_0.3_0.12_850.json base
+./sim4 null 200 0.3 0.12 900 950 outk/null_200_0.3_0.12_900.json base
+./sim4 null 200 0.3 0.12 950 1000 outk/null_200_0.3_0.12_950.json base
+./sim4 null 200 0.1 0.12 0 50 outk/null_200_0.1_0.12_0.json base
+./sim4 null 200 0.1 0.12 50 100 outk/null_200_0.1_0.12_50.json base
+./sim4 null 200 0.1 0.12 100 150 outk/null_200_0.1_0.12_100.json base
+./sim4 null 200 0.1 0.12 150 200 outk/null_200_0.1_0.12_150.json base
+./sim4 null 200 0.1 0.12 200 250 outk/null_200_0.1_0.12_200.json base
+./sim4 null 200 0.1 0.12 250 300 outk/null_200_0.1_0.12_250.json base
+./sim4 null 200 0.1 0.12 300 350 outk/null_200_0.1_0.12_300.json base
+./sim4 null 200 0.1 0.12 350 400 outk/null_200_0.1_0.12_350.json base
+./sim4 null 200 0.1 0.12 400 450 outk/null_200_0.1_0.12_400.json base
+./sim4 null 200 0.1 0.12 450 500 outk/null_200_0.1_0.12_450.json base
+./sim4 null 200 0.1 0.12 500 550 outk/null_200_0.1_0.12_500.json base
+./sim4 null 200 0.1 0.12 550 600 outk/null_200_0.1_0.12_550.json base
+./sim4 null 200 0.1 0.12 600 650 outk/null_200_0.1_0.12_600.json base
+./sim4 null 200 0.1 0.12 650 700 outk/null_200_0.1_0.12_650.json base
+./sim4 null 200 0.1 0.12 700 750 outk/null_200_0.1_0.12_700.json base
+./sim4 null 200 0.1 0.12 750 800 outk/null_200_0.1_0.12_750.json base
+./sim4 null 200 0.1 0.12 800 850 outk/null_200_0.1_0.12_800.json base
+./sim4 null 200 0.1 0.12 850 900 outk/null_200_0.1_0.12_850.json base
+./sim4 null 200 0.1 0.12 900 950 outk/null_200_0.1_0.12_900.json base
+./sim4 null 200 0.1 0.12 950 1000 outk/null_200_0.1_0.12_950.json base
