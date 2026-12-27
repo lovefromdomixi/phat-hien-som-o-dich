@@ -1,0 +1,12 @@
+{% extends 'nen.html' %}{% block dau %}<link rel="stylesheet" href="{{ url_for('static',filename='leaflet/leaflet.css') }}">{% endblock %}
+{% block than %}{% set cb=nd.vai_tro=='canbo' %}
+<div class="hang"><h1>{% if cb %}{{ khu[0].ten }}{% else %}Số ca theo tuần{% endif %}</h1>
+{% if not cb %}<div id="khu" role="group" aria-label="Khu">{% for k in khu %}<button data-k="{{ k.ma_khu }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ k.ten }}</button>{% endfor %}</div>{% endif %}</div>
+<div class="app" id="app" data-vai="{{ nd.vai_tro }}" data-khu="{{ khu[0].ma_khu }}" data-ngay="{{ ngay or '' }}">
+<div id="ban_do"></div><div class="ben" id="ben" aria-live="polite">Đang tải…</div></div>
+<div class="thoi_gian"><button id="chay">Phát lại</button><button id="lui" aria-label="Lùi">←</button><button id="toi" aria-label="Tới">→</button><div class="keo"><canvas id="cot" aria-hidden="true"></canvas><input type="range" id="keo" min="0" max="0" value="0" aria-label="{{ 'Chọn ngày' if cb else 'Chọn tuần' }}"></div></div>
+{% if cb %}<form class="hang mot" method="post" action="/chay" id="f_chay"><input type="hidden" name="csrf" value="{{ csrf }}"><label for="ngay">Xem hoặc chạy dự đoán ngày khác</label><input type="date" id="ngay" name="ngay" min="2007-01-01" required><button type="button" id="xem">Xem</button><button>Chạy dự đoán</button></form>
+<p class="phu">Chấm đen: ca được thông báo trong 14 ngày qua; chấm rỗng: ca nhập trong app. Vòng vàng: báo động. Ô 1 km càng đậm thì nguy cơ càng cao. Các vòng có thể chồng nhau nên không cộng số ca lại. Mức ở vòng có thể khác mức của ô.</p>
+{% else %}<p class="phu">Mỗi ô rộng 5 km. Số ca từ 1 đến 4 được ghi là “&lt;5” để không lần ra từng người.</p>{% endif %}
+<p class="phu">Dữ liệu: 衛生福利部疾病管制署 (CDC Đài Loan) [2025], đã lọc và xử lý, theo <a href="https://data.gov.tw/license">政府資料開放授權條款第1版</a>. CDC Đài Loan không bảo trợ app này.</p>
+<script src="{{ url_for('static',filename='leaflet/leaflet.js') }}"></script><script src="{{ url_for('static',filename='ban_do.js') }}"></script>{% endblock %}

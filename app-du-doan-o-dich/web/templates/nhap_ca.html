@@ -1,0 +1,19 @@
+{% extends 'nen.html' %}{% block dau %}<link rel="stylesheet" href="{{ url_for('static',filename='leaflet/leaflet.css') }}">{% endblock %}{% block ten %}Nhập ca{% endblock %}
+{% block than %}<h1>Nhập ca, {{ ten_khu }}</h1>
+<form method="post" class="nhap"><input type="hidden" name="csrf" value="{{ csrf }}">
+<fieldset><legend>Ca bệnh</legend>
+<label for="kp">Ngày khởi phát</label><input type="date" id="kp" name="ngay_khoi_phat" required value="{{ f.ngay_khoi_phat }}">
+<label for="tb">Ngày thông báo</label><input type="date" id="tb" name="ngay_thong_bao" required value="{{ f.ngay_thong_bao }}">
+<div class="hai"><div><label for="vd">Vĩ độ</label><input id="vd" name="vi_do" inputmode="decimal" required value="{{ f.vi_do }}"></div><div><label for="kd">Kinh độ</label><input id="kd" name="kinh_do" inputmode="decimal" required value="{{ f.kinh_do }}"></div></div>
+<p class="phu">Bấm lên bản đồ để điền vị trí. App làm tròn đến 100 m trước khi lưu.</p></fieldset>
+<div id="chon" data-khu="{{ nd.ma_khu }}"></div>
+<fieldset><legend>Danh tính, lưu ở dạng mã hóa</legend>
+<label for="ht">Họ tên</label><input id="ht" name="ho_ten" maxlength="100" autocomplete="off" value="{{ f.ho_ten }}">
+<label for="dt">Điện thoại</label><input id="dt" name="dien_thoai" maxlength="20" autocomplete="off" value="{{ f.dien_thoai }}">
+<label for="dc">Địa chỉ</label><input id="dc" name="dia_chi" maxlength="200" autocomplete="off" value="{{ f.dia_chi }}">
+<label class="tich"><input type="checkbox" name="thu" checked> Ca thử (xóa được sau khi trình bày, không dùng để học)</label>
+<button class="chinh">Lưu ca</button></fieldset></form>
+<h2>Hoặc nhập từ tệp CSV</h2><form method="post" action="/nhap-tep" enctype="multipart/form-data"><input type="hidden" name="csrf" value="{{ csrf }}">
+<p>Các cột: <code>{{ cot|join(', ') }}</code>. Ba cột cuối có thể bỏ trống. Có tệp mẫu <code>mau/ca_gia_lap_dai_nam.csv</code>.</p>
+<label for="tep">Tệp CSV</label><input type="file" id="tep" name="tep" accept=".csv" required><label class="tich"><input type="checkbox" name="thu" checked> Ca thử</label><button class="chinh">Nhập tệp</button></form>
+<script src="{{ url_for('static',filename='leaflet/leaflet.js') }}"></script><script src="{{ url_for('static',filename='nhap_ca.js') }}"></script>{% endblock %}

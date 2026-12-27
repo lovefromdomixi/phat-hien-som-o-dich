@@ -34,6 +34,7 @@ Nghiên cứu này so sánh k-means++ với các cách khác để báo động 
 | `6-du-bao-nguy-co/` | Dự báo nguy cơ và ngưỡng 3/4/5 ca (`dai-loan/`), dự báo theo tháng (`viet-nam/`), dữ liệu ca/thời tiết và nhật ký tìm tài liệu (*Risk forecasting: Taiwan adaptive 3/4/5 threshold & Vietnam monthly district forecast*) |
 | `7-notebook-colab/` | Notebook trình bày trên ca thật (`du_bao_o_dich.ipynb`), gói `du_lieu_va_ma.zip` và mã nguồn tạo notebook (`nguon/`) (*Colab showcase notebook & bundled data/code*) |
 | `8-tu-lieu-cu/` | Mô phỏng, phụ lục S1 bản cũ và báo cáo k-means trước đó (*Archived earlier k-means reports, simulations & legacy Appendix S1*) |
+| `app-du-doan-o-dich/` | Ứng dụng web demo dự đoán ổ dịch sốt xuất huyết trên Windows + SQL Server (TDE, Always Encrypted, bản đồ Leaflet, phân quyền và bộ kiểm thử; xem `HUONG-DAN.md`) (*Windows + SQL Server outbreak prediction demo app with Leaflet map, RBAC, encryption & tests*) |
 | `README.md` | Tổng quan nghiên cứu, kết quả chính và hướng dẫn chạy lại (*Project overview, key results & reproduction guide*) |
 | `TAI-LIEU-THAM-KHAO.md` | Liên kết tới các bài báo tham khảo về phân cụm (*Reference links on stream, federated, explainable/fair, deep & outlier clustering*) |
 | `LICENSE` | Giấy phép mã nguồn mở MIT (*MIT License*) |

@@ -1,0 +1,12 @@
+{% extends 'nen.html' %}{% block ten %}Quản trị{% endblock %}{% block than %}<h1>Quản trị</h1>
+<h2>Tài khoản</h2><div class="cuon"><table><thead><tr><th>Tên</th><th>Vai trò</th><th>Khu</th><th>Trạng thái</th><th></th></tr></thead><tbody>
+{% for n in nguoi %}<tr><td>{{ n.ten }}</td><td>{{ VAI[n.vai_tro] }}</td><td>{{ n.ten_khu or '' }}</td><td>{{ 'Đã khóa' if n.khoa else 'Đang dùng' }}</td><td class="nut">
+{% if n.ten!=nd.ten %}<form method="post" action="/tai-khoan/{{ n.ten }}/{{ 'mo' if n.khoa else 'khoa' }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="nho">{{ 'Mở khóa' if n.khoa else 'Khóa' }}</button></form>{% endif %}
+<form method="post" action="/tai-khoan/{{ n.ten }}/mat-khau"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="nho">Đặt lại mật khẩu</button></form></td></tr>{% endfor %}</tbody></table></div>
+<form method="post" action="/tai-khoan" class="hang mot"><input type="hidden" name="csrf" value="{{ csrf }}"><label for="t">Tài khoản mới</label><input id="t" name="ten" required maxlength="40" placeholder="Tên">
+<select name="vai_tro" aria-label="Vai trò">{% for k,v in VAI.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select>
+<select name="ma_khu" aria-label="Khu, chỉ cho cán bộ y tế"><option value="">Khu (cho cán bộ)</option>{% for k in khu %}<option value="{{ k.ma_khu }}">{{ k.ten }}</option>{% endfor %}</select><button>Thêm</button></form>
+<h2>Bảng danh tính, nhìn từ quản trị</h2>{% if ma %}<p>Đọc thẳng từ SQL Server. Không có khóa nên chỉ thấy chuỗi mã hóa.</p><p class="phu">Quản trị đặt lại được mật khẩu của cán bộ, nên vẫn có thể đăng nhập thay họ để xem. Việc đặt lại luôn được ghi vào nhật ký.</p><div class="cuon"><table><thead><tr><th>Mã ca</th><th>Họ tên</th><th>Điện thoại</th><th>Địa chỉ</th></tr></thead><tbody>
+{% for m in ma %}<tr><td>{{ m[0] }}</td>{% for v in m[1:] %}<td><code>{{ v }}</code></td>{% endfor %}</tr>{% endfor %}</tbody></table></div>{% else %}<p>Chưa có danh tính nào. Dữ liệu Đài Loan không có tên bệnh nhân.</p>{% endif %}
+<h2>Nhật ký, 100 dòng mới nhất</h2><div class="cuon"><table><thead><tr><th>Lúc</th><th>Tài khoản</th><th>Việc</th><th>Mã ca</th><th>Chi tiết</th></tr></thead><tbody>
+{% for n in nhat_ky %}<tr><td>{{ n.luc.strftime('%d/%m/%Y %H:%M:%S') }}</td><td>{{ n.ten }}</td><td>{{ n.hanh_dong }}</td><td>{{ n.ma_ca or '' }}</td><td>{{ n.chi_tiet or '' }}</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

@@ -1,0 +1,7 @@
+{% extends 'nen.html' %}{% block ten %}Ca bệnh{% endblock %}{% block than %}
+<h1>{% if ngay %}Ca thông báo ngày {{ ngay.strftime('%d/%m/%Y') }}{% else %}Ca đã nhập trong app{% endif %}</h1>
+{% if ds %}<div class="cuon"><table><thead><tr><th>Mã ca</th><th>Khởi phát</th><th>Thông báo</th><th>Vị trí</th><th>Nguồn</th><th></th></tr></thead><tbody>
+{% for c,v in ds %}<tr><td>{{ c.ma_ca }}</td><td>{{ c.ngay_khoi_phat.strftime('%d/%m/%Y') }}</td><td>{{ c.ngay_thong_bao.strftime('%d/%m/%Y') }}</td><td>{{ '%.3f, %.3f'|format(*v) }}</td><td>{{ {'dai_loan':'Đài Loan','nhap':'nhập tay','thu':'ca thử'}[c.nguon] }}</td>
+<td class="nut">{% if c.nguon!='dai_loan' %}<form method="post" action="/ca/{{ c.ma_ca }}/mo"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="nho">{{ 'Mở danh tính' if c.co else 'Thêm danh tính' }}</button></form><form method="post" action="/ca/{{ c.ma_ca }}/xoa" data-hoi="Xóa hẳn ca {{ c.ma_ca }} và danh tính của ca này? Không lấy lại được."><input type="hidden" name="csrf" value="{{ csrf }}"><button class="nho">Xóa</button></form>{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+{% if ds|length==500 %}<p class="phu">Chỉ hiện 500 ca đầu.</p>{% endif %}{% else %}<p>Chưa có ca nào.</p>{% endif %}
+{% if not ngay and ds %}<form method="post" action="/xoa-ca-thu" data-hoi="Xóa hẳn mọi ca thử của khu này?"><input type="hidden" name="csrf" value="{{ csrf }}"><button>Xóa hết ca thử</button></form>{% endif %}<script src="{{ url_for('static',filename='xac_nhan.js') }}"></script>{% endblock %}
