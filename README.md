@@ -39,7 +39,7 @@ Hai phần cuối có báo cáo riêng: `6-du-bao-nguy-co/Bao-cao-du-bao-nguy-co
 
 | Đường dẫn | Nội dung |
 |---|---|
-| `1-bai-bao/` | Bài báo tiếng Việt (`Bai-bao_VI.docx`) và tiếng Anh (`Bai-bao_EN.docx`), hình (`hinh/`), trả lời góp ý (`Tra-loi-gop-y.docx`), chuỗi tìm tài liệu (`chuoi-tim-tai-lieu.md`) (*Manuscripts EN/VI, figures, reviewer responses & search strings*) |
+| `1-bai-bao/` | Bài báo tiếng Việt (`Bai-bao_VI.docx`) và tiếng Anh (`Bai-bao_EN.docx`), hình (`hinh/`) |
 | `2-ban-nhan-dinh/` | Nhận định ban đầu để chọn hướng (`Chon-huong-thay-the-k-means.docx`). Viết trước khi có dữ liệu thật, nên vài kết luận đã cũ (*Initial scoping memo prior to real-data experiments; some conclusions superseded*) |
 | `3-du-lieu-that/` | So sánh trên ca thật ở Đài Loan: báo cáo (`Bao-cao-du-lieu-that.docx`), dữ liệu, mã (`ma/`, có `README.md` giải thích), kết quả, đối chiếu với SaTScan (`doi-chieu-satscan/`) (*Taiwan real-data benchmark: data, code, results & SaTScan cross-check*) |
 | `4-mo-phong/` | Mô phỏng ở cùng tỷ lệ báo nhầm (`mo-phong-can-bang/`) và thử nghiệm đầu tiên (`thu-nghiem-nhanh-ban-dau/`) (*Matched-false-alarm simulation & early prototype*) |
