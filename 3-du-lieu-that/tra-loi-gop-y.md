@@ -49,7 +49,9 @@ VI: "Ở cấu hình khóa trước, phương pháp đề xuất ngang với k-m
 
 EN: "In the pre-specified configuration the proposed method tied with k-means++ using k = n/3. However, the two baselines ended at different lags (56 and 28 days). With equal lags (exploratory analysis), the proposed method was about 4 to 5 days earlier and close to the full Kulldorff scan, but still later than the counting rule. This advantage was not confirmed on 36 outbreaks in other counties."
 
-## O và E đếm cùng một kiểu (luồng viết bài nhờ)
+Bài báo bản cuối ghi 3 đến 5 ngày. Lý do: khi bỏ cả phần ca bị đếm trùng ở số ca hiện tại và mức nền, phương pháp đề xuất còn sớm hơn từ 3,0 đến 4,5 ngày (`ket_qua_chong_lan.csv`, 26/12/2026).
+
+## O và E đếm cùng một kiểu
 Đề xuất đã khóa, điểm nền gán vào vi cụm gần nhất trong 75 m rồi cộng nguyên khối; điểm xa hơn giữ chỗ cũ. Ngưỡng chỉnh lại 6,56; báo nhầm 7,7; 279/300 ổ; trung vị 18 [7; 35]; trung bình 22,3.
 - So với đề xuất gốc: +0,6 [0,0; 1,1]; khi khớp báo nhầm trên năm kiểm tra 0,0 [-0,3; 0,3].
 - Độ trễ trung bình k=n/3 là 22,2 và quét 18,7, nên hiệu là khoảng +0,1 và +3,6.

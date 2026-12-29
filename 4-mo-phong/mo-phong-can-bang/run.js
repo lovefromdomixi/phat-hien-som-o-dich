@@ -45,6 +45,7 @@ if (require.main === module) {
     if (kind === 'alt') res.push({ ms, log: Object.fromEntries(M.map(m => [m, log.map(o => [+o[m].s.toFixed(3), +Math.sqrt(F.d2(o[m], obs[0])).toFixed(3)])])) });
     else res.push({ ms, max: Object.fromEntries(M.map(m => [m, +Math.max(...log.map(o => o[m].s)).toFixed(4)])) });
   }
+  fs.mkdirSync(`${__dirname}/out`, { recursive: true });
   const f = `${__dirname}/out/${kind}_${rate}_${noise}_${growth}_${a}.json`;
   fs.writeFileSync(f + '.tmp', JSON.stringify(res)); fs.renameSync(f + '.tmp', f);
 }
