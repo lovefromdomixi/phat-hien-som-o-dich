@@ -3,7 +3,7 @@
 Viết ngày 25/12/2026, TRƯỚC khi mở tệp dữ liệu. Mọi thay đổi sau đó ghi ở mục "Thay đổi".
 
 ## Dữ liệu
-- Ca sốt xuất huyết xác định hằng ngày từ 1998, CDC Đài Loan (data.gov.tw 21025; bản tiếng Anh 73178). Giấy phép: Open Government Data License v1.0. Trang ghi bộ này đã ngừng niêm yết, giữ làm dữ liệu lịch sử.
+- Ca sốt xuất huyết xác định hằng ngày từ 1998, CDC Đài Loan ([bộ 179294](https://data.gov.tw/dataset/179294); thay cho mã cũ 21025 và bản tiếng Anh 73178 đã ngừng niêm yết). Giấy phép: Open Government Data License v1.0.
 - Trường dùng: ngày khởi phát, ngày thông báo, tọa độ tâm khu thống kê nhỏ nhất nơi ở, có phải ca nhập cảnh không, số ca.
 - Chỉ lấy ca nội địa ở Đài Nam và Cao Hùng. Ca thiếu tọa độ bị loại và được đếm.
 - Mỗi ca "đến" hệ thống vào NGÀY THÔNG BÁO, không phải ngày khởi phát, vì trước đó hệ thống chưa biết.
@@ -41,10 +41,13 @@ Các mục 1 đến 5 ghi sau khi xem số lượng ca và số chùm theo năm,
 8. Bộ bán kính được chọn cho cả đề xuất và quét Kulldorff là 150 và 300 m.
 
 ## Phân tích bổ sung (25/12/2026, SAU khi đã xem kết quả năm kiểm tra)
-Làm theo góp ý phản biện. Kết quả chính ở trên giữ nguyên; các mục dưới là phân tích thêm và phải gọi đúng tên như vậy trong bài.
-8. Đếm cục bộ với cửa sổ 14 ngày tính theo ngày thông báo, để xem lợi thế của cách đếm có đến từ việc lọc theo ngày khởi phát không.
-9. Bỏ khử trùng lặp theo bán kính cho mọi phương pháp.
-10. Cho mức nền của mọi phương pháp cửa sổ 28 ngày kết thúc ở cùng một mốc (trước 28, 42 hoặc 56 ngày). Trong kết quả chính, vi cụm và đề xuất dùng 56 ngày, còn quét Kulldorff và k-means++ k=n/3 dùng 28 ngày. Đây là bất đối xứng do cài đặt, chưa được khai báo từ đầu.
-11. Khớp báo động chỉ với ca khởi phát trong 31 ngày gần nhất, để giảm ảnh hưởng của các chùm nối dài nhiều tháng.
-12. Kiểm tra trên dữ liệu chưa từng dùng: các huyện, thành phố khác ngoài Đài Nam và Cao Hùng, 2002-2024. Viết trước khi chạy, mới chỉ xem số ổ dịch (36 ổ từ 10 ca, 93 ổ từ 5 ca). Ngưỡng và tham số giữ nguyên từ năm chỉnh của Đài Nam và Cao Hùng, không chỉnh lại. So sánh chính: đề xuất với mức nền kết thúc trước 28 ngày và 42 ngày so với k-means++ k=n/3, quét Kulldorff và hai cách đếm.
-13. Tách nguyên nhân: k-means++ k=n/3 với kỳ vọng chỉ đếm trong bán kính của cụm; quét 150 và 300 m tại tâm k-means++; và cho phương pháp đề xuất đếm ca mới và ca nền theo cùng một kiểu. Với các huyện ở mục 12, sau khi thấy số báo nhầm quá lệch nhau thì chạy thêm bản khớp số báo nhầm; bản này không có trong kế hoạch.
+Làm theo góp ý phản biện. Kết quả chính ở trên giữ nguyên; các mục dưới là phân tích thêm và phải gọi đúng tên như vậy trong bài. (28/12/2026: đánh lại số từ 8-13 thành 9-14 vì trùng số 8 với phần trên; nội dung không đổi.)
+9. Đếm cục bộ với cửa sổ 14 ngày tính theo ngày thông báo, để xem lợi thế của cách đếm có đến từ việc lọc theo ngày khởi phát không.
+10. Bỏ khử trùng lặp theo bán kính cho mọi phương pháp.
+11. Cho mức nền của mọi phương pháp cửa sổ 28 ngày kết thúc ở cùng một mốc (trước 28, 42 hoặc 56 ngày). Trong kết quả chính, vi cụm và đề xuất dùng 56 ngày, còn quét Kulldorff và k-means++ k=n/3 dùng 28 ngày. Đây là bất đối xứng do cài đặt, chưa được khai báo từ đầu.
+12. Khớp báo động chỉ với ca khởi phát trong 31 ngày gần nhất, để giảm ảnh hưởng của các chùm nối dài nhiều tháng.
+13. Kiểm tra trên dữ liệu chưa từng dùng: các huyện, thành phố khác ngoài Đài Nam và Cao Hùng, 2002-2024. Viết trước khi chạy, mới chỉ xem số ổ dịch (36 ổ từ 10 ca, 93 ổ từ 5 ca). Ngưỡng và tham số giữ nguyên từ năm chỉnh của Đài Nam và Cao Hùng, không chỉnh lại. So sánh chính: đề xuất với mức nền kết thúc trước 28 ngày và 42 ngày so với k-means++ k=n/3, quét Kulldorff và hai cách đếm.
+14. Tách nguyên nhân: k-means++ k=n/3 với kỳ vọng chỉ đếm trong bán kính của cụm; quét 150 và 300 m tại tâm k-means++; và cho phương pháp đề xuất đếm ca mới và ca nền theo cùng một kiểu. Với các huyện ở mục 13, sau khi thấy số báo nhầm quá lệch nhau thì chạy thêm bản khớp số báo nhầm; bản này không có trong kế hoạch.
+
+## Phân tích bổ sung (28/12/2026, SAU khi đã xem kết quả năm kiểm tra)
+15. So K-Means thường (chọn tâm ban đầu ngẫu nhiên) với K-Means++ ở hai thiết lập đã khóa: k = 20 và k = số ca/3. Chỉ đổi bước chọn tâm ban đầu; ngưỡng vẫn chọn trên 2002-2014. Mỗi cách chạy ba lần với số ngẫu nhiên khác nhau. Kết quả: `ket_qua_kmeans_thuong.csv`.
